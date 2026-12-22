@@ -30,9 +30,7 @@ export function Footer() {
             <Link to="/about">О компании</Link>
             <Link to="/news">Новости и статьи</Link>
             <Link to="/contacts">Контакты и офисы</Link>
-            <a href="https://www.preora.com/privacy-policy/" target="_blank" rel="noopener noreferrer">
-              Политика обработки данных
-            </a>
+            <Link to="/privacy-policy">Политика обработки данных</Link>
           </div>
           <div className="site-footer__col site-footer__contacts">
             <p className="site-footer__heading">Связаться</p>
@@ -54,12 +52,8 @@ export function Footer() {
         <div className="site-footer__bottom">
           <p>© 2007—2026 {COMPANY.legalName}. Все права защищены.</p>
           <div className="site-footer__legal">
-            <a href="https://www.preora.com/privacy-policy/" target="_blank" rel="noopener noreferrer">
-              Политика обработки персональных данных
-            </a>
-            <a href="https://www.preora.com/confidentiality/" target="_blank" rel="noopener noreferrer">
-              Политика конфиденциальности
-            </a>
+            <Link to="/privacy-policy">Политика обработки персональных данных</Link>
+            <Link to="/confidentiality">Политика конфиденциальности</Link>
           </div>
         </div>
       </div>

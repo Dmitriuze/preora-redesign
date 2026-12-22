@@ -34,7 +34,7 @@ export function ProductPage() {
           description: `${product.summary} Диапазон ${product.rangeLabel}, исполнение: ${product.placement}. Точную конфигурацию, цену и срок подтверждает инженер.`,
           path: `/catalog/${product.slug}`,
           type: 'product',
-          image: category?.image || 'brand/products/modular.png',
+          image: category?.image || 'brand/products/modular.webp',
           jsonLd: {
             '@context': 'https://schema.org',
             '@type': 'Product',
@@ -44,7 +44,7 @@ export function ProductPage() {
             brand: { '@type': 'Brand', name: 'PREORA UPSP' },
             manufacturer: { '@type': 'Organization', name: COMPANY.name, url: `${SITE_URL}/` },
             url: `${SITE_URL}/catalog/${product.slug}`,
-            image: absoluteUrl(category?.image || 'brand/products/modular.png'),
+            image: absoluteUrl(category?.image || 'brand/products/modular.webp'),
             additionalProperty: [
               { '@type': 'PropertyValue', name: 'Диапазон мощности', value: product.rangeLabel },
               { '@type': 'PropertyValue', name: 'Исполнение', value: product.placement },
@@ -77,7 +77,7 @@ export function ProductPage() {
   }
 
   const related = (PRODUCTS as Product[]).filter((item) => item.categoryId === product.categoryId && item.slug !== product.slug).slice(0, 3);
-  const image = category?.image || 'brand/products/modular.png';
+  const image = category?.image || 'brand/products/modular.webp';
 
   const requestOffer = () => {
     openLead({

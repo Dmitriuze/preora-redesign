@@ -42,7 +42,7 @@ export function ServicePage() {
     description:
       'Сервис источников бесперебойного питания по России: пусконаладочные работы, техническое обслуживание, диагностика и ремонт, проектирование и монтаж. Помощник принимает заявки круглосуточно.',
     path: '/service',
-    image: '/brand/services/maintenance.jpg',
+    image: '/brand/services/maintenance.webp',
     jsonLd: SERVICE_JSON_LD,
   });
   const openService = () => openAssistant({ intent: 'service' });

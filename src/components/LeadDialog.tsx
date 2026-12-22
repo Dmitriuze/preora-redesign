@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type FormEvent, type MouseEvent as ReactMouseEvent } from 'react';
+import { Link } from 'react-router-dom';
 import { COMPANY, getProduct } from '../../shared/catalog.js';
 import { submitLead, type LeadResponse } from '../lib/api';
 import { useSite } from '../context/SiteContext';
@@ -237,9 +238,9 @@ export function LeadDialog() {
                   />
                   <span>
                     Согласен на обработку персональных данных в соответствии с{' '}
-                    <a href="https://www.preora.com/privacy-policy/" target="_blank" rel="noopener noreferrer">
+                    <Link to="/privacy-policy" target="_blank" rel="noopener noreferrer">
                       политикой
-                    </a>
+                    </Link>
                     . *
                   </span>
                 </label>

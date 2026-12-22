@@ -18,7 +18,7 @@ export function AboutPage() {
     description:
       'ПРЕОРА: более 18 лет на рынке, собственное производство PREORA UPSP, офисы в пяти городах и сервис по России. История, компетенции и проекты компании.',
     path: '/about',
-    image: '/brand/hero-data-center.jpg',
+    image: '/brand/hero-data-center.webp',
     jsonLd: {
       '@context': 'https://schema.org',
       '@type': 'AboutPage',
@@ -81,7 +81,7 @@ export function AboutPage() {
             </div>
           </div>
           <div className="about-intro__media">
-            <img src="brand/hero-data-center.jpg" alt="Ряды серверных стоек в центре обработки данных" width="1920" height="900" loading="lazy" />
+            <img src="brand/hero-data-center.webp" alt="Ряды серверных стоек в центре обработки данных" width="1920" height="900" loading="lazy" />
             <div className="about-intro__badge">
               <span className="eyebrow eyebrow--light">собственный бренд</span>
               <strong>PREORA UPSP</strong>

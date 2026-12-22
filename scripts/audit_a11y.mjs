@@ -20,6 +20,8 @@ const ROUTES = {
   service: '/service',
   news: '/news',
   article: '/news/energiya-kotoroy-mozhno-doveryat',
+  privacy: '/privacy-policy',
+  confidentiality: '/confidentiality',
   notFound: '/missing-page',
 };
 
@@ -55,7 +57,7 @@ const browser = await chromium.launch({ headless: true, executablePath: CHROME, 
 try {
   for (const [vpName, viewport] of Object.entries({ desktop: { width: 1440, height: 900 }, mobile: { width: 390, height: 844 } })) {
     const context = await browser.newContext({ viewport, locale: 'ru-RU' });
-    const routes = vpName === 'desktop' ? Object.keys(ROUTES) : ['home', 'catalog', 'product', 'contacts', 'service'];
+    const routes = vpName === 'desktop' ? Object.keys(ROUTES) : ['home', 'catalog', 'product', 'contacts', 'service', 'privacy', 'confidentiality'];
     for (const key of routes) {
       const page = await context.newPage();
       await page.goto(BASE + ROUTES[key], { waitUntil: 'networkidle' });

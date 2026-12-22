@@ -18,6 +18,7 @@
 - `node scripts/audit_redesign.mjs` — скриншоты, вес, адаптивность и ключевые сценарии на запущенном сервере.
 - `node scripts/audit_a11y.mjs` — доступность по axe-core; новые интерактивные состояния добавлять в этот скрипт.
 - `npm run build` включает `scripts/generate-seo-files.mjs` и `scripts/prerender.mjs`; маршруты и метаданные добавлять через `scripts/seo-routes.mjs` и `useSeo`.
+- `npm run build:pages` собирает статическую демо-версию для GitHub Pages (`dist-pages/`, ветка `gh-pages`): HashRouter, помощник и заявки работают в браузере через `localStorage`, без API/CRM.
 
 ## Архитектурные инварианты
 
@@ -29,7 +30,9 @@
 - Доступное имя кнопки должно включать её видимый текст (WCAG 2.5.3 / axe `label-content-name-mismatch`); не перекрывать видимый текст произвольным `aria-label`.
 - SEO: у каждого индексируемого маршрута — свой `title`, `description`, canonical и при необходимости JSON-LD; 404 и отсутствующие сущности — `noindex`. При добавлении маршрута обновить `scripts/seo-routes.mjs`, `src/App.tsx`, `sitemap.xml` и тесты.
 - В production-сервере сохранять CSP и security-заголовки; не ослаблять `script-src 'self'` без крайней необходимости.
-- Шрифты — только валидные `.woff` в `public/brand/fonts` (Bounded Bold, Inter Regular/Medium). Не возвращать исходные `.woff2`: они были PostScript Type 1.
+- Шрифты — только валидные `.woff` (Bounded Bold, Inter Regular/Medium). В рантайме они подключаются из `src/assets/fonts`, чтобы Vite корректно перебазировал их для GitHub Pages; `public/brand/fonts` остаётся исходником. Не возвращать исходные `.woff2`: они были PostScript Type 1.
+- Изображения в интерфейсе используют относительные пути `brand/...` (без ведущего `/`) и WebP-варианты; `<base href="%BASE_URL%">` в `index.html` обеспечивает работу на корне и в подпапке GitHub Pages. Абсолютные URL оставлять только для SEO/OG-метаданных. WebP перегенерируются `scripts/optimize_images.py`.
+- Юридические тексты — в `shared/legal.js`, генерируются `scripts/extract_legal.py` из `upstream/site`; не редактировать их вручную без сверки с первоисточником. Новые юридические маршруты добавлять в `src/App.tsx`, `scripts/seo-routes.mjs` и тесты.
 
 ## Тесты и приёмка
 

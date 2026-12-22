@@ -229,6 +229,15 @@
   .timeline {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+
+  .legal-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .legal-aside {
+    position: static;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 @media (max-width: 860px) {
@@ -415,6 +424,10 @@
     grid-template-columns: minmax(0, 1fr);
   }
 
+  .legal-aside {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
   .timeline__item {
     padding: 18px 0 20px;
   }
@@ -440,7 +453,7 @@
   }
 
   .hero__title {
-    font-size: clamp(31px, 9vw, 40px);
+    font-size: clamp(23px, 7.3vw, 34px);
     margin: 13px 0 16px;
   }
 

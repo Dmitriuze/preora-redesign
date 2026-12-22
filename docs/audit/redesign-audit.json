@@ -1,5 +1,5 @@
 {
-  "capturedAt": "2026-12-22T22:39:32.398Z",
+  "capturedAt": "2026-12-22T22:53:58.865Z",
   "baseUrl": "http://127.0.0.1:8787",
   "contrast": {
     "body text #0e1219 on #ffffff": 18.76,
@@ -22,7 +22,7 @@
         "width": 1440,
         "height": 900,
         "scrollWidth": 1440,
-        "scrollHeight": 7994
+        "scrollHeight": 7969
       },
       "overflowX": false,
       "h1s": [
@@ -194,12 +194,12 @@
       ],
       "unnamedButtons": 3,
       "resourceCount": 19,
-      "encodedBytes": 2790155,
+      "encodedBytes": 1378888,
       "byType": {
-        "js": 401288,
-        "css": 74548,
-        "png": 676663,
-        "jpg": 1117365,
+        "css": 78118,
+        "js": 423309,
+        "webp": 347430,
+        "png": 9824,
         "svg": 26499,
         "woff": 443700,
         "/api/hea": 289
@@ -349,13 +349,14 @@
       ],
       "unnamedButtons": 0,
       "resourceCount": 11,
-      "encodedBytes": 1235201,
+      "encodedBytes": 1057777,
       "byType": {
-        "js": 401288,
-        "css": 74548,
-        "png": 234285,
+        "js": 423309,
+        "css": 78118,
+        "png": 9824,
         "svg": 26499,
         "woff": 443700,
+        "webp": 21562,
         "/api/hea": 289
       },
       "fonts": [
@@ -451,11 +452,12 @@
       ],
       "unnamedButtons": 0,
       "resourceCount": 10,
-      "encodedBytes": 1115404,
+      "encodedBytes": 1022472,
       "byType": {
-        "js": 401288,
-        "css": 74548,
-        "png": 141176,
+        "js": 423309,
+        "css": 78118,
+        "webp": 12942,
+        "png": 9824,
         "svg": 26499,
         "woff": 443700,
         "/api/hea": 289
@@ -585,13 +587,13 @@
       ],
       "unnamedButtons": 0,
       "resourceCount": 10,
-      "encodedBytes": 1694580,
+      "encodedBytes": 1218718,
       "byType": {
-        "css": 74548,
-        "js": 401288,
+        "js": 423309,
+        "css": 78118,
         "png": 9824,
         "svg": 26499,
-        "jpg": 708571,
+        "webp": 207232,
         "woff": 443700,
         "/api/hea": 289
       },
@@ -696,10 +698,10 @@
       ],
       "unnamedButtons": 0,
       "resourceCount": 9,
-      "encodedBytes": 990241,
+      "encodedBytes": 1015716,
       "byType": {
-        "css": 74548,
-        "js": 401288,
+        "js": 423309,
+        "css": 78118,
         "png": 9824,
         "svg": 26499,
         "woff": 443700,
@@ -818,14 +820,14 @@
       ],
       "unnamedButtons": 0,
       "resourceCount": 13,
-      "encodedBytes": 1256184,
+      "encodedBytes": 1088466,
       "byType": {
-        "css": 74548,
-        "js": 401288,
+        "js": 423309,
+        "css": 78118,
         "png": 9824,
         "svg": 26499,
         "woff": 443700,
-        "jpg": 269361,
+        "webp": 76166,
         "/api/hea": 289
       },
       "fonts": [
@@ -909,14 +911,14 @@
       ],
       "unnamedButtons": 4,
       "resourceCount": 13,
-      "encodedBytes": 1707061,
+      "encodedBytes": 1141840,
       "byType": {
-        "js": 401288,
-        "css": 74548,
-        "png": 560187,
+        "js": 423309,
+        "css": 78118,
+        "png": 9824,
         "svg": 26499,
         "woff": 443700,
-        "jpg": 177981,
+        "webp": 137648,
         "/api/hea": 289
       },
       "fonts": [
@@ -1004,12 +1006,12 @@
       ],
       "unnamedButtons": 3,
       "resourceCount": 13,
-      "encodedBytes": 1709175,
+      "encodedBytes": 1143957,
       "byType": {
-        "js": 401288,
-        "css": 74548,
-        "jpg": 177981,
-        "png": 560187,
+        "js": 423309,
+        "css": 78118,
+        "png": 9824,
+        "webp": 137648,
         "svg": 26499,
         "woff": 443700,
         "/api/hea": 289
@@ -1019,6 +1021,226 @@
         "Inter"
       ],
       "textLength": 2513,
+      "consoleErrors": []
+    },
+    "privacy-desktop": {
+      "route": "/privacy-policy",
+      "status": 200,
+      "title": "Политика обработки персональных данных — ПРЕОРА",
+      "description": "Политика обработки персональных данных ООО «ПРЕОРА»: категории данных, цели и основания обработки, сроки хранения, права субъектов и контакты оператора.",
+      "lang": "ru",
+      "viewport": {
+        "width": 1440,
+        "height": 900,
+        "scrollWidth": 1440,
+        "scrollHeight": 3842
+      },
+      "overflowX": false,
+      "h1s": [
+        "Политика обработки персональных данных"
+      ],
+      "h2Count": 12,
+      "headings": [
+        {
+          "level": "H1",
+          "text": "Политика обработки персональных данных"
+        },
+        {
+          "level": "H2",
+          "text": "1. Общие положения"
+        },
+        {
+          "level": "H2",
+          "text": "2. Категории обрабатываемых персональных данных"
+        },
+        {
+          "level": "H2",
+          "text": "3. Цели обработки персональных данных"
+        },
+        {
+          "level": "H2",
+          "text": "4. Правовые основания обработки"
+        },
+        {
+          "level": "H2",
+          "text": "5. Порядок сбора, хранения и использования персональных данных"
+        },
+        {
+          "level": "H2",
+          "text": "6. Срок хранения персональных данных"
+        },
+        {
+          "level": "H2",
+          "text": "7. Права субъектов персональных данных"
+        },
+        {
+          "level": "H2",
+          "text": "8. Cookies и аналитические данные"
+        },
+        {
+          "level": "H2",
+          "text": "9. Изменения в Политике"
+        },
+        {
+          "level": "H2",
+          "text": "10. Контактная информация"
+        },
+        {
+          "level": "H2",
+          "text": "Помощник по подбору ИБП"
+        },
+        {
+          "level": "H2",
+          "text": "Оставить заявку"
+        }
+      ],
+      "landmarks": {
+        "header": 3,
+        "nav": 3,
+        "main": 1,
+        "footer": 2
+      },
+      "images": {
+        "total": 2,
+        "missingAlt": 0,
+        "emptyAlt": 0
+      },
+      "controls": 7,
+      "unlabelledControls": [],
+      "interactiveCount": 35,
+      "smallTargetCount": 25,
+      "smallTargetExamples": [
+        "ПРЕОРА — на главную",
+        "+7 (495) 781-43-46",
+        "Главная",
+        "исходная редакция на preora.com",
+        "info@preora.com",
+        "info@preora.com",
+        "preora.com/privacy-policy/",
+        "info@preora.com"
+      ],
+      "unnamedButtons": 0,
+      "resourceCount": 9,
+      "encodedBytes": 1011081,
+      "byType": {
+        "css": 78118,
+        "js": 423309,
+        "png": 9824,
+        "svg": 26499,
+        "woff": 443700,
+        "/api/hea": 289
+      },
+      "fonts": [
+        "Bounded",
+        "Inter"
+      ],
+      "textLength": 5865,
+      "consoleErrors": []
+    },
+    "confidentiality-desktop": {
+      "route": "/confidentiality",
+      "status": 200,
+      "title": "Политика конфиденциальности — ПРЕОРА",
+      "description": "Политика конфиденциальности сайта preora.com: какая информация собирается, как используется и защищается, кому может передаваться и как реализовать права пользователя.",
+      "lang": "ru",
+      "viewport": {
+        "width": 1440,
+        "height": 900,
+        "scrollWidth": 1440,
+        "scrollHeight": 3248
+      },
+      "overflowX": false,
+      "h1s": [
+        "Политика конфиденциальности"
+      ],
+      "h2Count": 10,
+      "headings": [
+        {
+          "level": "H1",
+          "text": "Политика конфиденциальности"
+        },
+        {
+          "level": "H2",
+          "text": "1. Информация, которую мы собираем"
+        },
+        {
+          "level": "H2",
+          "text": "2. Как мы используем полученную информацию"
+        },
+        {
+          "level": "H2",
+          "text": "3. Передача данных третьим лицам"
+        },
+        {
+          "level": "H2",
+          "text": "4. Защита информации"
+        },
+        {
+          "level": "H2",
+          "text": "5. Ссылки на сторонние сайты"
+        },
+        {
+          "level": "H2",
+          "text": "6. Права пользователя"
+        },
+        {
+          "level": "H2",
+          "text": "7. Изменения в Политике конфиденциальности"
+        },
+        {
+          "level": "H2",
+          "text": "8. Контакты"
+        },
+        {
+          "level": "H2",
+          "text": "Помощник по подбору ИБП"
+        },
+        {
+          "level": "H2",
+          "text": "Оставить заявку"
+        }
+      ],
+      "landmarks": {
+        "header": 3,
+        "nav": 3,
+        "main": 1,
+        "footer": 2
+      },
+      "images": {
+        "total": 2,
+        "missingAlt": 0,
+        "emptyAlt": 0
+      },
+      "controls": 7,
+      "unlabelledControls": [],
+      "interactiveCount": 35,
+      "smallTargetCount": 24,
+      "smallTargetExamples": [
+        "ПРЕОРА — на главную",
+        "+7 (495) 781-43-46",
+        "Главная",
+        "исходная редакция на preora.com",
+        "info@preora.com",
+        "info@preora.com",
+        "info@preora.com",
+        "8 (495) 781 43 46"
+      ],
+      "unnamedButtons": 0,
+      "resourceCount": 9,
+      "encodedBytes": 1009155,
+      "byType": {
+        "css": 78118,
+        "js": 423309,
+        "png": 9824,
+        "svg": 26499,
+        "woff": 443700,
+        "/api/hea": 289
+      },
+      "fonts": [
+        "Bounded",
+        "Inter"
+      ],
+      "textLength": 4961,
       "consoleErrors": []
     },
     "home-mobile": {
@@ -1031,7 +1253,7 @@
         "width": 390,
         "height": 844,
         "scrollWidth": 390,
-        "scrollHeight": 14738
+        "scrollHeight": 14641
       },
       "overflowX": false,
       "h1s": [
@@ -1202,13 +1424,13 @@
         "Читать"
       ],
       "unnamedButtons": 3,
-      "resourceCount": 13,
-      "encodedBytes": 2311202,
+      "resourceCount": 14,
+      "encodedBytes": 1290548,
       "byType": {
-        "js": 401288,
-        "css": 74548,
-        "png": 606504,
-        "jpg": 708571,
+        "js": 423309,
+        "css": 78118,
+        "webp": 259090,
+        "png": 9824,
         "svg": 26499,
         "woff": 443700,
         "/api/hea": 289
@@ -1358,13 +1580,14 @@
       ],
       "unnamedButtons": 0,
       "resourceCount": 10,
-      "encodedBytes": 1142092,
+      "encodedBytes": 1049157,
       "byType": {
-        "js": 401288,
-        "css": 74548,
-        "png": 141176,
+        "js": 423309,
+        "css": 78118,
+        "png": 9824,
         "svg": 26499,
         "woff": 443700,
+        "webp": 12942,
         "/api/hea": 289
       },
       "fonts": [
@@ -1460,11 +1683,12 @@
       ],
       "unnamedButtons": 0,
       "resourceCount": 10,
-      "encodedBytes": 1115404,
+      "encodedBytes": 1022472,
       "byType": {
-        "js": 401288,
-        "css": 74548,
-        "png": 141176,
+        "css": 78118,
+        "js": 423309,
+        "webp": 12942,
+        "png": 9824,
         "svg": 26499,
         "woff": 443700,
         "/api/hea": 289
@@ -1594,13 +1818,13 @@
       ],
       "unnamedButtons": 0,
       "resourceCount": 10,
-      "encodedBytes": 1694580,
+      "encodedBytes": 1218718,
       "byType": {
-        "js": 401288,
-        "css": 74548,
+        "css": 78118,
+        "js": 423309,
         "png": 9824,
         "svg": 26499,
-        "jpg": 708571,
+        "webp": 207232,
         "woff": 443700,
         "/api/hea": 289
       },
@@ -1705,10 +1929,10 @@
       ],
       "unnamedButtons": 0,
       "resourceCount": 9,
-      "encodedBytes": 990241,
+      "encodedBytes": 1015716,
       "byType": {
-        "js": 401288,
-        "css": 74548,
+        "css": 78118,
+        "js": 423309,
         "png": 9824,
         "svg": 26499,
         "woff": 443700,
@@ -1827,14 +2051,14 @@
       ],
       "unnamedButtons": 0,
       "resourceCount": 13,
-      "encodedBytes": 1256184,
+      "encodedBytes": 1088466,
       "byType": {
-        "js": 401288,
-        "css": 74548,
+        "js": 423309,
+        "css": 78118,
         "png": 9824,
         "svg": 26499,
         "woff": 443700,
-        "jpg": 269361,
+        "webp": 76166,
         "/api/hea": 289
       },
       "fonts": [
@@ -1918,14 +2142,14 @@
       ],
       "unnamedButtons": 4,
       "resourceCount": 13,
-      "encodedBytes": 1707061,
+      "encodedBytes": 1141840,
       "byType": {
-        "js": 401288,
-        "css": 74548,
-        "png": 560187,
+        "js": 423309,
+        "css": 78118,
+        "png": 9824,
         "svg": 26499,
         "woff": 443700,
-        "jpg": 177981,
+        "webp": 137648,
         "/api/hea": 289
       },
       "fonts": [
@@ -2013,12 +2237,12 @@
       ],
       "unnamedButtons": 3,
       "resourceCount": 11,
-      "encodedBytes": 1306711,
+      "encodedBytes": 1080005,
       "byType": {
-        "css": 74548,
-        "js": 401288,
-        "jpg": 109548,
-        "png": 226156,
+        "js": 423309,
+        "css": 78118,
+        "png": 9824,
+        "webp": 73696,
         "svg": 26499,
         "woff": 443700,
         "/api/hea": 289
@@ -2028,6 +2252,226 @@
         "Inter"
       ],
       "textLength": 2435,
+      "consoleErrors": []
+    },
+    "privacy-mobile": {
+      "route": "/privacy-policy",
+      "status": 200,
+      "title": "Политика обработки персональных данных — ПРЕОРА",
+      "description": "Политика обработки персональных данных ООО «ПРЕОРА»: категории данных, цели и основания обработки, сроки хранения, права субъектов и контакты оператора.",
+      "lang": "ru",
+      "viewport": {
+        "width": 390,
+        "height": 844,
+        "scrollWidth": 390,
+        "scrollHeight": 6547
+      },
+      "overflowX": false,
+      "h1s": [
+        "Политика обработки персональных данных"
+      ],
+      "h2Count": 12,
+      "headings": [
+        {
+          "level": "H1",
+          "text": "Политика обработки персональных данных"
+        },
+        {
+          "level": "H2",
+          "text": "1. Общие положения"
+        },
+        {
+          "level": "H2",
+          "text": "2. Категории обрабатываемых персональных данных"
+        },
+        {
+          "level": "H2",
+          "text": "3. Цели обработки персональных данных"
+        },
+        {
+          "level": "H2",
+          "text": "4. Правовые основания обработки"
+        },
+        {
+          "level": "H2",
+          "text": "5. Порядок сбора, хранения и использования персональных данных"
+        },
+        {
+          "level": "H2",
+          "text": "6. Срок хранения персональных данных"
+        },
+        {
+          "level": "H2",
+          "text": "7. Права субъектов персональных данных"
+        },
+        {
+          "level": "H2",
+          "text": "8. Cookies и аналитические данные"
+        },
+        {
+          "level": "H2",
+          "text": "9. Изменения в Политике"
+        },
+        {
+          "level": "H2",
+          "text": "10. Контактная информация"
+        },
+        {
+          "level": "H2",
+          "text": "Помощник по подбору ИБП"
+        },
+        {
+          "level": "H2",
+          "text": "Оставить заявку"
+        }
+      ],
+      "landmarks": {
+        "header": 3,
+        "nav": 3,
+        "main": 1,
+        "footer": 2
+      },
+      "images": {
+        "total": 2,
+        "missingAlt": 0,
+        "emptyAlt": 0
+      },
+      "controls": 7,
+      "unlabelledControls": [],
+      "interactiveCount": 30,
+      "smallTargetCount": 24,
+      "smallTargetExamples": [
+        "ПРЕОРА — на главную",
+        "Открыть меню",
+        "Главная",
+        "исходная редакция на preora.com",
+        "info@preora.com",
+        "info@preora.com",
+        "preora.com/privacy-policy/",
+        "info@preora.com"
+      ],
+      "unnamedButtons": 0,
+      "resourceCount": 9,
+      "encodedBytes": 1011081,
+      "byType": {
+        "js": 423309,
+        "css": 78118,
+        "png": 9824,
+        "svg": 26499,
+        "woff": 443700,
+        "/api/hea": 289
+      },
+      "fonts": [
+        "Bounded",
+        "Inter"
+      ],
+      "textLength": 5787,
+      "consoleErrors": []
+    },
+    "confidentiality-mobile": {
+      "route": "/confidentiality",
+      "status": 200,
+      "title": "Политика конфиденциальности — ПРЕОРА",
+      "description": "Политика конфиденциальности сайта preora.com: какая информация собирается, как используется и защищается, кому может передаваться и как реализовать права пользователя.",
+      "lang": "ru",
+      "viewport": {
+        "width": 390,
+        "height": 844,
+        "scrollWidth": 390,
+        "scrollHeight": 5563
+      },
+      "overflowX": false,
+      "h1s": [
+        "Политика конфиденциальности"
+      ],
+      "h2Count": 10,
+      "headings": [
+        {
+          "level": "H1",
+          "text": "Политика конфиденциальности"
+        },
+        {
+          "level": "H2",
+          "text": "1. Информация, которую мы собираем"
+        },
+        {
+          "level": "H2",
+          "text": "2. Как мы используем полученную информацию"
+        },
+        {
+          "level": "H2",
+          "text": "3. Передача данных третьим лицам"
+        },
+        {
+          "level": "H2",
+          "text": "4. Защита информации"
+        },
+        {
+          "level": "H2",
+          "text": "5. Ссылки на сторонние сайты"
+        },
+        {
+          "level": "H2",
+          "text": "6. Права пользователя"
+        },
+        {
+          "level": "H2",
+          "text": "7. Изменения в Политике конфиденциальности"
+        },
+        {
+          "level": "H2",
+          "text": "8. Контакты"
+        },
+        {
+          "level": "H2",
+          "text": "Помощник по подбору ИБП"
+        },
+        {
+          "level": "H2",
+          "text": "Оставить заявку"
+        }
+      ],
+      "landmarks": {
+        "header": 3,
+        "nav": 3,
+        "main": 1,
+        "footer": 2
+      },
+      "images": {
+        "total": 2,
+        "missingAlt": 0,
+        "emptyAlt": 0
+      },
+      "controls": 7,
+      "unlabelledControls": [],
+      "interactiveCount": 30,
+      "smallTargetCount": 24,
+      "smallTargetExamples": [
+        "ПРЕОРА — на главную",
+        "Открыть меню",
+        "Главная",
+        "исходная редакция на preora.com",
+        "info@preora.com",
+        "info@preora.com",
+        "8 (495) 781 43 46",
+        "info@preora.com"
+      ],
+      "unnamedButtons": 0,
+      "resourceCount": 9,
+      "encodedBytes": 1009155,
+      "byType": {
+        "js": 423309,
+        "css": 78118,
+        "png": 9824,
+        "svg": 26499,
+        "woff": 443700,
+        "/api/hea": 289
+      },
+      "fonts": [
+        "Bounded",
+        "Inter"
+      ],
+      "textLength": 4883,
       "consoleErrors": []
     }
   },
@@ -2227,7 +2671,7 @@
   ],
   "interactions": {
     "recommendationText": "ПРЕДВАРИТЕЛЬНЫЙ ПОДБОР | Модульные ИБП | PREORA UPSP MOD FM | 10–150 кВт | Открыть карточку | Ещё варианты: | PREORA UPSP MOD 20 до 200 кВт | PREORA UPSP MOD 25 до 250 кВт | Это ориентир по публичному каталогу. Конфигурацию, батареи, цену и срок подтверждает инженер.",
-    "assistantSuccessText": "Готово. Заявка сохранена. Сейчас нерабочее время — передадим её инженеру, когда начнётся рабочий день: ежедневно с 9:00 до 18:00 (МСК). Номер обращения: PR-20261222-CC7C6D. Если удобнее, инженеру можно позвонить: +7 (495) 781-43-46. | +7 (495) 781-43-46",
+    "assistantSuccessText": "Готово. Заявка сохранена. Сейчас нерабочее время — передадим её инженеру, когда начнётся рабочий день: ежедневно с 9:00 до 18:00 (МСК). Номер обращения: PR-20261222-A5CB54. Если удобнее, инженеру можно позвонить: +7 (495) 781-43-46. | +7 (495) 781-43-46",
     "assistantConsoleErrors": []
   }
 }

@@ -5,7 +5,7 @@ import fs from 'node:fs/promises';
 import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { COMPANY, PRODUCTS } from '../shared/catalog.js';
+import { COMPANY, PRODUCTS, SITE_URL } from '../shared/catalog.js';
 import { processMessage, summarizeDraft, createInitialDraft } from '../shared/assistant.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -325,7 +325,7 @@ export function createApp(options = {}) {
       serviceType: draft?.serviceType || '',
       draft,
       dialogSummary: draft ? summarizeDraft(draft) : '',
-      consent: { granted: true, at: now.toISOString(), policy: 'https://www.preora.com/privacy-policy/' },
+      consent: { granted: true, at: now.toISOString(), policy: `${SITE_URL}/privacy-policy` },
       delivery: { channel: env.LEAD_WEBHOOK_URL ? 'webhook' : 'local', status: 'pending' },
     };
     try {

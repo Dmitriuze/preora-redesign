@@ -133,12 +133,27 @@ try {
     assert.match(articleHtml, /"@type":"NewsArticle"/);
     assert.match(articleHtml, /<h1>Энергия, которой можно доверять/);
 
+    const privacyHtml = await (await fetch(`${BASE}/privacy-policy`)).text();
+    assert.match(privacyHtml, /<title>Политика обработки персональных данных — ПРЕОРА<\/title>/);
+    assert.match(privacyHtml, /<h1>Политика обработки персональных данных<\/h1>/);
+    assert.match(privacyHtml, /10\. Контактная информация/);
+    assert.match(privacyHtml, /"@type":"WebPage"/);
+    assert.match(privacyHtml, /<link rel="canonical" href="https:\/\/www\.preora\.com\/privacy-policy">/);
+    const privacySlash = await fetch(`${BASE}/privacy-policy/`);
+    assert.equal(privacySlash.status, 200);
+    const privacySlashHtml = await privacySlash.text();
+    assert.match(privacySlashHtml, /<h1>Политика обработки персональных данных<\/h1>/);
+    const confidentialityHtml = await (await fetch(`${BASE}/confidentiality`)).text();
+    assert.match(confidentialityHtml, /<h1>Политика конфиденциальности<\/h1>/);
+    assert.match(confidentialityHtml, /8\. Контакты/);
+
     const robots = await (await fetch(`${BASE}/robots.txt`)).text();
     assert.match(robots, /Disallow: \/api\//);
     assert.match(robots, /Sitemap: https:\/\/www\.preora\.com\/sitemap\.xml/);
     const sitemap = await (await fetch(`${BASE}/sitemap.xml`)).text();
-    assert.equal((sitemap.match(/<loc>/g) || []).length, 28);
+    assert.equal((sitemap.match(/<loc>/g) || []).length, 30);
     assert.match(sitemap, /https:\/\/www\.preora\.com\/catalog\/preora-upsp-mod-fm<\/loc>/);
+    assert.match(sitemap, /https:\/\/www\.preora\.com\/privacy-policy<\/loc>/);
 
     const missing = await fetch(`${BASE}/definitely-missing-page`);
     assert.equal(missing.status, 404);
@@ -318,7 +333,7 @@ try {
       await panel.waitFor({ state: 'visible' });
       await page.getByLabel('Модель или серия').fill('TM33');
       await page.getByText('Найдено моделей: 1').waitFor();
-      for (const route of ['/about', '/service', '/news', '/news/energiya-kotoroy-mozhno-doveryat', '/catalog/preora-upsp-mod-100', '/missing-page']) {
+      for (const route of ['/about', '/service', '/news', '/news/energiya-kotoroy-mozhno-doveryat', '/catalog/preora-upsp-mod-100', '/privacy-policy', '/confidentiality', '/missing-page']) {
         const errorsBefore = errors.length;
         await page.goto(`${BASE}${route}`, { waitUntil: 'networkidle' });
         await expectNoHorizontalOverflow(page, `${route}-mobile`);

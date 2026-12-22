@@ -16,9 +16,15 @@ const priorityFor = (route) => {
   if (route.startsWith('/catalog/')) return '0.7';
   if (route === '/about') return '0.7';
   if (route === '/contacts') return '0.6';
+  if (route === '/privacy-policy' || route === '/confidentiality') return '0.2';
   return '0.6';
 };
-const changefreqFor = (route) => (route === '/' ? 'weekly' : route === '/catalog' || route === '/news' ? 'weekly' : 'monthly');
+const changefreqFor = (route) => {
+  if (route === '/') return 'weekly';
+  if (route === '/catalog' || route === '/news') return 'weekly';
+  if (route === '/privacy-policy' || route === '/confidentiality') return 'yearly';
+  return 'monthly';
+};
 
 const sitemap = [
   '<?xml version="1.0" encoding="UTF-8"?>',

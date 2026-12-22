@@ -69,8 +69,10 @@ describe('сгенерированные SEO-файлы', () => {
     expect(sitemap).toContain('https://www.preora.com/</loc>');
     expect(sitemap).toContain('https://www.preora.com/catalog/preora-upsp-mod-fm</loc>');
     expect(sitemap).toContain('https://www.preora.com/news/ups-mod-medicine</loc>');
+    expect(sitemap).toContain('https://www.preora.com/privacy-policy</loc>');
+    expect(sitemap).toContain('https://www.preora.com/confidentiality</loc>');
     expect(sitemap).not.toContain('/api/');
-    expect(ROUTES.length).toBe(28);
+    expect(ROUTES.length).toBe(30);
   });
 
   it('robots.txt запрещает API и указывает sitemap', () => {

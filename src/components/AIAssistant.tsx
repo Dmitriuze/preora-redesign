@@ -188,9 +188,9 @@ function ChatLeadForm() {
           />
           <span>
             Согласен на обработку персональных данных по{' '}
-            <a href="https://www.preora.com/privacy-policy/" target="_blank" rel="noopener noreferrer">
+            <Link to="/privacy-policy" target="_blank" rel="noopener noreferrer">
               политике
-            </a>
+            </Link>
             . *
           </span>
         </label>

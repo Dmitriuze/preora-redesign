@@ -10,12 +10,13 @@
 
 ## Решение
 
-1. **Единый реестр маршрутов** `scripts/seo-routes.mjs`: статические страницы + 18 моделей + 4 статьи. Из него генерируются `public/sitemap.xml` (28 URL) и `public/robots.txt` (`Disallow: /api/`).
+1. **Единый реестр маршрутов** `scripts/seo-routes.mjs`: 8 статических страниц (включая две политики) + 18 моделей + 4 статьи = 30 URL. Из него генерируются `public/sitemap.xml` и `public/robots.txt` (`Disallow: /api/`).
 2. **Метаданные через хук `useSeo`**: `title`, `description`, `robots`, canonical, Open Graph/Twitter и JSON-LD (`Organization`, `WebSite`, `CollectionPage`, `Product`, `AboutPage`, `ContactPage`, `Service`, `FAQPage`, `NewsArticle`). Для 404 и отсутствующих сущностей — `noindex, nofollow`.
 3. **Prerender после `vite build`**: Playwright открывает каждый маршрут на локальном production-сервере, дожидается отрисовки и метаданных и сохраняет `document.documentElement.outerHTML` в `dist/<route>/index.html`. Главная остаётся `dist/index.html`; исходный пустой каркас — `dist/_spa.html`.
 4. **Маршрутизация на сервере:** известные маршруты отдают свой статический HTML (включая `/contacts/` со слешем); неизвестные — `_spa.html` с HTTP 404; статика и API имеют приоритет. Приложение по-прежнему рендерится через `createRoot`, поэтому расхождений гидратации нет: пререндеренный DOM заменяется тем же React-деревом. Отказ от `hydrateRoot` сознательный — иначе состояние, зависящее от `fetch('/api/health')`, давало бы hydration mismatch.
 5. **Безопасность:** глобальные заголовки `Content-Security-Policy` (`default-src 'self'`, `script-src 'self'`, `frame-ancestors 'none'` и др.), `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`. CSP не требует небезопасных inline-скриптов; JSON-LD — неисполняемый data-блок.
 6. **Сборка без Chrome:** если Chrome/Chromium не найден, prerender пропускается с предупреждением; SPA-сборка и API остаются работоспособны, но SEO-снапшоты не создаются.
+7. **Отдельная статическая демо-сборка для GitHub Pages** (`npm run build:pages`): HashRouter, клиентский помощник на том же `shared/assistant.js`, заявки в `localStorage` с явной пометкой «демо», без API/CRM. Для этого DOM-пути к изображениям стали относительными (`brand/...`) при `<base href="%BASE_URL%">`, а шрифты собираются Vite из `src/assets/fonts`.
 
 ## Альтернативы
 

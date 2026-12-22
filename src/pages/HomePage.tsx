@@ -71,7 +71,7 @@ export function HomePage() {
     <>
       <section className="hero" aria-labelledby="hero-title">
         <div className="hero__bg" aria-hidden="true">
-          <img src="brand/hero-data-center.jpg" alt="" width="1920" height="900" />
+          <img src="brand/hero-data-center.webp" alt="" width="1920" height="900" />
         </div>
         <div className="container hero__inner">
           <div className="hero__copy">
@@ -80,7 +80,7 @@ export function HomePage() {
               <span className="hero__eyebrow-tail">с 2007 года</span>
             </p>
             <h1 id="hero-title" className="hero__title">
-              Бесперебойность, продуманная <em>до последнего модуля</em>
+              <span className="hero__keep">Бесперебойность,</span> продуманная <em>до последнего модуля</em>
             </h1>
             <p className="hero__lead">
               ИБП PREORA UPSP, инженерный подбор и сервис. Один подрядчик отвечает за питание вашей инфраструктуры — от
@@ -107,7 +107,7 @@ export function HomePage() {
                 <span className="hero-product__status"><i aria-hidden="true" /> N+X</span>
               </div>
               <div className="hero-product__media">
-                <img src="brand/products/modular-hero.png" alt="Модульный ИБП PREORA UPSP MOD в шкафу" width="800" height="700" />
+                <img src="brand/products/modular-hero.webp" alt="Модульный ИБП PREORA UPSP MOD в шкафу" width="800" height="700" />
               </div>
               <div className="hero-product__specs">
                 <div><strong>до 1 200 кВт</strong><span>на систему</span></div>
@@ -317,7 +317,7 @@ export function HomePage() {
               Подбираем решения для объектов, где перерыв в питании влияет на пациентов, данные, производство или выручку.
             </p>
             <div className="industries-photo">
-              <img src="brand/industry-data-center.jpg" alt="Серверные стойки в центре обработки данных" loading="lazy" width="900" height="600" />
+              <img src="brand/industry-data-center.webp" alt="Серверные стойки в центре обработки данных" loading="lazy" width="900" height="600" />
               <div className="industries-photo__caption">
                 <span><Icon name="layers" size={18} /> ЦОД и телекоммуникации</span>
                 <p>Защита ИТ-нагрузки и сетевой инфраструктуры.</p>

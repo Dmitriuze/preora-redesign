@@ -26,8 +26,10 @@ const ROUTES = {
   service: '/service',
   news: '/news',
   article: '/news/energiya-kotoroy-mozhno-doveryat',
+  privacy: '/privacy-policy',
+  confidentiality: '/confidentiality',
 };
-const SHOT_ROUTES = new Set(['home', 'catalog', 'product', 'contacts', 'service']);
+const SHOT_ROUTES = new Set(['home', 'catalog', 'product', 'contacts', 'service', 'privacy']);
 const FULL_ROUTES = new Set(['home', 'catalog']);
 
 function contrast(hexA, hexB) {

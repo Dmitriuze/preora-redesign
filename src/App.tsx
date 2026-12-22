@@ -11,6 +11,7 @@ import { AboutPage } from './pages/AboutPage';
 import { ContactsPage } from './pages/ContactsPage';
 import { ServicePage } from './pages/ServicePage';
 import { NewsPage, NewsArticlePage } from './pages/NewsPages';
+import { LegalPage } from './pages/LegalPage';
 import { NotFoundPage } from './pages/NotFoundPage';
 import { IS_STATIC_DEMO } from './lib/api';
 
@@ -56,6 +57,8 @@ export default function App() {
           <Route path="/service" element={<ServicePage />} />
           <Route path="/news" element={<NewsPage />} />
           <Route path="/news/:slug" element={<NewsArticlePage />} />
+          <Route path="/privacy-policy" element={<LegalPage slug="privacy-policy" />} />
+          <Route path="/confidentiality" element={<LegalPage slug="confidentiality" />} />
           <Route path="*" element={<NotFoundPage />} />
         </Routes>
       </main>

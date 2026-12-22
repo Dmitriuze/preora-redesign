@@ -40,7 +40,10 @@
 | UI-05 | 404 | Понятный экран и ссылка в каталог | `ui.test.tsx` | PASS |
 | SEO-01 | Абсолютные URL и canonical | Главная → `https://www.preora.com/`, вложенная страница → без слэша; внешние URL не меняются | `tests/unit/seo.test.tsx` → «строит абсолютные URL…» | PASS |
 | SEO-02 | Метаданные и JSON-LD | Хук обновляет title/description/robots/canonical/OG/Twitter и JSON-LD; noindex удаляет прежний JSON-LD | `seo.test.tsx` → два теста хука | PASS |
-| SEO-03 | Sitemap и robots | 28 `<loc>` (6 статических + 18 моделей + 4 статьи), есть товар и статья, нет `/api/`; robots запрещает API и указывает sitemap | `seo.test.tsx` → «сгенерированные SEO-файлы» | PASS |
+| SEO-03 | Sitemap и robots | 30 `<loc>` (8 статических, включая политики, + 18 моделей + 4 статьи), есть товар, статья и политика, нет `/api/`; robots запрещает API и указывает sitemap | `seo.test.tsx` → «сгенерированные SEO-файлы» | PASS |
+| LEG-01 | Полнота политик | В `shared/legal.js` 10 разделов политики ПДн и 8 разделов политики конфиденциальности; сохранены ключевые нормы (152-ФЗ, срок 3 года), контакты и дата | `tests/unit/legal.test.tsx` → «перенесены полностью…» | PASS |
+| LEG-02 | Страница политики ПДн | H1, 10 H2, кликабельные email/ссылки, локальные ссылки в футере, title/canonical/JSON-LD | `legal.test.tsx` → «страница политики ПДн…» | PASS |
+| LEG-03 | Политика конфиденциальности | H1, разделы 1–8, ссылки в боковом меню, title | `legal.test.tsx` → «страница политики конфиденциальности…» + E2E prerender | PASS |
 | SEO-04 | База и OG-обложка | `index.html` содержит canonical/OG, файл `og-preora.jpg` существует | `seo.test.tsx` + E2E `seo-prerender-and-production-security` | PASS |
 | SEC-01 | Security-заголовки | `GET /api/health` и `/` содержат CSP (`default-src 'self'`, `frame-ancestors 'none'`), nosniff, DENY | `server.test.ts` + E2E | PASS |
 | E2E-01 | Главная desktop + чат | 200, один H1, нет переполнения и ошибок консоли, диалог открывается/закрывается | `tests/e2e.mjs` → home-desktop-and-chat-open | PASS |
@@ -51,10 +54,11 @@
 | E2E-06 | Клавиатура | Esc закрывает диалог помощника и модальную форму | `keyboard-escape-and-focus` | PASS |
 | E2E-07 | Prerender и 404 | `/` и карточка товара отдают H1/метаданные/JSON-LD без выполнения JS; статья содержит NewsArticle; неизвестный адрес → HTTP 404; в браузере нет ошибок консоли при CSP | `seo-prerender-and-production-security` | PASS |
 | AUD-01 | Адаптивность | Ширины 320, 360, 390, 768, 1024, 1440 на 4 маршрутах → нет горизонтальной прокрутки | `scripts/audit_redesign.mjs` | PASS |
-| AUD-02 | Доступность форм | 16 страниц (8 × desktop/mobile) → 0 элементов формы без доступного имени; 1 H1 | `audit_redesign.mjs` | PASS |
-| AUD-03 | Консоль и сеть | 16 страниц → 0 ошибок консоли; ассеты локальные | `audit_redesign.mjs` | PASS |
+| AUD-02 | Доступность форм | 20 страниц (10 маршрутов × desktop/mobile, включая политики) → 0 элементов формы без доступного имени; 1 H1 | `audit_redesign.mjs` | PASS |
+| AUD-03 | Консоль и сеть | 20 страниц → 0 ошибок консоли; ассеты локальные | `audit_redesign.mjs` | PASS |
 | AUD-04 | Контраст ключевых пар | Текст на белом 6,38:1, на бумаге 5,9:1, CTA 6,28:1, приглушённый 5,03:1, ссылки 7,23:1 | `audit_redesign.mjs` | PASS |
-| AXE-01 | Доступность страниц | 9 маршрутов desktop + 5 ключевых mobile; WCAG 2.0/2.1/2.2 A/AA + best-practice; 0 нарушений | `scripts/audit_a11y.mjs` | PASS |
+| PERF-01 | Вес и WebP | Изображения переведены на WebP; главная ≈1,38 МБ desktop / ≈1,29 МБ mobile против ≈8,9 МБ исходника | `audit_redesign.mjs`, `scripts/optimize_images.py` | PASS |
+| AXE-01 | Доступность страниц | 11 маршрутов desktop + 7 ключевых mobile, включая юридические; WCAG 2.0/2.1/2.2 A/AA + best-practice; 0 нарушений | `scripts/audit_a11y.mjs` | PASS |
 | AXE-02 | Доступность интерактивных состояний | Открытые чат (desktop/mobile), форма заявки в чате, модальная форма, мобильное меню и фильтры; 0 нарушений | `audit_a11y.mjs` | PASS |
 | AXE-03 | Регрессия имени кнопки | Плавающая кнопка: доступное имя включает видимый текст «Подобрать ИБП … Помощник»; нет `label-content-name-mismatch` | `audit_a11y.mjs` + `ui.test.tsx` | PASS |
 
@@ -70,7 +74,8 @@
 ## Команды и окружение
 
 - Node.js v24.22.3, npm 11.19.1, Chrome 159, macOS (текущая рабочая среда).
-- `npm test` → 5 файлов, 46 тестов PASS.
-- `npm run test:e2e` → 7 сценариев PASS (включая production-сборку с prerender 28 маршрутов).
+- `npm test` → 6 файлов, 50 тестов PASS.
+- `npm run test:e2e` → 7 сценариев PASS (включая production-сборку с prerender 30 маршрутов).
 - `node scripts/audit_redesign.mjs` → PASS, отчёт `docs/audit/redesign-audit.json`, скриншоты `docs/screenshots`.
-- `node scripts/audit_a11y.mjs` → 20 сканов, 0 нарушений, отчёт `docs/audit/a11y-audit.json`.
+- `node scripts/audit_a11y.mjs` → 24 скана, 0 нарушений, отчёт `docs/audit/a11y-audit.json`.
+- GitHub Pages: статическая демо-сборка `npm run build:pages` опубликована в ветке `gh-pages`; проверена на мобильном viewport 390×844 (шрифты, изображения, подбор, демо-заявка в `localStorage`, 0 ошибок консоли).

@@ -235,7 +235,7 @@ export function CatalogPage() {
                     return (
                       <article className="product-card" key={product.slug}>
                         <Link to={`/catalog/${product.slug}`} className="product-card__media" tabIndex={-1} aria-hidden="true">
-                          <img src={category?.image || 'brand/products/modular.png'} alt="" loading="lazy" width="400" height="400" />
+                          <img src={category?.image || 'brand/products/modular.webp'} alt="" loading="lazy" width="400" height="400" />
                           <span className="product-card__tag">{category?.shortName}</span>
                         </Link>
                         <div className="product-card__body">
