@@ -1,0 +1,73 @@
+
+
+/* Start:/local/templates/preora/css/pages/policy.css?17804813951013*/
+.policy-banner {
+  width: 100%;
+  padding: 70px 0 80px;
+  background: url(/local/templates/preora/css/pages/../../img/common/bgBanner.jpg) center no-repeat;
+  background-size: cover;
+}
+
+.policy-banner__title {
+  font-size: 48px;
+  font-weight: 700;
+  color: #fff;
+  line-height: 1.2;
+  font-family: var(--Bounded);
+}
+
+.policy {
+  padding: 60px 0 80px;
+}
+
+.policy__content {
+  max-width: 860px;
+}
+
+.policy__intro {
+  font-size: 15px;
+  line-height: 1.75;
+  color: #555;
+  margin-bottom: 40px;
+}
+
+.policy__section {
+  margin-bottom: 36px;
+}
+
+.policy__section-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--textDark);
+  margin-bottom: 14px;
+}
+
+.policy__text {
+  font-size: 15px;
+  line-height: 1.75;
+  color: #555;
+  margin-bottom: 10px;
+}
+
+.policy__list {
+  padding-left: 22px;
+  font-size: 15px;
+  line-height: 1.75;
+  color: #555;
+  margin: 8px 0 12px;
+}
+
+.policy__list li {
+  margin-bottom: 6px;
+}
+
+.policy__updated {
+  margin-top: 48px;
+  padding-top: 24px;
+  border-top: 1px solid #e5e7eb;
+  font-size: 13px;
+  color: #9ca3af;
+}
+
+/* End */
+/* /local/templates/preora/css/pages/policy.css?17804813951013 */

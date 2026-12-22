@@ -1,0 +1,423 @@
+import express from 'express';
+import { z } from 'zod';
+import crypto from 'node:crypto';
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+import { COMPANY, PRODUCTS } from '../shared/catalog.js';
+import { processMessage, summarizeDraft, createInitialDraft } from '../shared/assistant.js';
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const DIST = path.join(ROOT, 'dist');
+
+const WORKING_TIMEZONE = 'Europe/Moscow';
+const WORKING_HOURS = { startHour: 9, endHour: 18, label: 'Ежедневно, 9:00–18:00 (МСК)' };
+
+export function isAfterHours(date = new Date()) {
+  const parts = new Intl.DateTimeFormat('en-GB', {
+    timeZone: WORKING_TIMEZONE,
+    hour: '2-digit',
+    minute: '2-digit',
+    hourCycle: 'h23',
+  }).formatToParts(date);
+  const hour = Number(parts.find((p) => p.type === 'hour')?.value ?? 0);
+  const minute = Number(parts.find((p) => p.type === 'minute')?.value ?? 0);
+  const minutes = hour * 60 + minute;
+  return !(minutes >= WORKING_HOURS.startHour * 60 && minutes < WORKING_HOURS.endHour * 60);
+}
+
+function moscowTime(date = new Date()) {
+  return new Intl.DateTimeFormat('ru-RU', {
+    timeZone: WORKING_TIMEZONE,
+    day: '2-digit',
+    month: '2-digit',
+    year: 'numeric',
+    hour: '2-digit',
+    minute: '2-digit',
+    hourCycle: 'h23',
+  }).format(date);
+}
+
+export function redactPII(text) {
+  return String(text || '')
+    .replace(/\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}\b/gi, '[email скрыт]')
+    .replace(/(?:\+?7|8)?[\s(-]*\d{3}[\s)-]*\d{3}[\s-]*\d{2}[\s-]*\d{2}\b/g, '[телефон скрыт]');
+}
+
+const draftSchema = z
+  .object({
+    intent: z.enum(['selection', 'service', 'contact']).nullable().optional(),
+    loadKw: z.number().min(0.1).max(100000).nullable().optional(),
+    loadUnit: z.string().max(8).nullable().optional(),
+    placement: z.string().max(40).nullable().optional(),
+    priority: z.string().max(60).nullable().optional(),
+    productSlug: z.string().max(80).nullable().optional(),
+    city: z.string().max(80).nullable().optional(),
+    serviceType: z.string().max(120).nullable().optional(),
+    readyForContact: z.boolean().optional(),
+    recommended: z.boolean().optional(),
+    sourceProduct: z.string().max(80).nullable().optional(),
+  })
+  .strip();
+
+const leadSchema = z
+  .object({
+    name: z.string().trim().min(2, 'Укажите имя').max(120, 'Слишком длинное имя'),
+    phone: z
+      .string()
+      .trim()
+      .min(6, 'Укажите телефон')
+      .max(30, 'Слишком длинный номер')
+      .refine((value) => {
+        const digits = value.replace(/\D/g, '');
+        return digits.length >= 10 && digits.length <= 15;
+      }, 'Проверьте номер телефона'),
+    company: z.string().trim().max(160).optional().default(''),
+    email: z.union([z.literal(''), z.string().trim().email('Проверьте email').max(160)]).optional().default(''),
+    comment: z.string().trim().max(1500).optional().default(''),
+    consent: z.literal(true, { errorMap: () => ({ message: 'Нужно согласие на обработку данных' }) }),
+    source: z.enum(['assistant', 'modal', 'product', 'contacts']).default('modal'),
+    city: z.string().trim().max(80).optional().default(''),
+    productSlug: z.string().trim().max(80).optional().default(''),
+    draft: draftSchema.optional(),
+    page: z.string().max(300).optional().default('/'),
+    website: z.string().max(200).optional().default(''),
+  })
+  .strip();
+
+const assistantSchema = z
+  .object({
+    messages: z
+      .array(
+        z
+          .object({
+            role: z.enum(['user', 'assistant']),
+            content: z.string().trim().min(1).max(1200),
+          })
+          .strict(),
+      )
+      .min(1)
+      .max(30),
+    draft: draftSchema.optional().default({}),
+  })
+  .strict();
+
+class LeadStore {
+  constructor(filePath) {
+    this.filePath = filePath;
+    this.queue = Promise.resolve();
+  }
+
+  async append(record) {
+    this.queue = this.queue.then(async () => {
+      await fs.mkdir(path.dirname(this.filePath), { recursive: true });
+      await fs.appendFile(this.filePath, JSON.stringify(record) + '\n', { encoding: 'utf8', mode: 0o600 });
+    });
+    await this.queue;
+  }
+
+  async all() {
+    try {
+      const raw = await fs.readFile(this.filePath, 'utf8');
+      return raw
+        .split('\n')
+        .filter(Boolean)
+        .map((line) => JSON.parse(line))
+        .filter((item) => item.type !== 'delivery');
+    } catch (error) {
+      if (error.code === 'ENOENT') return [];
+      throw error;
+    }
+  }
+}
+
+function createRateLimiter({ windowMs, max }) {
+  const hits = new Map();
+  return (req, res, next) => {
+    const now = Date.now();
+    const key = req.ip || req.socket.remoteAddress || 'unknown';
+    const entry = hits.get(key);
+    if (!entry || now > entry.resetAt) {
+      hits.set(key, { count: 1, resetAt: now + windowMs });
+      return next();
+    }
+    entry.count += 1;
+    if (entry.count > max) {
+      res.setHeader('Retry-After', String(Math.ceil((entry.resetAt - now) / 1000)));
+      return res.status(429).json({ error: 'Слишком много запросов. Попробуйте немного позже.' });
+    }
+    return next();
+  };
+}
+
+function buildSystemPrompt(draft) {
+  const lines = PRODUCTS.map(
+    (p) =>
+      `- ${p.name} — ${p.rangeLabel} (${p.subtitle}); исполнение: ${p.placement}; особенности: ${p.features.join('; ')}.`,
+  );
+  return [
+    'Ты — консультант-помощник по подбору ИБП компании ПРЕОРА (Россия). Ты помогаешь посетителю сайта до обращения к инженеру.',
+    'Твоя задача: коротко и по делу ответить на вопрос, помочь сориентироваться в линейке, не теряя доверия клиента. Пиши на русском, 2–4 предложения, без давления и без markdown-таблиц.',
+    'СТРОГИЕ ФАКТЫ. Опирайся только на сведения ниже и на сообщения пользователя. Не придумывай цены, наличие на складе, сроки поставки, срок гарантии, SLA, процент доступности, скидки, имена клиентов и технические параметры, которых нет в контексте.',
+    'Не обещай отсутствие простоя и не называй гарантированный срок реакции инженера. Если данных не хватает, скажи об этом и предложи передать задачу инженеру.',
+    'Помощник принимает сообщения круглосуточно, но инженеры работают по графику: ' + COMPANY.hours + '. Заявка, оставленная в нерабочее время, сохраняется и передаётся инженеру в рабочее время.',
+    'Не запрашивай в чате паспортные данные, платёжные реквизиты или пароли. Для контакта предложи короткую форму заявки в панели помощника.',
+    `Компания: ${COMPANY.name}, работает с ${COMPANY.since} года, телефон ${COMPANY.phone}, почта ${COMPANY.email}. На сайте заявлено более 1000 заказчиков и офисы в пяти городах.`,
+    `Текущие параметры обращения: ${summarizeDraft(draft)}`,
+    'Публичный каталог (данные сайта, не заменяют опросный лист):',
+    ...lines,
+  ].join('\n');
+}
+
+function llmConfig(env = process.env) {
+  const apiKey = env.LLM_API_KEY || env.OPENAI_API_KEY || '';
+  if (!apiKey) return null;
+  const baseUrl = (env.LLM_BASE_URL || 'https://api.openai.com/v1').replace(/\/$/, '');
+  return { apiKey, baseUrl, model: env.LLM_MODEL || 'gpt-4o-mini' };
+}
+
+async function enhanceWithLlm({ messages, draft, engineReply, config, fetchImpl = fetch }) {
+  const recent = messages.slice(-8).map((m) => ({ role: m.role, content: redactPII(m.content) }));
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 9000);
+  try {
+    const response = await fetchImpl(`${config.baseUrl}/chat/completions`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${config.apiKey}` },
+      body: JSON.stringify({
+        model: config.model,
+        temperature: 0.3,
+        max_tokens: 320,
+        messages: [
+          { role: 'system', content: buildSystemPrompt(draft) },
+          ...recent,
+          {
+            role: 'system',
+            content:
+              'Черновик ответа сценарного помощника (учти его факты и следующий шаг, но перепиши естественно): ' + engineReply.text,
+          },
+        ],
+      }),
+      signal: controller.signal,
+    });
+    if (!response.ok) throw new Error(`LLM HTTP ${response.status}`);
+    const data = await response.json();
+    const text = data?.choices?.[0]?.message?.content;
+    return typeof text === 'string' && text.trim() ? text.trim().slice(0, 1500) : null;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+export function createApp(options = {}) {
+  const env = options.env || process.env;
+  const app = express();
+  app.disable('x-powered-by');
+  app.set('trust proxy', false);
+  app.use((req, res, next) => {
+    res.setHeader('X-Content-Type-Options', 'nosniff');
+    res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
+    res.setHeader('X-Frame-Options', 'DENY');
+    res.setHeader('Permissions-Policy', 'camera=(), microphone=(), geolocation=()');
+    next();
+  });
+  app.use(express.json({ limit: '64kb' }));
+
+  const dataDir = options.dataDir || env.DATA_DIR || path.join(ROOT, '.data');
+  const store = new LeadStore(path.join(dataDir, 'leads.jsonl'));
+  const ai = llmConfig(env);
+  const fetchImpl = options.fetchImpl || fetch;
+  const assistantLimiter = createRateLimiter({ windowMs: 60_000, max: 30 });
+  const leadLimiter = createRateLimiter({ windowMs: 10 * 60_000, max: 10 });
+
+  app.get('/api/health', (req, res) => {
+    const now = new Date();
+    res.json({
+      status: 'ok',
+      assistant: { aiEnabled: Boolean(ai), model: ai ? ai.model : null, fallback: 'scenario' },
+      leads: { localStore: true, webhookConfigured: Boolean(env.LEAD_WEBHOOK_URL) },
+      workingHours: {
+        schedule: WORKING_HOURS.label,
+        timezone: WORKING_TIMEZONE,
+        afterHoursNow: isAfterHours(now),
+        moscowTime: moscowTime(now),
+      },
+    });
+  });
+
+  app.post('/api/assistant', assistantLimiter, async (req, res) => {
+    const parsed = assistantSchema.safeParse(req.body);
+    if (!parsed.success) {
+      return res.status(400).json({ error: 'Проверьте параметры сообщения.' });
+    }
+    const { messages } = parsed.data;
+    const last = [...messages].reverse().find((m) => m.role === 'user');
+    const draft = { ...createInitialDraft(), ...parsed.data.draft };
+    const engineReply = processMessage(last?.content || '', draft);
+    let reply = engineReply;
+    let aiUsed = false;
+    if (ai) {
+      const shouldEnhance = /\?|как |какие|какой|что такое|почему|можно ли|расскажи|подскажи|гарант|срок|стоимост|батаре|автоном|n\+x/i.test(
+        last?.content || '',
+      );
+      if (shouldEnhance && !engineReply.showLeadForm) {
+        try {
+          const enhanced = await enhanceWithLlm({ messages, draft: engineReply.draft, engineReply, config: ai, fetchImpl });
+          if (enhanced) {
+            reply = { ...engineReply, text: enhanced };
+            aiUsed = true;
+          }
+        } catch (error) {
+          console.warn('[assistant] LLM недоступна, использован сценарный ответ:', error.message);
+        }
+      }
+    }
+    res.json({
+      reply: {
+        text: reply.text,
+        quickReplies: reply.quickReplies || [],
+        recommendation: reply.recommendation || null,
+        showLeadForm: Boolean(reply.showLeadForm),
+      },
+      draft: reply.draft,
+      meta: { aiUsed, mode: aiUsed ? 'llm' : 'scenario' },
+    });
+  });
+
+  app.post('/api/leads', leadLimiter, async (req, res) => {
+    const parsed = leadSchema.safeParse(req.body);
+    if (!parsed.success) {
+      const fieldErrors = parsed.error.flatten().fieldErrors;
+      const first = Object.values(fieldErrors).flat().find(Boolean) || 'Проверьте поля формы.';
+      return res.status(400).json({ error: first, fields: fieldErrors });
+    }
+    const data = parsed.data;
+    // Скрытое honeypot-поле: бот получает нейтральный ответ, запись не создаётся.
+    if (data.website) {
+      return res.status(201).json({ id: null, saved: false, message: 'Спасибо!' });
+    }
+
+    const now = new Date();
+    const afterHours = isAfterHours(now);
+    const draft = data.draft ? { ...createInitialDraft(), ...data.draft } : null;
+    const id = `PR-${now.toISOString().slice(0, 10).replace(/-/g, '')}-${crypto.randomBytes(3).toString('hex').toUpperCase()}`;
+    const lead = {
+      type: 'lead',
+      id,
+      createdAt: now.toISOString(),
+      moscowTime: moscowTime(now),
+      afterHours,
+      source: data.source,
+      page: data.page,
+      name: data.name,
+      phone: data.phone,
+      phoneDigits: data.phone.replace(/\D/g, ''),
+      company: data.company,
+      email: data.email,
+      comment: data.comment,
+      city: data.city || draft?.city || '',
+      productSlug: data.productSlug || draft?.sourceProduct || '',
+      serviceType: draft?.serviceType || '',
+      draft,
+      dialogSummary: draft ? summarizeDraft(draft) : '',
+      consent: { granted: true, at: now.toISOString(), policy: 'https://www.preora.com/privacy-policy/' },
+      delivery: { channel: env.LEAD_WEBHOOK_URL ? 'webhook' : 'local', status: 'pending' },
+    };
+    try {
+      await store.append(lead);
+    } catch (error) {
+      console.error('[leads] Не удалось сохранить заявку:', error.message);
+      return res.status(503).json({ error: 'Не удалось сохранить обращение. Попробуйте ещё раз или позвоните нам.' });
+    }
+
+    let delivery = 'local';
+    if (env.LEAD_WEBHOOK_URL) {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 5000);
+      try {
+        const webhookResponse = await fetchImpl(env.LEAD_WEBHOOK_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(lead),
+          signal: controller.signal,
+        });
+        if (!webhookResponse.ok) throw new Error(`HTTP ${webhookResponse.status}`);
+        delivery = 'forwarded';
+      } catch (error) {
+        console.warn('[leads] Вебхук недоступен, заявка осталась в локальном хранилище:', error.message);
+        delivery = 'pending';
+      } finally {
+        clearTimeout(timer);
+      }
+      await store.append({ type: 'delivery', leadId: id, at: new Date().toISOString(), delivery }).catch(() => {});
+    }
+
+    res.status(201).json({
+      id,
+      saved: true,
+      createdAt: lead.createdAt,
+      afterHours,
+      delivery,
+      message: afterHours
+        ? 'Заявка сохранена. Сейчас нерабочее время — передадим её инженеру, когда начнётся рабочий день: ежедневно с 9:00 до 18:00 (МСК).'
+        : 'Заявка сохранена. Передадим её инженеру в рабочее время: ежедневно с 9:00 до 18:00 (МСК).',
+    });
+  });
+
+  if (options.serveStatic !== false) {
+    if (options.staticDir) {
+      app.use(express.static(options.staticDir));
+    } else if (process.env.NODE_ENV === 'production') {
+      app.use(
+        express.static(DIST, {
+          setHeaders(res, filePath) {
+            if (filePath.includes(`${path.sep}assets${path.sep}`)) {
+              res.setHeader('Cache-Control', 'public, max-age=31536000, immutable');
+            } else if (filePath.includes(`${path.sep}brand${path.sep}`)) {
+              res.setHeader('Cache-Control', 'public, max-age=604800');
+            } else if (filePath.endsWith('index.html')) {
+              res.setHeader('Cache-Control', 'no-cache');
+            }
+          },
+        }),
+      );
+      app.get('/{*splat}', (req, res, next) => {
+        if (req.path.startsWith('/api/')) return next();
+        res.setHeader('Cache-Control', 'no-cache');
+        return res.sendFile(path.join(DIST, 'index.html'));
+      });
+    }
+  }
+
+  app.use('/api', (req, res) => res.status(404).json({ error: 'Метод API не найден.' }));
+  // eslint-disable-next-line no-unused-vars
+  app.use((error, req, res, next) => {
+    if (error?.type === 'entity.parse.failed') {
+      return res.status(400).json({ error: 'Некорректный JSON в запросе.' });
+    }
+    console.error('[server] Внутренняя ошибка:', error.message);
+    return res.status(500).json({ error: 'Внутренняя ошибка сервера.' });
+  });
+  return app;
+}
+
+export async function startServer() {
+  const port = Number(process.env.PORT || 8787);
+  const host = process.env.HOST || '127.0.0.1';
+  const app = createApp();
+  return new Promise((resolve) => {
+    const server = app.listen(port, host, () => {
+      console.log(`Preora API and site: http://${host}:${port}`);
+      resolve(server);
+    });
+  });
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  startServer().catch((error) => {
+    console.error(error);
+    process.exit(1);
+  });
+}
+
+export { buildSystemPrompt, enhanceWithLlm, llmConfig, LeadStore };

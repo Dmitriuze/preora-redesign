@@ -1,0 +1,2225 @@
+{
+  "capturedAt": "2026-12-22T22:32:10.536Z",
+  "baseUrl": "http://127.0.0.1:8787",
+  "contrast": {
+    "body text #0e1219 on #ffffff": 18.76,
+    "secondary text #526076 on #ffffff": 6.38,
+    "secondary text #526076 on #f5f6f8": 5.9,
+    "CTA text #241207 on #ff6a00": 6.28,
+    "light text #c3beff on #0e1219": 10.84,
+    "hero lead #c9d1df on #090c12": 12.74,
+    "muted #627085 on #ffffff": 5.03,
+    "link #4b44c2 on #ffffff": 7.23
+  },
+  "pages": {
+    "home-desktop": {
+      "route": "/",
+      "status": 200,
+      "title": "ПРЕОРА — бесперебойность для критической инфраструктуры",
+      "description": "ПРЕОРА — производитель и поставщик ИБП PREORA UPSP от 1 кВт до 4,8 МВА. Инженерный подбор, поставка, монтаж и сервис по России. Помощник по подбору — круглосуточно.",
+      "lang": "ru",
+      "viewport": {
+        "width": 1440,
+        "height": 900,
+        "scrollWidth": 1440,
+        "scrollHeight": 7994
+      },
+      "overflowX": false,
+      "h1s": [
+        "Бесперебойность, продуманная до последнего модуля"
+      ],
+      "h2Count": 10,
+      "headings": [
+        {
+          "level": "H1",
+          "text": "Бесперебойность, продуманная до последнего модуля"
+        },
+        {
+          "level": "H2",
+          "text": "Три архитектуры — одна задача: защитить питание"
+        },
+        {
+          "level": "H3",
+          "text": "Модульные ИБП PREORA UPSP"
+        },
+        {
+          "level": "H3",
+          "text": "Моноблочные ИБП PREORA UPSP"
+        },
+        {
+          "level": "H3",
+          "text": "Промышленные ИБП PREORA UPSP"
+        },
+        {
+          "level": "H2",
+          "text": "Не знаете, какой ИБП нужен? Начнём с задачи."
+        },
+        {
+          "level": "H2",
+          "text": "Ответственность не заканчивается на отгрузке"
+        },
+        {
+          "level": "H3",
+          "text": "Разбираем задачу"
+        },
+        {
+          "level": "H3",
+          "text": "Подбираем конфигурацию"
+        },
+        {
+          "level": "H3",
+          "text": "Поставляем и запускаем"
+        },
+        {
+          "level": "H3",
+          "text": "Остаёмся на сервисе"
+        },
+        {
+          "level": "H3",
+          "text": "Без громких обещаний «нулевого простоя» на словах."
+        },
+        {
+          "level": "H2",
+          "text": "Оборудование работает — сервис рядом"
+        },
+        {
+          "level": "H3",
+          "text": "Пуско-наладочные работы"
+        },
+        {
+          "level": "H3",
+          "text": "Техническое обслуживание"
+        },
+        {
+          "level": "H3",
+          "text": "Диагностика и ремонт"
+        },
+        {
+          "level": "H3",
+          "text": "Проектирование и монтаж"
+        },
+        {
+          "level": "H2",
+          "text": "Где простой стоит дороже всего"
+        },
+        {
+          "level": "H3",
+          "text": "ЦОД и телекоммуникации"
+        },
+        {
+          "level": "H3",
+          "text": "Промышленность"
+        },
+        {
+          "level": "H3",
+          "text": "Медицина"
+        },
+        {
+          "level": "H3",
+          "text": "Энергетика"
+        },
+        {
+          "level": "H3",
+          "text": "Финансы и банки"
+        },
+        {
+          "level": "H3",
+          "text": "Транспортная инфраструктура"
+        },
+        {
+          "level": "H3",
+          "text": "Офисы и бизнес-центры"
+        },
+        {
+          "level": "H3",
+          "text": "Торговля и ритейл"
+        },
+        {
+          "level": "H2",
+          "text": "Инженерная компания, а не просто поставщик оборудования"
+        },
+        {
+          "level": "H2",
+          "text": "Что нового в ПРЕОРА"
+        },
+        {
+          "level": "H3",
+          "text": "Энергия, которой можно доверять: трансформаторные ИБП PREORA UPSP серии TR"
+        },
+        {
+          "level": "H3",
+          "text": "Встречаемся на МФЭС-2026: ПРЕОРА вместе с лидерами отрасли"
+        },
+        {
+          "level": "H3",
+          "text": "Выбор модульных решений ИБП PREORA UPSP серии MOD для медицинских учреждений"
+        },
+        {
+          "level": "H2",
+          "text": "Опишите задачу — подготовим следующий шаг к расчёту"
+        },
+        {
+          "level": "H2",
+          "text": "Помощник по подбору ИБП"
+        },
+        {
+          "level": "H2",
+          "text": "Оставить заявку"
+        }
+      ],
+      "landmarks": {
+        "header": 2,
+        "nav": 1,
+        "main": 1,
+        "footer": 2
+      },
+      "images": {
+        "total": 15,
+        "missingAlt": 0,
+        "emptyAlt": 4
+      },
+      "controls": 7,
+      "unlabelledControls": [],
+      "interactiveCount": 48,
+      "smallTargetCount": 23,
+      "smallTargetExamples": [
+        "ПРЕОРА — на главную",
+        "+7 (495) 781-43-46",
+        "Смотреть серию",
+        "Смотреть серию",
+        "Смотреть серию",
+        "Все сервисные направления",
+        "Все материалы",
+        "Читать"
+      ],
+      "unnamedButtons": 3,
+      "resourceCount": 14,
+      "encodedBytes": 2321685,
+      "byType": {
+        "css": 74314,
+        "js": 390699,
+        "png": 676663,
+        "jpg": 708571,
+        "svg": 26499,
+        "/api/hea": 289,
+        "woff": 443700
+      },
+      "fonts": [
+        "Bounded",
+        "Inter"
+      ],
+      "textLength": 7372,
+      "consoleErrors": []
+    },
+    "catalog-desktop": {
+      "route": "/catalog",
+      "status": 200,
+      "title": "ПРЕОРА — бесперебойность для критической инфраструктуры",
+      "description": "ПРЕОРА — производитель и поставщик ИБП PREORA UPSP от 1 кВт до 4,8 МВА. Инженерный подбор, поставка, монтаж и сервис по России. Помощник по подбору — круглосуточно.",
+      "lang": "ru",
+      "viewport": {
+        "width": 1440,
+        "height": 900,
+        "scrollWidth": 1440,
+        "scrollHeight": 4309
+      },
+      "overflowX": false,
+      "h1s": [
+        "Каталог ИБП для критической нагрузки"
+      ],
+      "h2Count": 3,
+      "headings": [
+        {
+          "level": "H1",
+          "text": "Каталог ИБП для критической нагрузки"
+        },
+        {
+          "level": "H2",
+          "text": "Подобрать модель"
+        },
+        {
+          "level": "H3",
+          "text": "PREORA UPSP MOD 100"
+        },
+        {
+          "level": "H3",
+          "text": "PREORA UPSP MOD 50"
+        },
+        {
+          "level": "H3",
+          "text": "PREORA UPSP MOD 30"
+        },
+        {
+          "level": "H3",
+          "text": "PREORA UPSP MOD 25"
+        },
+        {
+          "level": "H3",
+          "text": "PREORA UPSP MOD 20"
+        },
+        {
+          "level": "H3",
+          "text": "PREORA UPSP MOD FM"
+        },
+        {
+          "level": "H3",
+          "text": "PREORA UPSP TM11"
+        },
+        {
+          "level": "H3",
+          "text": "PREORA UPSP RM11"
+        },
+        {
+          "level": "H3",
+          "text": "PREORA UPSP TM33"
+        },
+        {
+          "level": "H3",
+          "text": "PREORA UPSP RM33"
+        },
+        {
+          "level": "H3",
+          "text": "PREORA UPSP TM31"
+        },
+        {
+          "level": "H3",
+          "text": "PREORA UPSP RM31"
+        },
+        {
+          "level": "H3",
+          "text": "PREORA UPSP ANA"
+        },
+        {
+          "level": "H3",
+          "text": "PREORA UPSP ANR"
+        },
+        {
+          "level": "H3",
+          "text": "PREORA UPSP NI"
+        },
+        {
+          "level": "H3",
+          "text": "PREORA UPSP ND"
+        },
+        {
+          "level": "H3",
+          "text": "PREORA UPSP CNG"
+        },
+        {
+          "level": "H3",
+          "text": "PREORA UPSP ADP"
+        },
+        {
+          "level": "H2",
+          "text": "Помощник по подбору ИБП"
+        },
+        {
+          "level": "H2",
+          "text": "Оставить заявку"
+        }
+      ],
+      "landmarks": {
+        "header": 2,
+        "nav": 2,
+        "main": 1,
+        "footer": 2
+      },
+      "images": {
+        "total": 20,
+        "missingAlt": 0,
+        "emptyAlt": 18
+      },
+      "controls": 15,
+      "unlabelledControls": [],
+      "interactiveCount": 110,
+      "smallTargetCount": 50,
+      "smallTargetExamples": [
+        "ПРЕОРА — на главную",
+        "+7 (495) 781-43-46",
+        "Главная",
+        "Подробнее",
+        "PREORA UPSP MOD 50",
+        "Подробнее",
+        "PREORA UPSP MOD 30",
+        "Подробнее"
+      ],
+      "unnamedButtons": 0,
+      "resourceCount": 11,
+      "encodedBytes": 1170736,
+      "byType": {
+        "js": 390699,
+        "css": 74314,
+        "png": 234285,
+        "svg": 26499,
+        "woff": 443700,
+        "/api/hea": 289
+      },
+      "fonts": [
+        "Bounded",
+        "Inter"
+      ],
+      "textLength": 4968,
+      "consoleErrors": []
+    },
+    "product-desktop": {
+      "route": "/catalog/preora-upsp-mod-100",
+      "status": 200,
+      "title": "ПРЕОРА — бесперебойность для критической инфраструктуры",
+      "description": "ПРЕОРА — производитель и поставщик ИБП PREORA UPSP от 1 кВт до 4,8 МВА. Инженерный подбор, поставка, монтаж и сервис по России. Помощник по подбору — круглосуточно.",
+      "lang": "ru",
+      "viewport": {
+        "width": 1440,
+        "height": 900,
+        "scrollWidth": 1440,
+        "scrollHeight": 3000
+      },
+      "overflowX": false,
+      "h1s": [
+        "PREORA UPSP MOD 100"
+      ],
+      "h2Count": 6,
+      "headings": [
+        {
+          "level": "H1",
+          "text": "PREORA UPSP MOD 100"
+        },
+        {
+          "level": "H2",
+          "text": "Ключевые особенности линейки"
+        },
+        {
+          "level": "H2",
+          "text": "Что известно по каталогу"
+        },
+        {
+          "level": "H2",
+          "text": "Другие решения модульные ибп"
+        },
+        {
+          "level": "H3",
+          "text": "PREORA UPSP MOD 50"
+        },
+        {
+          "level": "H3",
+          "text": "PREORA UPSP MOD 30"
+        },
+        {
+          "level": "H3",
+          "text": "PREORA UPSP MOD 25"
+        },
+        {
+          "level": "H2",
+          "text": "Проверим, подходит ли PREORA UPSP MOD 100 под вашу нагрузку"
+        },
+        {
+          "level": "H2",
+          "text": "Помощник по подбору ИБП"
+        },
+        {
+          "level": "H2",
+          "text": "Оставить заявку"
+        }
+      ],
+      "landmarks": {
+        "header": 2,
+        "nav": 2,
+        "main": 1,
+        "footer": 2
+      },
+      "images": {
+        "total": 6,
+        "missingAlt": 0,
+        "emptyAlt": 3
+      },
+      "controls": 7,
+      "unlabelledControls": [],
+      "interactiveCount": 41,
+      "smallTargetCount": 25,
+      "smallTargetExamples": [
+        "ПРЕОРА — на главную",
+        "+7 (495) 781-43-46",
+        "Главная",
+        "Каталог",
+        "Модульные ИБП",
+        "Вся линейка",
+        "PREORA UPSP MOD 50",
+        "Подробнее"
+      ],
+      "unnamedButtons": 0,
+      "resourceCount": 10,
+      "encodedBytes": 1077627,
+      "byType": {
+        "js": 390699,
+        "css": 74314,
+        "png": 141176,
+        "svg": 26499,
+        "/api/hea": 289,
+        "woff": 443700
+      },
+      "fonts": [
+        "Bounded",
+        "Inter"
+      ],
+      "textLength": 2563,
+      "consoleErrors": []
+    },
+    "about-desktop": {
+      "route": "/about",
+      "status": 200,
+      "title": "ПРЕОРА — бесперебойность для критической инфраструктуры",
+      "description": "ПРЕОРА — производитель и поставщик ИБП PREORA UPSP от 1 кВт до 4,8 МВА. Инженерный подбор, поставка, монтаж и сервис по России. Помощник по подбору — круглосуточно.",
+      "lang": "ru",
+      "viewport": {
+        "width": 1440,
+        "height": 900,
+        "scrollWidth": 1440,
+        "scrollHeight": 4519
+      },
+      "overflowX": false,
+      "h1s": [
+        "Инженерная компания с ответственностью за питание"
+      ],
+      "h2Count": 7,
+      "headings": [
+        {
+          "level": "H1",
+          "text": "Инженерная компания с ответственностью за питание"
+        },
+        {
+          "level": "H2",
+          "text": "Знаем, что стоит за бесперебойностью"
+        },
+        {
+          "level": "H2",
+          "text": "Полный цикл — в одной команде"
+        },
+        {
+          "level": "H3",
+          "text": "Собственное производство"
+        },
+        {
+          "level": "H3",
+          "text": "Один подрядчик"
+        },
+        {
+          "level": "H3",
+          "text": "Сервис и комплектующие"
+        },
+        {
+          "level": "H3",
+          "text": "Работа по России"
+        },
+        {
+          "level": "H2",
+          "text": "От интегратора — к собственному производству"
+        },
+        {
+          "level": "H2",
+          "text": "Задачи, где нельзя рисковать питанием"
+        },
+        {
+          "level": "H3",
+          "text": "Сортировочный центр для Магнита"
+        },
+        {
+          "level": "H3",
+          "text": "Сортировочный центр для Пятёрочки"
+        },
+        {
+          "level": "H3",
+          "text": "Производственный объект GREIF"
+        },
+        {
+          "level": "H3",
+          "text": "Инфраструктурный объект ЛУКОЙЛ"
+        },
+        {
+          "level": "H3",
+          "text": "Объект Роснефть"
+        },
+        {
+          "level": "H3",
+          "text": "Ресторанная сеть «Вкусно — и точка»"
+        },
+        {
+          "level": "H2",
+          "text": "Нужен подрядчик, который отвечает за результат?"
+        },
+        {
+          "level": "H2",
+          "text": "Помощник по подбору ИБП"
+        },
+        {
+          "level": "H2",
+          "text": "Оставить заявку"
+        }
+      ],
+      "landmarks": {
+        "header": 2,
+        "nav": 2,
+        "main": 1,
+        "footer": 2
+      },
+      "images": {
+        "total": 3,
+        "missingAlt": 0,
+        "emptyAlt": 0
+      },
+      "controls": 7,
+      "unlabelledControls": [],
+      "interactiveCount": 28,
+      "smallTargetCount": 16,
+      "smallTargetExamples": [
+        "ПРЕОРА — на главную",
+        "+7 (495) 781-43-46",
+        "Главная",
+        "ПРЕОРА — на главную",
+        "Модульные ИБП",
+        "Моноблочные ИБП",
+        "Промышленные ИБП",
+        "Сервис и обслуживание"
+      ],
+      "unnamedButtons": 0,
+      "resourceCount": 10,
+      "encodedBytes": 1654846,
+      "byType": {
+        "js": 390699,
+        "css": 74314,
+        "png": 9824,
+        "svg": 26499,
+        "jpg": 708571,
+        "woff": 443700,
+        "/api/hea": 289
+      },
+      "fonts": [
+        "Bounded",
+        "Inter"
+      ],
+      "textLength": 4318,
+      "consoleErrors": []
+    },
+    "contacts-desktop": {
+      "route": "/contacts",
+      "status": 200,
+      "title": "ПРЕОРА — бесперебойность для критической инфраструктуры",
+      "description": "ПРЕОРА — производитель и поставщик ИБП PREORA UPSP от 1 кВт до 4,8 МВА. Инженерный подбор, поставка, монтаж и сервис по России. Помощник по подбору — круглосуточно.",
+      "lang": "ru",
+      "viewport": {
+        "width": 1440,
+        "height": 900,
+        "scrollWidth": 1440,
+        "scrollHeight": 2522
+      },
+      "overflowX": false,
+      "h1s": [
+        "Контакты"
+      ],
+      "h2Count": 5,
+      "headings": [
+        {
+          "level": "H1",
+          "text": "Контакты"
+        },
+        {
+          "level": "H2",
+          "text": "Офисы и центральный склад"
+        },
+        {
+          "level": "H3",
+          "text": "Москва"
+        },
+        {
+          "level": "H3",
+          "text": "Санкт-Петербург"
+        },
+        {
+          "level": "H3",
+          "text": "Новосибирск"
+        },
+        {
+          "level": "H3",
+          "text": "Краснодар"
+        },
+        {
+          "level": "H3",
+          "text": "Владивосток"
+        },
+        {
+          "level": "H3",
+          "text": "Москва"
+        },
+        {
+          "level": "H2",
+          "text": "Пишите по адресу задачи"
+        },
+        {
+          "level": "H2",
+          "text": "Опишите задачу помощнику"
+        },
+        {
+          "level": "H2",
+          "text": "Помощник по подбору ИБП"
+        },
+        {
+          "level": "H2",
+          "text": "Оставить заявку"
+        }
+      ],
+      "landmarks": {
+        "header": 2,
+        "nav": 2,
+        "main": 1,
+        "footer": 2
+      },
+      "images": {
+        "total": 2,
+        "missingAlt": 0,
+        "emptyAlt": 0
+      },
+      "controls": 7,
+      "unlabelledControls": [],
+      "interactiveCount": 42,
+      "smallTargetCount": 29,
+      "smallTargetExamples": [
+        "ПРЕОРА — на главную",
+        "+7 (495) 781-43-46",
+        "Главная",
+        "+7 (495) 781-43-46",
+        "+7 (495) 781-43-46",
+        "info@preora.com",
+        "+7 (812) 635-89-21",
+        "info@preora.com"
+      ],
+      "unnamedButtons": 0,
+      "resourceCount": 9,
+      "encodedBytes": 946275,
+      "byType": {
+        "js": 390699,
+        "css": 74314,
+        "png": 9824,
+        "svg": 26499,
+        "/api/hea": 289,
+        "woff": 443700
+      },
+      "fonts": [
+        "Bounded",
+        "Inter"
+      ],
+      "textLength": 2692,
+      "consoleErrors": []
+    },
+    "service-desktop": {
+      "route": "/service",
+      "status": 200,
+      "title": "ПРЕОРА — бесперебойность для критической инфраструктуры",
+      "description": "ПРЕОРА — производитель и поставщик ИБП PREORA UPSP от 1 кВт до 4,8 МВА. Инженерный подбор, поставка, монтаж и сервис по России. Помощник по подбору — круглосуточно.",
+      "lang": "ru",
+      "viewport": {
+        "width": 1440,
+        "height": 900,
+        "scrollWidth": 1440,
+        "scrollHeight": 3200
+      },
+      "overflowX": false,
+      "h1s": [
+        "Сервис ИБП: от пусконаладки до ремонта"
+      ],
+      "h2Count": 5,
+      "headings": [
+        {
+          "level": "H1",
+          "text": "Сервис ИБП: от пусконаладки до ремонта"
+        },
+        {
+          "level": "H2",
+          "text": "Что делает сервисная служба"
+        },
+        {
+          "level": "H3",
+          "text": "Пуско-наладочные работы"
+        },
+        {
+          "level": "H3",
+          "text": "Техническое обслуживание"
+        },
+        {
+          "level": "H3",
+          "text": "Диагностика и ремонт"
+        },
+        {
+          "level": "H3",
+          "text": "Проектирование и монтаж"
+        },
+        {
+          "level": "H2",
+          "text": "Понятный процесс без потерянных договорённостей"
+        },
+        {
+          "level": "H3",
+          "text": "Разбираем задачу"
+        },
+        {
+          "level": "H3",
+          "text": "Подбираем конфигурацию"
+        },
+        {
+          "level": "H3",
+          "text": "Поставляем и запускаем"
+        },
+        {
+          "level": "H3",
+          "text": "Остаёмся на сервисе"
+        },
+        {
+          "level": "H3",
+          "text": "Уже установлен ИБП и нужна помощь?"
+        },
+        {
+          "level": "H2",
+          "text": "Коротко о важном"
+        },
+        {
+          "level": "H2",
+          "text": "Помощник по подбору ИБП"
+        },
+        {
+          "level": "H2",
+          "text": "Оставить заявку"
+        }
+      ],
+      "landmarks": {
+        "header": 2,
+        "nav": 2,
+        "main": 1,
+        "footer": 2
+      },
+      "images": {
+        "total": 6,
+        "missingAlt": 0,
+        "emptyAlt": 0
+      },
+      "controls": 7,
+      "unlabelledControls": [],
+      "interactiveCount": 36,
+      "smallTargetCount": 20,
+      "smallTargetExamples": [
+        "ПРЕОРА — на главную",
+        "+7 (495) 781-43-46",
+        "Главная",
+        "Обсудить задачу",
+        "Обсудить задачу",
+        "Обсудить задачу",
+        "Обсудить задачу",
+        "ПРЕОРА — на главную"
+      ],
+      "unnamedButtons": 0,
+      "resourceCount": 13,
+      "encodedBytes": 1215636,
+      "byType": {
+        "css": 74314,
+        "js": 390699,
+        "png": 9824,
+        "svg": 26499,
+        "woff": 443700,
+        "jpg": 269361,
+        "/api/hea": 289
+      },
+      "fonts": [
+        "Bounded",
+        "Inter"
+      ],
+      "textLength": 2818,
+      "consoleErrors": []
+    },
+    "news-desktop": {
+      "route": "/news",
+      "status": 200,
+      "title": "ПРЕОРА — бесперебойность для критической инфраструктуры",
+      "description": "ПРЕОРА — производитель и поставщик ИБП PREORA UPSP от 1 кВт до 4,8 МВА. Инженерный подбор, поставка, монтаж и сервис по России. Помощник по подбору — круглосуточно.",
+      "lang": "ru",
+      "viewport": {
+        "width": 1440,
+        "height": 900,
+        "scrollWidth": 1440,
+        "scrollHeight": 2351
+      },
+      "overflowX": false,
+      "h1s": [
+        "Новости и статьи"
+      ],
+      "h2Count": 6,
+      "headings": [
+        {
+          "level": "H1",
+          "text": "Новости и статьи"
+        },
+        {
+          "level": "H2",
+          "text": "Энергия, которой можно доверять: трансформаторные ИБП PREORA UPSP серии TR"
+        },
+        {
+          "level": "H2",
+          "text": "Встречаемся на МФЭС-2026: ПРЕОРА вместе с лидерами отрасли"
+        },
+        {
+          "level": "H2",
+          "text": "Выбор модульных решений ИБП PREORA UPSP серии MOD для медицинских учреждений"
+        },
+        {
+          "level": "H2",
+          "text": "ПРЕОРА на «Электро-2026»: оборудование, партнёрства, нетворкинг"
+        },
+        {
+          "level": "H2",
+          "text": "Помощник по подбору ИБП"
+        },
+        {
+          "level": "H2",
+          "text": "Оставить заявку"
+        }
+      ],
+      "landmarks": {
+        "header": 2,
+        "nav": 2,
+        "main": 1,
+        "footer": 2
+      },
+      "images": {
+        "total": 6,
+        "missingAlt": 0,
+        "emptyAlt": 4
+      },
+      "controls": 7,
+      "unlabelledControls": [],
+      "interactiveCount": 36,
+      "smallTargetCount": 20,
+      "smallTargetExamples": [
+        "ПРЕОРА — на главную",
+        "+7 (495) 781-43-46",
+        "Главная",
+        "Читать материал",
+        "Читать материал",
+        "Читать материал",
+        "Читать материал",
+        "ПРЕОРА — на главную"
+      ],
+      "unnamedButtons": 4,
+      "resourceCount": 13,
+      "encodedBytes": 1674619,
+      "byType": {
+        "js": 390699,
+        "css": 74314,
+        "png": 560187,
+        "svg": 26499,
+        "woff": 443700,
+        "jpg": 177981,
+        "/api/hea": 289
+      },
+      "fonts": [
+        "Bounded",
+        "Inter"
+      ],
+      "textLength": 1843,
+      "consoleErrors": []
+    },
+    "article-desktop": {
+      "route": "/news/energiya-kotoroy-mozhno-doveryat",
+      "status": 200,
+      "title": "ПРЕОРА — бесперебойность для критической инфраструктуры",
+      "description": "ПРЕОРА — производитель и поставщик ИБП PREORA UPSP от 1 кВт до 4,8 МВА. Инженерный подбор, поставка, монтаж и сервис по России. Помощник по подбору — круглосуточно.",
+      "lang": "ru",
+      "viewport": {
+        "width": 1440,
+        "height": 900,
+        "scrollWidth": 1440,
+        "scrollHeight": 2772
+      },
+      "overflowX": false,
+      "h1s": [
+        "Энергия, которой можно доверять: трансформаторные ИБП PREORA UPSP серии TR"
+      ],
+      "h2Count": 4,
+      "headings": [
+        {
+          "level": "H1",
+          "text": "Энергия, которой можно доверять: трансформаторные ИБП PREORA UPSP серии TR"
+        },
+        {
+          "level": "H2",
+          "text": "Обсудим вашу задачу"
+        },
+        {
+          "level": "H2",
+          "text": "Другие материалы"
+        },
+        {
+          "level": "H3",
+          "text": "ПРЕОРА на МФЭС-2026"
+        },
+        {
+          "level": "H3",
+          "text": "Модульные ИБП MOD для медицины"
+        },
+        {
+          "level": "H3",
+          "text": "ПРЕОРА на выставке «Электро-2026»"
+        },
+        {
+          "level": "H2",
+          "text": "Помощник по подбору ИБП"
+        },
+        {
+          "level": "H2",
+          "text": "Оставить заявку"
+        }
+      ],
+      "landmarks": {
+        "header": 3,
+        "nav": 2,
+        "main": 1,
+        "footer": 2
+      },
+      "images": {
+        "total": 6,
+        "missingAlt": 0,
+        "emptyAlt": 3
+      },
+      "controls": 7,
+      "unlabelledControls": [],
+      "interactiveCount": 38,
+      "smallTargetCount": 23,
+      "smallTargetExamples": [
+        "ПРЕОРА — на главную",
+        "+7 (495) 781-43-46",
+        "Главная",
+        "Новости",
+        "Все материалы",
+        "Все новости",
+        "ПРЕОРА на МФЭС-2026",
+        "Читать"
+      ],
+      "unnamedButtons": 3,
+      "resourceCount": 13,
+      "encodedBytes": 1674619,
+      "byType": {
+        "css": 74314,
+        "js": 390699,
+        "png": 560187,
+        "jpg": 177981,
+        "svg": 26499,
+        "woff": 443700,
+        "/api/hea": 289
+      },
+      "fonts": [
+        "Bounded",
+        "Inter"
+      ],
+      "textLength": 2513,
+      "consoleErrors": []
+    },
+    "home-mobile": {
+      "route": "/",
+      "status": 200,
+      "title": "ПРЕОРА — бесперебойность для критической инфраструктуры",
+      "description": "ПРЕОРА — производитель и поставщик ИБП PREORA UPSP от 1 кВт до 4,8 МВА. Инженерный подбор, поставка, монтаж и сервис по России. Помощник по подбору — круглосуточно.",
+      "lang": "ru",
+      "viewport": {
+        "width": 390,
+        "height": 844,
+        "scrollWidth": 390,
+        "scrollHeight": 14738
+      },
+      "overflowX": false,
+      "h1s": [
+        "Бесперебойность, продуманная до последнего модуля"
+      ],
+      "h2Count": 10,
+      "headings": [
+        {
+          "level": "H1",
+          "text": "Бесперебойность, продуманная до последнего модуля"
+        },
+        {
+          "level": "H2",
+          "text": "Три архитектуры — одна задача: защитить питание"
+        },
+        {
+          "level": "H3",
+          "text": "Модульные ИБП PREORA UPSP"
+        },
+        {
+          "level": "H3",
+          "text": "Моноблочные ИБП PREORA UPSP"
+        },
+        {
+          "level": "H3",
+          "text": "Промышленные ИБП PREORA UPSP"
+        },
+        {
+          "level": "H2",
+          "text": "Не знаете, какой ИБП нужен? Начнём с задачи."
+        },
+        {
+          "level": "H2",
+          "text": "Ответственность не заканчивается на отгрузке"
+        },
+        {
+          "level": "H3",
+          "text": "Разбираем задачу"
+        },
+        {
+          "level": "H3",
+          "text": "Подбираем конфигурацию"
+        },
+        {
+          "level": "H3",
+          "text": "Поставляем и запускаем"
+        },
+        {
+          "level": "H3",
+          "text": "Остаёмся на сервисе"
+        },
+        {
+          "level": "H3",
+          "text": "Без громких обещаний «нулевого простоя» на словах."
+        },
+        {
+          "level": "H2",
+          "text": "Оборудование работает — сервис рядом"
+        },
+        {
+          "level": "H3",
+          "text": "Пуско-наладочные работы"
+        },
+        {
+          "level": "H3",
+          "text": "Техническое обслуживание"
+        },
+        {
+          "level": "H3",
+          "text": "Диагностика и ремонт"
+        },
+        {
+          "level": "H3",
+          "text": "Проектирование и монтаж"
+        },
+        {
+          "level": "H2",
+          "text": "Где простой стоит дороже всего"
+        },
+        {
+          "level": "H3",
+          "text": "ЦОД и телекоммуникации"
+        },
+        {
+          "level": "H3",
+          "text": "Промышленность"
+        },
+        {
+          "level": "H3",
+          "text": "Медицина"
+        },
+        {
+          "level": "H3",
+          "text": "Энергетика"
+        },
+        {
+          "level": "H3",
+          "text": "Финансы и банки"
+        },
+        {
+          "level": "H3",
+          "text": "Транспортная инфраструктура"
+        },
+        {
+          "level": "H3",
+          "text": "Офисы и бизнес-центры"
+        },
+        {
+          "level": "H3",
+          "text": "Торговля и ритейл"
+        },
+        {
+          "level": "H2",
+          "text": "Инженерная компания, а не просто поставщик оборудования"
+        },
+        {
+          "level": "H2",
+          "text": "Что нового в ПРЕОРА"
+        },
+        {
+          "level": "H3",
+          "text": "Энергия, которой можно доверять: трансформаторные ИБП PREORA UPSP серии TR"
+        },
+        {
+          "level": "H3",
+          "text": "Встречаемся на МФЭС-2026: ПРЕОРА вместе с лидерами отрасли"
+        },
+        {
+          "level": "H3",
+          "text": "Выбор модульных решений ИБП PREORA UPSP серии MOD для медицинских учреждений"
+        },
+        {
+          "level": "H2",
+          "text": "Опишите задачу — подготовим следующий шаг к расчёту"
+        },
+        {
+          "level": "H2",
+          "text": "Помощник по подбору ИБП"
+        },
+        {
+          "level": "H2",
+          "text": "Оставить заявку"
+        }
+      ],
+      "landmarks": {
+        "header": 2,
+        "nav": 1,
+        "main": 1,
+        "footer": 2
+      },
+      "images": {
+        "total": 15,
+        "missingAlt": 0,
+        "emptyAlt": 4
+      },
+      "controls": 7,
+      "unlabelledControls": [],
+      "interactiveCount": 43,
+      "smallTargetCount": 22,
+      "smallTargetExamples": [
+        "ПРЕОРА — на главную",
+        "Открыть меню",
+        "Смотреть серию",
+        "Смотреть серию",
+        "Смотреть серию",
+        "Все сервисные направления",
+        "Все материалы",
+        "Читать"
+      ],
+      "unnamedButtons": 3,
+      "resourceCount": 13,
+      "encodedBytes": 2251526,
+      "byType": {
+        "js": 390699,
+        "css": 74314,
+        "png": 606504,
+        "jpg": 708571,
+        "svg": 26499,
+        "woff": 443700,
+        "/api/hea": 289
+      },
+      "fonts": [
+        "Bounded",
+        "Inter"
+      ],
+      "textLength": 7294,
+      "consoleErrors": []
+    },
+    "catalog-mobile": {
+      "route": "/catalog",
+      "status": 200,
+      "title": "ПРЕОРА — бесперебойность для критической инфраструктуры",
+      "description": "ПРЕОРА — производитель и поставщик ИБП PREORA UPSP от 1 кВт до 4,8 МВА. Инженерный подбор, поставка, монтаж и сервис по России. Помощник по подбору — круглосуточно.",
+      "lang": "ru",
+      "viewport": {
+        "width": 390,
+        "height": 844,
+        "scrollWidth": 390,
+        "scrollHeight": 11587
+      },
+      "overflowX": false,
+      "h1s": [
+        "Каталог ИБП для критической нагрузки"
+      ],
+      "h2Count": 3,
+      "headings": [
+        {
+          "level": "H1",
+          "text": "Каталог ИБП для критической нагрузки"
+        },
+        {
+          "level": "H2",
+          "text": "Подобрать модель"
+        },
+        {
+          "level": "H3",
+          "text": "PREORA UPSP MOD 100"
+        },
+        {
+          "level": "H3",
+          "text": "PREORA UPSP MOD 50"
+        },
+        {
+          "level": "H3",
+          "text": "PREORA UPSP MOD 30"
+        },
+        {
+          "level": "H3",
+          "text": "PREORA UPSP MOD 25"
+        },
+        {
+          "level": "H3",
+          "text": "PREORA UPSP MOD 20"
+        },
+        {
+          "level": "H3",
+          "text": "PREORA UPSP MOD FM"
+        },
+        {
+          "level": "H3",
+          "text": "PREORA UPSP TM11"
+        },
+        {
+          "level": "H3",
+          "text": "PREORA UPSP RM11"
+        },
+        {
+          "level": "H3",
+          "text": "PREORA UPSP TM33"
+        },
+        {
+          "level": "H3",
+          "text": "PREORA UPSP RM33"
+        },
+        {
+          "level": "H3",
+          "text": "PREORA UPSP TM31"
+        },
+        {
+          "level": "H3",
+          "text": "PREORA UPSP RM31"
+        },
+        {
+          "level": "H3",
+          "text": "PREORA UPSP ANA"
+        },
+        {
+          "level": "H3",
+          "text": "PREORA UPSP ANR"
+        },
+        {
+          "level": "H3",
+          "text": "PREORA UPSP NI"
+        },
+        {
+          "level": "H3",
+          "text": "PREORA UPSP ND"
+        },
+        {
+          "level": "H3",
+          "text": "PREORA UPSP CNG"
+        },
+        {
+          "level": "H3",
+          "text": "PREORA UPSP ADP"
+        },
+        {
+          "level": "H2",
+          "text": "Помощник по подбору ИБП"
+        },
+        {
+          "level": "H2",
+          "text": "Оставить заявку"
+        }
+      ],
+      "landmarks": {
+        "header": 2,
+        "nav": 2,
+        "main": 1,
+        "footer": 2
+      },
+      "images": {
+        "total": 20,
+        "missingAlt": 0,
+        "emptyAlt": 18
+      },
+      "controls": 15,
+      "unlabelledControls": [],
+      "interactiveCount": 97,
+      "smallTargetCount": 51,
+      "smallTargetExamples": [
+        "ПРЕОРА — на главную",
+        "Открыть меню",
+        "Главная",
+        "PREORA UPSP MOD 100",
+        "Подробнее",
+        "PREORA UPSP MOD 50",
+        "Подробнее",
+        "PREORA UPSP MOD 30"
+      ],
+      "unnamedButtons": 0,
+      "resourceCount": 10,
+      "encodedBytes": 1077627,
+      "byType": {
+        "js": 390699,
+        "css": 74314,
+        "png": 141176,
+        "svg": 26499,
+        "woff": 443700,
+        "/api/hea": 289
+      },
+      "fonts": [
+        "Bounded",
+        "Inter"
+      ],
+      "textLength": 4597,
+      "consoleErrors": []
+    },
+    "product-mobile": {
+      "route": "/catalog/preora-upsp-mod-100",
+      "status": 200,
+      "title": "ПРЕОРА — бесперебойность для критической инфраструктуры",
+      "description": "ПРЕОРА — производитель и поставщик ИБП PREORA UPSP от 1 кВт до 4,8 МВА. Инженерный подбор, поставка, монтаж и сервис по России. Помощник по подбору — круглосуточно.",
+      "lang": "ru",
+      "viewport": {
+        "width": 390,
+        "height": 844,
+        "scrollWidth": 390,
+        "scrollHeight": 5220
+      },
+      "overflowX": false,
+      "h1s": [
+        "PREORA UPSP MOD 100"
+      ],
+      "h2Count": 6,
+      "headings": [
+        {
+          "level": "H1",
+          "text": "PREORA UPSP MOD 100"
+        },
+        {
+          "level": "H2",
+          "text": "Ключевые особенности линейки"
+        },
+        {
+          "level": "H2",
+          "text": "Что известно по каталогу"
+        },
+        {
+          "level": "H2",
+          "text": "Другие решения модульные ибп"
+        },
+        {
+          "level": "H3",
+          "text": "PREORA UPSP MOD 50"
+        },
+        {
+          "level": "H3",
+          "text": "PREORA UPSP MOD 30"
+        },
+        {
+          "level": "H3",
+          "text": "PREORA UPSP MOD 25"
+        },
+        {
+          "level": "H2",
+          "text": "Проверим, подходит ли PREORA UPSP MOD 100 под вашу нагрузку"
+        },
+        {
+          "level": "H2",
+          "text": "Помощник по подбору ИБП"
+        },
+        {
+          "level": "H2",
+          "text": "Оставить заявку"
+        }
+      ],
+      "landmarks": {
+        "header": 2,
+        "nav": 2,
+        "main": 1,
+        "footer": 2
+      },
+      "images": {
+        "total": 6,
+        "missingAlt": 0,
+        "emptyAlt": 3
+      },
+      "controls": 7,
+      "unlabelledControls": [],
+      "interactiveCount": 36,
+      "smallTargetCount": 24,
+      "smallTargetExamples": [
+        "ПРЕОРА — на главную",
+        "Открыть меню",
+        "Главная",
+        "Каталог",
+        "Модульные ИБП",
+        "Вся линейка",
+        "PREORA UPSP MOD 50",
+        "Подробнее"
+      ],
+      "unnamedButtons": 0,
+      "resourceCount": 10,
+      "encodedBytes": 1077627,
+      "byType": {
+        "js": 390699,
+        "css": 74314,
+        "png": 141176,
+        "svg": 26499,
+        "/api/hea": 289,
+        "woff": 443700
+      },
+      "fonts": [
+        "Bounded",
+        "Inter"
+      ],
+      "textLength": 2485,
+      "consoleErrors": []
+    },
+    "about-mobile": {
+      "route": "/about",
+      "status": 200,
+      "title": "ПРЕОРА — бесперебойность для критической инфраструктуры",
+      "description": "ПРЕОРА — производитель и поставщик ИБП PREORA UPSP от 1 кВт до 4,8 МВА. Инженерный подбор, поставка, монтаж и сервис по России. Помощник по подбору — круглосуточно.",
+      "lang": "ru",
+      "viewport": {
+        "width": 390,
+        "height": 844,
+        "scrollWidth": 390,
+        "scrollHeight": 7523
+      },
+      "overflowX": false,
+      "h1s": [
+        "Инженерная компания с ответственностью за питание"
+      ],
+      "h2Count": 7,
+      "headings": [
+        {
+          "level": "H1",
+          "text": "Инженерная компания с ответственностью за питание"
+        },
+        {
+          "level": "H2",
+          "text": "Знаем, что стоит за бесперебойностью"
+        },
+        {
+          "level": "H2",
+          "text": "Полный цикл — в одной команде"
+        },
+        {
+          "level": "H3",
+          "text": "Собственное производство"
+        },
+        {
+          "level": "H3",
+          "text": "Один подрядчик"
+        },
+        {
+          "level": "H3",
+          "text": "Сервис и комплектующие"
+        },
+        {
+          "level": "H3",
+          "text": "Работа по России"
+        },
+        {
+          "level": "H2",
+          "text": "От интегратора — к собственному производству"
+        },
+        {
+          "level": "H2",
+          "text": "Задачи, где нельзя рисковать питанием"
+        },
+        {
+          "level": "H3",
+          "text": "Сортировочный центр для Магнита"
+        },
+        {
+          "level": "H3",
+          "text": "Сортировочный центр для Пятёрочки"
+        },
+        {
+          "level": "H3",
+          "text": "Производственный объект GREIF"
+        },
+        {
+          "level": "H3",
+          "text": "Инфраструктурный объект ЛУКОЙЛ"
+        },
+        {
+          "level": "H3",
+          "text": "Объект Роснефть"
+        },
+        {
+          "level": "H3",
+          "text": "Ресторанная сеть «Вкусно — и точка»"
+        },
+        {
+          "level": "H2",
+          "text": "Нужен подрядчик, который отвечает за результат?"
+        },
+        {
+          "level": "H2",
+          "text": "Помощник по подбору ИБП"
+        },
+        {
+          "level": "H2",
+          "text": "Оставить заявку"
+        }
+      ],
+      "landmarks": {
+        "header": 2,
+        "nav": 2,
+        "main": 1,
+        "footer": 2
+      },
+      "images": {
+        "total": 3,
+        "missingAlt": 0,
+        "emptyAlt": 0
+      },
+      "controls": 7,
+      "unlabelledControls": [],
+      "interactiveCount": 23,
+      "smallTargetCount": 15,
+      "smallTargetExamples": [
+        "ПРЕОРА — на главную",
+        "Открыть меню",
+        "Главная",
+        "ПРЕОРА — на главную",
+        "Модульные ИБП",
+        "Моноблочные ИБП",
+        "Промышленные ИБП",
+        "Сервис и обслуживание"
+      ],
+      "unnamedButtons": 0,
+      "resourceCount": 10,
+      "encodedBytes": 1654846,
+      "byType": {
+        "js": 390699,
+        "css": 74314,
+        "png": 9824,
+        "svg": 26499,
+        "jpg": 708571,
+        "woff": 443700,
+        "/api/hea": 289
+      },
+      "fonts": [
+        "Bounded",
+        "Inter"
+      ],
+      "textLength": 4240,
+      "consoleErrors": []
+    },
+    "contacts-mobile": {
+      "route": "/contacts",
+      "status": 200,
+      "title": "ПРЕОРА — бесперебойность для критической инфраструктуры",
+      "description": "ПРЕОРА — производитель и поставщик ИБП PREORA UPSP от 1 кВт до 4,8 МВА. Инженерный подбор, поставка, монтаж и сервис по России. Помощник по подбору — круглосуточно.",
+      "lang": "ru",
+      "viewport": {
+        "width": 390,
+        "height": 844,
+        "scrollWidth": 390,
+        "scrollHeight": 4488
+      },
+      "overflowX": false,
+      "h1s": [
+        "Контакты"
+      ],
+      "h2Count": 5,
+      "headings": [
+        {
+          "level": "H1",
+          "text": "Контакты"
+        },
+        {
+          "level": "H2",
+          "text": "Офисы и центральный склад"
+        },
+        {
+          "level": "H3",
+          "text": "Москва"
+        },
+        {
+          "level": "H3",
+          "text": "Санкт-Петербург"
+        },
+        {
+          "level": "H3",
+          "text": "Новосибирск"
+        },
+        {
+          "level": "H3",
+          "text": "Краснодар"
+        },
+        {
+          "level": "H3",
+          "text": "Владивосток"
+        },
+        {
+          "level": "H3",
+          "text": "Москва"
+        },
+        {
+          "level": "H2",
+          "text": "Пишите по адресу задачи"
+        },
+        {
+          "level": "H2",
+          "text": "Опишите задачу помощнику"
+        },
+        {
+          "level": "H2",
+          "text": "Помощник по подбору ИБП"
+        },
+        {
+          "level": "H2",
+          "text": "Оставить заявку"
+        }
+      ],
+      "landmarks": {
+        "header": 2,
+        "nav": 2,
+        "main": 1,
+        "footer": 2
+      },
+      "images": {
+        "total": 2,
+        "missingAlt": 0,
+        "emptyAlt": 0
+      },
+      "controls": 7,
+      "unlabelledControls": [],
+      "interactiveCount": 37,
+      "smallTargetCount": 28,
+      "smallTargetExamples": [
+        "ПРЕОРА — на главную",
+        "Открыть меню",
+        "Главная",
+        "+7 (495) 781-43-46",
+        "+7 (495) 781-43-46",
+        "info@preora.com",
+        "+7 (812) 635-89-21",
+        "info@preora.com"
+      ],
+      "unnamedButtons": 0,
+      "resourceCount": 9,
+      "encodedBytes": 946275,
+      "byType": {
+        "css": 74314,
+        "js": 390699,
+        "png": 9824,
+        "svg": 26499,
+        "/api/hea": 289,
+        "woff": 443700
+      },
+      "fonts": [
+        "Bounded",
+        "Inter"
+      ],
+      "textLength": 2614,
+      "consoleErrors": []
+    },
+    "service-mobile": {
+      "route": "/service",
+      "status": 200,
+      "title": "ПРЕОРА — бесперебойность для критической инфраструктуры",
+      "description": "ПРЕОРА — производитель и поставщик ИБП PREORA UPSP от 1 кВт до 4,8 МВА. Инженерный подбор, поставка, монтаж и сервис по России. Помощник по подбору — круглосуточно.",
+      "lang": "ru",
+      "viewport": {
+        "width": 390,
+        "height": 844,
+        "scrollWidth": 390,
+        "scrollHeight": 5753
+      },
+      "overflowX": false,
+      "h1s": [
+        "Сервис ИБП: от пусконаладки до ремонта"
+      ],
+      "h2Count": 5,
+      "headings": [
+        {
+          "level": "H1",
+          "text": "Сервис ИБП: от пусконаладки до ремонта"
+        },
+        {
+          "level": "H2",
+          "text": "Что делает сервисная служба"
+        },
+        {
+          "level": "H3",
+          "text": "Пуско-наладочные работы"
+        },
+        {
+          "level": "H3",
+          "text": "Техническое обслуживание"
+        },
+        {
+          "level": "H3",
+          "text": "Диагностика и ремонт"
+        },
+        {
+          "level": "H3",
+          "text": "Проектирование и монтаж"
+        },
+        {
+          "level": "H2",
+          "text": "Понятный процесс без потерянных договорённостей"
+        },
+        {
+          "level": "H3",
+          "text": "Разбираем задачу"
+        },
+        {
+          "level": "H3",
+          "text": "Подбираем конфигурацию"
+        },
+        {
+          "level": "H3",
+          "text": "Поставляем и запускаем"
+        },
+        {
+          "level": "H3",
+          "text": "Остаёмся на сервисе"
+        },
+        {
+          "level": "H3",
+          "text": "Уже установлен ИБП и нужна помощь?"
+        },
+        {
+          "level": "H2",
+          "text": "Коротко о важном"
+        },
+        {
+          "level": "H2",
+          "text": "Помощник по подбору ИБП"
+        },
+        {
+          "level": "H2",
+          "text": "Оставить заявку"
+        }
+      ],
+      "landmarks": {
+        "header": 2,
+        "nav": 2,
+        "main": 1,
+        "footer": 2
+      },
+      "images": {
+        "total": 6,
+        "missingAlt": 0,
+        "emptyAlt": 0
+      },
+      "controls": 7,
+      "unlabelledControls": [],
+      "interactiveCount": 31,
+      "smallTargetCount": 19,
+      "smallTargetExamples": [
+        "ПРЕОРА — на главную",
+        "Открыть меню",
+        "Главная",
+        "Обсудить задачу",
+        "Обсудить задачу",
+        "Обсудить задачу",
+        "Обсудить задачу",
+        "ПРЕОРА — на главную"
+      ],
+      "unnamedButtons": 0,
+      "resourceCount": 13,
+      "encodedBytes": 1215636,
+      "byType": {
+        "css": 74314,
+        "js": 390699,
+        "png": 9824,
+        "svg": 26499,
+        "/api/hea": 289,
+        "woff": 443700,
+        "jpg": 269361
+      },
+      "fonts": [
+        "Bounded",
+        "Inter"
+      ],
+      "textLength": 2740,
+      "consoleErrors": []
+    },
+    "news-mobile": {
+      "route": "/news",
+      "status": 200,
+      "title": "ПРЕОРА — бесперебойность для критической инфраструктуры",
+      "description": "ПРЕОРА — производитель и поставщик ИБП PREORA UPSP от 1 кВт до 4,8 МВА. Инженерный подбор, поставка, монтаж и сервис по России. Помощник по подбору — круглосуточно.",
+      "lang": "ru",
+      "viewport": {
+        "width": 390,
+        "height": 844,
+        "scrollWidth": 390,
+        "scrollHeight": 3527
+      },
+      "overflowX": false,
+      "h1s": [
+        "Новости и статьи"
+      ],
+      "h2Count": 6,
+      "headings": [
+        {
+          "level": "H1",
+          "text": "Новости и статьи"
+        },
+        {
+          "level": "H2",
+          "text": "Энергия, которой можно доверять: трансформаторные ИБП PREORA UPSP серии TR"
+        },
+        {
+          "level": "H2",
+          "text": "Встречаемся на МФЭС-2026: ПРЕОРА вместе с лидерами отрасли"
+        },
+        {
+          "level": "H2",
+          "text": "Выбор модульных решений ИБП PREORA UPSP серии MOD для медицинских учреждений"
+        },
+        {
+          "level": "H2",
+          "text": "ПРЕОРА на «Электро-2026»: оборудование, партнёрства, нетворкинг"
+        },
+        {
+          "level": "H2",
+          "text": "Помощник по подбору ИБП"
+        },
+        {
+          "level": "H2",
+          "text": "Оставить заявку"
+        }
+      ],
+      "landmarks": {
+        "header": 2,
+        "nav": 2,
+        "main": 1,
+        "footer": 2
+      },
+      "images": {
+        "total": 6,
+        "missingAlt": 0,
+        "emptyAlt": 4
+      },
+      "controls": 7,
+      "unlabelledControls": [],
+      "interactiveCount": 31,
+      "smallTargetCount": 19,
+      "smallTargetExamples": [
+        "ПРЕОРА — на главную",
+        "Открыть меню",
+        "Главная",
+        "Читать материал",
+        "Читать материал",
+        "Читать материал",
+        "Читать материал",
+        "ПРЕОРА — на главную"
+      ],
+      "unnamedButtons": 4,
+      "resourceCount": 13,
+      "encodedBytes": 1674619,
+      "byType": {
+        "js": 390699,
+        "css": 74314,
+        "png": 560187,
+        "svg": 26499,
+        "/api/hea": 289,
+        "woff": 443700,
+        "jpg": 177981
+      },
+      "fonts": [
+        "Bounded",
+        "Inter"
+      ],
+      "textLength": 1765,
+      "consoleErrors": []
+    },
+    "article-mobile": {
+      "route": "/news/energiya-kotoroy-mozhno-doveryat",
+      "status": 200,
+      "title": "ПРЕОРА — бесперебойность для критической инфраструктуры",
+      "description": "ПРЕОРА — производитель и поставщик ИБП PREORA UPSP от 1 кВт до 4,8 МВА. Инженерный подбор, поставка, монтаж и сервис по России. Помощник по подбору — круглосуточно.",
+      "lang": "ru",
+      "viewport": {
+        "width": 390,
+        "height": 844,
+        "scrollWidth": 390,
+        "scrollHeight": 4467
+      },
+      "overflowX": false,
+      "h1s": [
+        "Энергия, которой можно доверять: трансформаторные ИБП PREORA UPSP серии TR"
+      ],
+      "h2Count": 4,
+      "headings": [
+        {
+          "level": "H1",
+          "text": "Энергия, которой можно доверять: трансформаторные ИБП PREORA UPSP серии TR"
+        },
+        {
+          "level": "H2",
+          "text": "Обсудим вашу задачу"
+        },
+        {
+          "level": "H2",
+          "text": "Другие материалы"
+        },
+        {
+          "level": "H3",
+          "text": "ПРЕОРА на МФЭС-2026"
+        },
+        {
+          "level": "H3",
+          "text": "Модульные ИБП MOD для медицины"
+        },
+        {
+          "level": "H3",
+          "text": "ПРЕОРА на выставке «Электро-2026»"
+        },
+        {
+          "level": "H2",
+          "text": "Помощник по подбору ИБП"
+        },
+        {
+          "level": "H2",
+          "text": "Оставить заявку"
+        }
+      ],
+      "landmarks": {
+        "header": 3,
+        "nav": 2,
+        "main": 1,
+        "footer": 2
+      },
+      "images": {
+        "total": 6,
+        "missingAlt": 0,
+        "emptyAlt": 3
+      },
+      "controls": 7,
+      "unlabelledControls": [],
+      "interactiveCount": 33,
+      "smallTargetCount": 22,
+      "smallTargetExamples": [
+        "ПРЕОРА — на главную",
+        "Открыть меню",
+        "Главная",
+        "Новости",
+        "Все материалы",
+        "Все новости",
+        "ПРЕОРА на МФЭС-2026",
+        "Читать"
+      ],
+      "unnamedButtons": 3,
+      "resourceCount": 11,
+      "encodedBytes": 1272155,
+      "byType": {
+        "js": 390699,
+        "css": 74314,
+        "png": 226156,
+        "jpg": 109548,
+        "svg": 26499,
+        "woff": 443700,
+        "/api/hea": 289
+      },
+      "fonts": [
+        "Bounded",
+        "Inter"
+      ],
+      "textLength": 2435,
+      "consoleErrors": []
+    }
+  },
+  "viewportSweep": [
+    {
+      "width": 320,
+      "route": "/",
+      "overflowX": false,
+      "scrollWidth": 320,
+      "smallTargetCount": 20,
+      "h1": 1
+    },
+    {
+      "width": 320,
+      "route": "/catalog",
+      "overflowX": false,
+      "scrollWidth": 320,
+      "smallTargetCount": 43,
+      "h1": 1
+    },
+    {
+      "width": 320,
+      "route": "/contacts",
+      "overflowX": false,
+      "scrollWidth": 320,
+      "smallTargetCount": 26,
+      "h1": 1
+    },
+    {
+      "width": 320,
+      "route": "/news/ups-mod-medicine",
+      "overflowX": false,
+      "scrollWidth": 320,
+      "smallTargetCount": 19,
+      "h1": 1
+    },
+    {
+      "width": 360,
+      "route": "/",
+      "overflowX": false,
+      "scrollWidth": 360,
+      "smallTargetCount": 21,
+      "h1": 1
+    },
+    {
+      "width": 360,
+      "route": "/catalog",
+      "overflowX": false,
+      "scrollWidth": 360,
+      "smallTargetCount": 50,
+      "h1": 1
+    },
+    {
+      "width": 360,
+      "route": "/contacts",
+      "overflowX": false,
+      "scrollWidth": 360,
+      "smallTargetCount": 27,
+      "h1": 1
+    },
+    {
+      "width": 360,
+      "route": "/news/ups-mod-medicine",
+      "overflowX": false,
+      "scrollWidth": 360,
+      "smallTargetCount": 21,
+      "h1": 1
+    },
+    {
+      "width": 390,
+      "route": "/",
+      "overflowX": false,
+      "scrollWidth": 390,
+      "smallTargetCount": 22,
+      "h1": 1
+    },
+    {
+      "width": 390,
+      "route": "/catalog",
+      "overflowX": false,
+      "scrollWidth": 390,
+      "smallTargetCount": 51,
+      "h1": 1
+    },
+    {
+      "width": 390,
+      "route": "/contacts",
+      "overflowX": false,
+      "scrollWidth": 390,
+      "smallTargetCount": 28,
+      "h1": 1
+    },
+    {
+      "width": 390,
+      "route": "/news/ups-mod-medicine",
+      "overflowX": false,
+      "scrollWidth": 390,
+      "smallTargetCount": 22,
+      "h1": 1
+    },
+    {
+      "width": 768,
+      "route": "/",
+      "overflowX": false,
+      "scrollWidth": 768,
+      "smallTargetCount": 22,
+      "h1": 1
+    },
+    {
+      "width": 768,
+      "route": "/catalog",
+      "overflowX": false,
+      "scrollWidth": 768,
+      "smallTargetCount": 51,
+      "h1": 1
+    },
+    {
+      "width": 768,
+      "route": "/contacts",
+      "overflowX": false,
+      "scrollWidth": 768,
+      "smallTargetCount": 28,
+      "h1": 1
+    },
+    {
+      "width": 768,
+      "route": "/news/ups-mod-medicine",
+      "overflowX": false,
+      "scrollWidth": 768,
+      "smallTargetCount": 22,
+      "h1": 1
+    },
+    {
+      "width": 1024,
+      "route": "/",
+      "overflowX": false,
+      "scrollWidth": 1024,
+      "smallTargetCount": 20,
+      "h1": 1
+    },
+    {
+      "width": 1024,
+      "route": "/catalog",
+      "overflowX": false,
+      "scrollWidth": 1024,
+      "smallTargetCount": 47,
+      "h1": 1
+    },
+    {
+      "width": 1024,
+      "route": "/contacts",
+      "overflowX": false,
+      "scrollWidth": 1024,
+      "smallTargetCount": 26,
+      "h1": 1
+    },
+    {
+      "width": 1024,
+      "route": "/news/ups-mod-medicine",
+      "overflowX": false,
+      "scrollWidth": 1024,
+      "smallTargetCount": 19,
+      "h1": 1
+    },
+    {
+      "width": 1440,
+      "route": "/",
+      "overflowX": false,
+      "scrollWidth": 1440,
+      "smallTargetCount": 23,
+      "h1": 1
+    },
+    {
+      "width": 1440,
+      "route": "/catalog",
+      "overflowX": false,
+      "scrollWidth": 1440,
+      "smallTargetCount": 50,
+      "h1": 1
+    },
+    {
+      "width": 1440,
+      "route": "/contacts",
+      "overflowX": false,
+      "scrollWidth": 1440,
+      "smallTargetCount": 29,
+      "h1": 1
+    },
+    {
+      "width": 1440,
+      "route": "/news/ups-mod-medicine",
+      "overflowX": false,
+      "scrollWidth": 1440,
+      "smallTargetCount": 23,
+      "h1": 1
+    }
+  ],
+  "interactions": {
+    "recommendationText": "ПРЕДВАРИТЕЛЬНЫЙ ПОДБОР | Модульные ИБП | PREORA UPSP MOD FM | 10–150 кВт | Открыть карточку | Ещё варианты: | PREORA UPSP MOD 20 до 200 кВт | PREORA UPSP MOD 25 до 250 кВт | Это ориентир по публичному каталогу. Конфигурацию, батареи, цену и срок подтверждает инженер.",
+    "assistantSuccessText": "Готово. Заявка сохранена. Сейчас нерабочее время — передадим её инженеру, когда начнётся рабочий день: ежедневно с 9:00 до 18:00 (МСК). Номер обращения: PR-20261222-0851A7. Если удобнее, инженеру можно позвонить: +7 (495) 781-43-46. | +7 (495) 781-43-46",
+    "assistantConsoleErrors": []
+  }
+}

@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ПРЕОРА — визуальная концепция редизайна</title>
+<style>
+@font-face{font-family:'Bounded';src:url('../../public/brand/fonts/bounded-bold.woff') format('woff');font-weight:700;font-display:swap}
+@font-face{font-family:'Inter';src:url('../../public/brand/fonts/inter-regular.woff') format('woff');font-weight:400;font-display:swap}
+@font-face{font-family:'Inter';src:url('../../public/brand/fonts/inter-medium.woff') format('woff');font-weight:500 700;font-display:swap}
+*{box-sizing:border-box}
+html,body{margin:0;background:#e9ebf0;color:#0e1219;font-family:'Inter',Arial,sans-serif;font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+.page{width:1600px;margin:0 auto;background:#fff;overflow:hidden}
+.pad{padding:54px 64px}
+.dark{background:#090c12;color:#fff;position:relative;overflow:hidden}
+.dark:before{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px);background-size:64px 64px;mask-image:linear-gradient(90deg,transparent,#000 65%)}
+.eyebrow{margin:0;font-size:13px;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:#4b44c2}
+.dark .eyebrow{color:#c3beff}
+h1,h2,h3{font-family:'Bounded',Arial,sans-serif;font-weight:700;letter-spacing:-.035em;line-height:1.12;margin:0}
+h1{font-size:58px;max-width:1000px;margin-top:16px}
+h2{font-size:42px;max-width:860px;margin-top:12px}
+h3{font-size:22px;line-height:1.25;letter-spacing:-.025em}
+.lead{max-width:760px;margin-top:18px;color:#c4cddd;font-size:20px;line-height:1.6}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:40px;position:relative;z-index:1}
+.logo{width:170px;height:auto}
+.meta{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+.pill{border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:8px 14px;color:#d7deec;font-size:13px;white-space:nowrap}
+.pill.orange{background:#ff6a00;color:#241207;border-color:#ff6a00;font-weight:600}
+.board-hero{padding-bottom:44px}
+.hero-copy{display:grid;grid-template-columns:1.25fr .75fr;gap:70px;align-items:end;margin-top:34px;position:relative;z-index:1}
+.strategy{display:grid;gap:12px}
+.strategy div{border-top:1px solid rgba(255,255,255,.16);padding-top:13px;display:flex;gap:12px;align-items:flex-start}
+.strategy b{font-family:'Bounded';font-size:11px;color:#c3beff;min-width:26px;margin-top:2px}
+.strategy span{font-size:15px;color:#c3cbd9;line-height:1.5}
+.compare-wrap{background:#f5f6f8;padding:44px 64px 54px}
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.frame{background:#fff;border:1px solid rgba(16,23,36,.11);border-radius:26px;overflow:hidden;box-shadow:0 18px 45px rgba(14,20,34,.08)}
+.frame-head{padding:18px 22px;display:flex;justify-content:space-between;align-items:center;gap:14px;border-bottom:1px solid rgba(16,23,36,.09)}
+.frame-head strong{font-size:16px}
+.frame-head span{font-size:12px;color:#627085}
+.frame img{display:block;width:100%;height:auto}
+.frame.after{outline:2px solid #6259e8}
+.tag{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;border-radius:999px;padding:5px 9px}
+.tag.old{background:#f0f1f4;color:#526076}
+.tag.new{background:#eceaff;color:#4b44c2}
+.caption{padding:14px 20px 18px;font-size:13px;color:#526076;line-height:1.5;background:#fff}
+.section{padding:54px 64px 60px}
+.section.paper{background:#f5f6f8}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:40px;margin-bottom:30px}
+.section-head p.note{max-width:510px;margin:0;color:#526076;font-size:15px;line-height:1.6}
+.patterns{display:grid;grid-template-columns:1fr 1fr;gap:14px 18px}
+.pattern{display:grid;grid-template-columns:190px 1fr 1fr;gap:18px;align-items:start;background:#fff;border:1px solid rgba(16,23,36,.1);border-radius:18px;padding:18px 20px}
+.pattern .name{font-family:'Bounded';font-size:12px;line-height:1.4}
+.pattern p{margin:0;font-size:14px;line-height:1.55;color:#526076}
+.pattern p b{display:block;margin-bottom:3px;color:#0e1219;font-size:12px;text-transform:uppercase;letter-spacing:.09em}
+.pattern p.after{color:#2d3560}
+.system{display:grid;grid-template-columns:1.08fr .92fr;gap:42px;align-items:start}
+.palette{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.swatch{border-radius:18px;padding:18px;min-height:126px;display:flex;flex-direction:column;justify-content:space-between;border:1px solid rgba(16,23,36,.08)}
+.swatch strong{font-size:14px;font-weight:600}.swatch span{font-family:'Bounded';font-size:11px;letter-spacing:.02em;opacity:.9}
+.type-card{background:#090c12;color:#fff;border-radius:22px;padding:26px 28px;margin-top:16px}
+.type-card .display{font-family:'Bounded';font-size:31px;line-height:1.18;letter-spacing:-.035em;color:#fff;margin:0}
+.type-card .display em{font-style:normal;color:#c3beff}
+.type-card p{color:#bcc6d6;font-size:15px;line-height:1.65;margin:16px 0 0;max-width:570px}
+.type-meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.type-meta span{border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:5px 10px;font-size:12px;color:#d0d8e5}
+.rules{display:grid;gap:12px}
+.rule{display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:start;border-top:1px solid rgba(16,23,36,.12);padding-top:14px}
+.rule b{display:grid;place-items:center;width:38px;height:38px;border-radius:11px;background:#eceaff;color:#443fa7;font-family:'Bounded';font-size:10px}
+.rule strong{display:block;font-size:15px}.rule p{margin:3px 0 0;font-size:13.5px;color:#526076;line-height:1.55}
+.funnel{margin-top:30px;display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.step{position:relative;background:#fff;border:1px solid rgba(16,23,36,.1);border-radius:20px;padding:20px 18px 18px;min-height:166px}
+.step:not(:last-child):after{content:'→';position:absolute;top:24px;right:-18px;z-index:2;width:24px;height:24px;border-radius:50%;background:#0e1219;color:#fff;display:grid;place-items:center;font-size:13px}
+.step .n{font-family:'Bounded';font-size:10px;color:#4b44c2;letter-spacing:.08em}
+.step h3{font-size:16px;margin-top:25px;letter-spacing:-.02em}
+.step p{font-size:13px;color:#526076;line-height:1.55;margin:8px 0 0}
+.step.accent{background:#090c12;color:#fff;border-color:#090c12}
+.step.accent .n{color:#c3beff}.step.accent p{color:#b9c4d5}
+.afterhours{margin-top:18px;display:flex;gap:14px;align-items:center;background:#fff4e8;border:1px solid #f6cfad;border-radius:18px;padding:16px 20px;color:#5e3919;font-size:14px;line-height:1.55}
+.afterhours b{font-family:'Bounded';font-size:11px;white-space:nowrap}
+.board-footer{display:flex;justify-content:space-between;gap:40px;align-items:flex-start;position:relative;z-index:1}
+.board-footer p{margin:8px 0 0;max-width:740px;color:#aeb9ca;font-size:14px;line-height:1.6}
+.board-footer strong{font-family:'Bounded';font-size:15px;color:#fff}
+.note-box{border-left:2px solid #ff6a00;padding-left:16px;max-width:520px;color:#aeb9ca;font-size:13px;line-height:1.6}
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="dark board-hero pad">
+    <div class="top">
+      <img class="logo" src="../../public/brand/logo-light.svg" alt="ПРЕОРА">
+      <div class="meta">
+        <span class="pill">Первый результат · 23.12.2026</span>
+        <span class="pill orange">Прототип работает</span>
+      </div>
+    </div>
+    <div class="hero-copy">
+      <div>
+        <p class="eyebrow">Визуальная концепция редизайна</p>
+        <h1>Надёжность — это спокойствие, а не громкий лозунг.</h1>
+        <p class="lead">Сохраняем узнаваемость ПРЕОРА и инженерную экспертизу, но переводим сайт из «каталога оборудования» в понятную систему: нагрузка → конфигурация → запуск → сервис.</p>
+      </div>
+      <div class="strategy">
+        <div><b>01</b><span><strong>Премиальность</strong> — графитовый и графитово-синий, много воздуха, крупная типографика, один яркий акцент.</span></div>
+        <div><b>02</b><span><strong>Надёжность</strong> — факты вместо непроверяемых обещаний, честные границы возможностей, один подрядчик на всём цикле.</span></div>
+        <div><b>03</b><span><strong>Забота 24/7</strong> — помощник принимает задачу и сохраняет заявку даже тогда, когда инженеры не на связи.</span></div>
+      </div>
+    </div>
+  </header>
+
+  <section class="compare-wrap">
+    <div class="compare">
+      <div class="frame">
+        <div class="frame-head"><strong>Сейчас</strong><span><span class="tag old">as is</span> Bitrix · 8,9 МБ · 0 H1</span></div>
+        <img src="../audit/screenshots-upstream/home-desktop-viewport.png" alt="Текущий первый экран preora.com">
+        <div class="caption">Первый экран кричит о мощности. CTA «Оставить заявку» — это <code>div</code>, а модальная форма не имеет <code>role="dialog"</code>, ловушки фокуса и закрытия по Esc. После 18:00 клиент может только уйти.</div>
+      </div>
+      <div class="frame after">
+        <div class="frame-head"><strong>Предложение</strong><span><span class="tag new">after</span> 2,3 МБ · 1 H1 · AI 24/7</span></div>
+        <img src="../screenshots/home-desktop.png" alt="Новый первый экран прототипа ПРЕОРА">
+        <div class="caption">Главный экран отвечает на вопрос «что я получу»: бесперебойность, инженерный подбор, сервис. Рядом — понятные призывы к действию и вход в подбор с помощником.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <div><p class="eyebrow">дизайн-паттерны</p><h2>Что именно меняем</h2></div>
+      <p class="note">Это не косметика: меняется логика внимания, доверия и передачи заявки. Визуальный язык остаётся узнаваемым для постоянных клиентов.</p>
+    </div>
+    <div class="patterns">
+      <div class="pattern"><div class="name">01 · Цвет</div><p><b>Было</b>Фиолетово-синие фото, оранжевые кнопки с белым текстом, разнородные фоны.</p><p class="after"><b>Стало</b>Глубокий графит и холодный светлый фон. Оранжевый — только для главного действия; текст на нём тёмный, контраст 6,28:1.</p></div>
+      <div class="pattern"><div class="name">02 · Типографика</div><p><b>Было</b>Bounded почти везде: заголовки капсом, длинные строки, плотная иерархия.</p><p class="after"><b>Стало</b>Bounded — для коротких заголовков и цифр. Inter — для чтения. Заголовок один, H1 на главной появился.</p></div>
+      <div class="pattern"><div class="name">03 · Герой</div><p><b>Было</b>«Надёжные ИБП от 1 кВт до 4,8 МВт» + слайдер из трёх баннеров.</p><p class="after"><b>Стало</b>Оффер про результат + реальный продукт + три ключевых параметра. CTA «Подобрать ИБП» и «Смотреть каталог».</p></div>
+      <div class="pattern"><div class="name">04 · Доверие</div><p><b>Было</b>Общие формулировки и «100% доступность» без раскрытия условий.</p><p class="after"><b>Стало</b>«С 2007», «1000+ заказчиков», «5 городов», «до 4 800 кВА». Отдельно объясняем, что условия ответственности фиксируются в договоре.</p></div>
+      <div class="pattern"><div class="name">05 · Путь клиента</div><p><b>Было</b>Каталог из трёх категорий и длинная форма. Помощника и чата нет.</p><p class="after"><b>Стало</b>Фильтры, понятные карточки, ИИ-подбор по нагрузке и короткая форма из имени, телефона и согласия.</p></div>
+      <div class="pattern"><div class="name">06 · Ночь и выходные</div><p><b>Было</b>Заявка доступна, но после 18:00 никто не отвечает. Нет подтверждения, что обращение сохранено.</p><p class="after"><b>Стало</b>Помощник задаёт 3–4 вопроса, рекомендует линейку, сохраняет заявку в базе и честно говорит, когда с ней начнёт работать инженер.</p></div>
+    </div>
+  </section>
+
+  <section class="section paper">
+    <div class="section-head">
+      <div><p class="eyebrow">визуальная система</p><h2>Токены, которые удерживают стиль</h2></div>
+      <p class="note">Цвет, шрифт, отступы и радиусы заданы переменными. Любой новый блок собирается из них, а не из случайных значений.</p>
+    </div>
+    <div class="system">
+      <div>
+        <div class="palette">
+          <div class="swatch" style="background:#090c12;color:#fff"><strong>Графит</strong><span>#090C12</span></div>
+          <div class="swatch" style="background:#0e1219;color:#fff"><strong>Чернила</strong><span>#0E1219</span></div>
+          <div class="swatch" style="background:#ff6a00;color:#241207"><strong>Сигнальный</strong><span>#FF6A00</span></div>
+          <div class="swatch" style="background:#6259e8;color:#fff"><strong>Электрик</strong><span>#6259E8</span></div>
+          <div class="swatch" style="background:#eceaff;color:#332f7c"><strong>Электрик · фон</strong><span>#ECEAFF</span></div>
+          <div class="swatch" style="background:#f5f6f8;color:#0e1219"><strong>Бумага</strong><span>#F5F6F8</span></div>
+        </div>
+        <div class="type-card">
+          <p class="display">Бесперебойность,<br>продуманная <em>до последнего модуля</em></p>
+          <p>Inter — основной текст: 15–17 px, интерлиньяж 1.6–1.7, ширина строки до 720 px. Bounded — только для заголовков, чисел и коротких акцентов.</p>
+          <div class="type-meta"><span>Bounded 700 · H1/H2/цифры</span><span>Inter 400/500 · текст и UI</span><span>Радиусы 12 / 20 / 28</span><span>Шаг 4–8 px</span></div>
+        </div>
+      </div>
+      <div class="rules">
+        <div class="rule"><b>01</b><div><strong>Один главный акцент на экран</strong><p>Оранжевая кнопка ведёт к подбору или заявке. Вторичные действия — контурные или текстовые.</p></div></div>
+        <div class="rule"><b>02</b><div><strong>Тёмные секции чередуются со светлыми</strong><p>Ритм помогает сканировать страницу: продукт → помощник → процесс → сервис → отрасли → компания.</p></div></div>
+        <div class="rule"><b>03</b><div><strong>Доверие показываем фактами</strong><p>Не обещаем «ноль простоя» и не называем цену без расчёта. Границы компетенции — часть премиального тона.</p></div></div>
+        <div class="rule"><b>04</b><div><strong>Мобильный сценарий — полноценный</strong><p>Меню, фильтры, карточки, чат и формы работают на 320–390 px без горизонтальной прокрутки.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <div><p class="eyebrow">ai-помощник продавец</p><h2>Путь заявки, который не обрывается в 18:00</h2></div>
+      <p class="note">Помощник не заменяет инженера и не выдумывает цену. Он квалифицирует запрос, сохраняет контекст и доводит клиента до следующего шага.</p>
+    </div>
+    <div class="funnel">
+      <div class="step"><span class="n">01</span><h3>Клиент пришёл</h3><p>С главной, каталога или карточки модели. В любой час.</p></div>
+      <div class="step"><span class="n">02</span><h3>Помощник уточняет</h3><p>Нагрузка, размещение, приоритет, город. Или тип сервисной задачи.</p></div>
+      <div class="step accent"><span class="n">03</span><h3>Даёт ориентир</h3><p>Предварительная рекомендация по каталогу с оговоркой, что её подтверждает инженер.</p></div>
+      <div class="step"><span class="n">04</span><h3>Сохраняет заявку</h3><p>Имя, телефон, согласие и собранные параметры. Обращение остаётся в базе.</p></div>
+      <div class="step"><span class="n">05</span><h3>Передаёт инженеру</h3><p>В рабочее время: ежедневно 9:00–18:00 МСК. Клиент видит, что с обращением дальше.</p></div>
+    </div>
+    <div class="afterhours"><b>После 18:00 →</b><span>Клиент не слышит «никого нет». Он получает ответ, ориентир по модели и номер обращения. Заявка ждёт инженера с параметрами, а не теряется в чате.</span></div>
+  </section>
+
+  <footer class="dark pad board-footer">
+    <div><strong>Статус первого результата</strong><p>Собран исходный снимок preora.com, проведён аудит, реализован рабочий прототип на React + Node: главная, каталог, 18 моделей, о компании, сервис, новости, контакты и AI-помощник. Публикация на preora.com не выполнялась.</p></div>
+    <div class="note-box">Следующий шаг: согласовать визуальное направление и проверить с бизнесом коммерческие условия — сроки, гарантию, SLA, наличие и допустимые формулировки о резервировании.</div>
+  </footer>
+</div>
+</body>
+</html>

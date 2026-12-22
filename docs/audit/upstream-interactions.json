@@ -1,0 +1,277 @@
+{
+  "weight": {
+    "resourceCount": 81,
+    "encodedBodyBytes": 8935723,
+    "byType": {
+      "js": {
+        "count": 9,
+        "bytes": 538871
+      },
+      "css": {
+        "count": 2,
+        "bytes": 91289
+      },
+      "png": {
+        "count": 11,
+        "bytes": 702865
+      },
+      "svg": {
+        "count": 26,
+        "bytes": 51928
+      },
+      "jpg": {
+        "count": 17,
+        "bytes": 4176748
+      },
+      "woff2": {
+        "count": 6,
+        "bytes": 1231573
+      },
+      "/watch/114": {
+        "count": 1,
+        "bytes": 0
+      },
+      "woff": {
+        "count": 6,
+        "bytes": 2070532
+      },
+      "gif": {
+        "count": 1,
+        "bytes": 43
+      },
+      "ico": {
+        "count": 1,
+        "bytes": 894
+      },
+      "html": {
+        "count": 1,
+        "bytes": 2347
+      }
+    },
+    "largestResources": [
+      {
+        "name": "/local/templates/preora/fonts/Bounded-Variable.woff",
+        "bytes": 1424348
+      },
+      {
+        "name": "/local/templates/preora/img/page-main/section-about/bg.jpg",
+        "bytes": 941023
+      },
+      {
+        "name": "/upload/resize_cache/iblock/1e6/1920_900_1/jh872m4naj4q5279hzfry595xbbgj7pg.jpg",
+        "bytes": 708571
+      },
+      {
+        "name": "/upload/resize_cache/iblock/9d6/1920_900_1/mtnamg1s22biw8nboan3yi5g2sbfbu1r.jpg",
+        "bytes": 521494
+      },
+      {
+        "name": "/upload/resize_cache/iblock/c2e/1920_900_1/ex6a8hn6ossihzx33covcdg3ppownaza.jpg",
+        "bytes": 397703
+      },
+      {
+        "name": "/upload/resize_cache/iblock/7ba/800_700_1/amj6lcpgu88mpnjd9ydjmlgwf11qvgyr.png",
+        "bytes": 372219
+      },
+      {
+        "name": "/local/templates/preora/fonts/Inter_Medium.woff2",
+        "bytes": 293276
+      },
+      {
+        "name": "/local/templates/preora/fonts/Inter_Regular.woff2",
+        "bytes": 287000
+      },
+      {
+        "name": "/local/templates/preora/js/vendor/swiper-bundle.min.js?v=1780481395",
+        "bytes": 270288
+      },
+      {
+        "name": "/upload/iblock/1d0/rbviitv3bljspto9438vnrggntue8ujm.jpg",
+        "bytes": 212136
+      },
+      {
+        "name": "/local/templates/preora/fonts/Bounded-Bold.woff2",
+        "bytes": 206124
+      },
+      {
+        "name": "/upload/iblock/581/djvmfp3q1hlp0g60mvm7mgp8vmpk74sv.jpg",
+        "bytes": 205595
+      }
+    ]
+  },
+  "beforeClick": {
+    "triggerTag": "DIV",
+    "triggerTabIndex": null,
+    "triggerRole": null,
+    "triggerRect": {
+      "width": 222,
+      "height": 52
+    },
+    "triggerIsButtonOrLink": false,
+    "applicationDisplay": "block",
+    "applicationVisibility": "visible",
+    "bodyOverflow": "hidden auto",
+    "htmlLang": "ru"
+  },
+  "afterClick": {
+    "applicationDisplay": "block",
+    "applicationVisibility": "visible",
+    "rect": {
+      "width": 1440,
+      "height": 900,
+      "x": 922,
+      "y": 0
+    },
+    "dialogRole": null,
+    "ariaModal": null,
+    "activeElementTag": "BODY",
+    "activeElementClass": "no-scroll",
+    "labelledInputs": [
+      {
+        "name": "sessid",
+        "type": "hidden",
+        "hasAssociatedLabel": false
+      },
+      {
+        "name": "form_type",
+        "type": "hidden",
+        "hasAssociatedLabel": false
+      },
+      {
+        "name": "subject",
+        "type": "text",
+        "hasAssociatedLabel": false
+      },
+      {
+        "name": "name",
+        "type": "text",
+        "hasAssociatedLabel": false
+      },
+      {
+        "name": "company",
+        "type": "text",
+        "hasAssociatedLabel": false
+      },
+      {
+        "name": "phone",
+        "type": "tel",
+        "hasAssociatedLabel": false
+      },
+      {
+        "name": "email",
+        "type": "email",
+        "hasAssociatedLabel": false
+      },
+      {
+        "name": "comment",
+        "type": "textarea",
+        "hasAssociatedLabel": false
+      },
+      {
+        "name": "attachments[]",
+        "type": "file",
+        "hasAssociatedLabel": true
+      },
+      {
+        "name": "agree",
+        "type": "checkbox",
+        "hasAssociatedLabel": true
+      },
+      {
+        "name": "website",
+        "type": "text",
+        "hasAssociatedLabel": false
+      },
+      {
+        "name": "contact_fax",
+        "type": "text",
+        "hasAssociatedLabel": false
+      }
+    ],
+    "visibleFields": [
+      {
+        "name": "subject",
+        "type": "text",
+        "disabled": true,
+        "placeholder": ""
+      },
+      {
+        "name": "name",
+        "type": "text",
+        "disabled": false,
+        "placeholder": "Константин Константинов"
+      },
+      {
+        "name": "company",
+        "type": "text",
+        "disabled": false,
+        "placeholder": "ООО «Компания»"
+      },
+      {
+        "name": "phone",
+        "type": "tel",
+        "disabled": false,
+        "placeholder": "+7 (999) 999-99-99"
+      },
+      {
+        "name": "email",
+        "type": "email",
+        "disabled": false,
+        "placeholder": "example@preora.ru"
+      },
+      {
+        "name": "comment",
+        "type": "textarea",
+        "disabled": false,
+        "placeholder": "Можно оставить комментарий, чтобы мы смогли оперативно решить ваш вопрос"
+      },
+      {
+        "name": "agree",
+        "type": "checkbox",
+        "disabled": false,
+        "placeholder": ""
+      },
+      {
+        "name": "website",
+        "type": "text",
+        "disabled": false,
+        "placeholder": ""
+      },
+      {
+        "name": "contact_fax",
+        "type": "text",
+        "disabled": false,
+        "placeholder": ""
+      }
+    ],
+    "bodyOverflow": "hidden",
+    "buttons": [
+      "отправить запрос"
+    ],
+    "links": [
+      {
+        "text": "условия политики обработки персональных данных",
+        "href": "/privacy-policy/",
+        "target": "_blank"
+      }
+    ]
+  },
+  "afterEscape": {
+    "display": "block",
+    "visibility": "visible"
+  },
+  "catalog": {
+    "productCards": 0,
+    "catalogLinks": 21,
+    "buttons": [
+      "отправить запрос",
+      "4800 кВА по запросу",
+      "отправить запрос",
+      "принять"
+    ]
+  },
+  "about": {
+    "hasChatWidget": false,
+    "bodyTextMentionsOnline": false
+  }
+}

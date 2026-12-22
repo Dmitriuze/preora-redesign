@@ -1,0 +1,231 @@
+{
+  "source": "https://www.preora.com",
+  "startedAt": "2026-12-22T22:12:14.929629+00:00",
+  "finishedAt": "2026-12-22T22:12:43.714472+00:00",
+  "pages": [
+    {
+      "url": "https://www.preora.com/",
+      "file": "upstream/site/index.html",
+      "bytes": 68633,
+      "sha256": "dd145e1379787d9158e5276f6f3ac9f4ddb80c6a552276c88701f1bb0e5d9aac",
+      "depth": 0
+    },
+    {
+      "url": "https://www.preora.com/catalog/",
+      "file": "upstream/site/catalog/index.html",
+      "bytes": 50108,
+      "sha256": "572cd1977c66343afcd98df92587efafacc764581a5ecc0b486a21250d63a313",
+      "depth": 1
+    },
+    {
+      "url": "https://www.preora.com/about/",
+      "file": "upstream/site/about/index.html",
+      "bytes": 48298,
+      "sha256": "d28eb5263d6c335965e2f77cfedbd15fa8b553d50f1f3f19a7182e04532937f0",
+      "depth": 1
+    },
+    {
+      "url": "https://www.preora.com/news/",
+      "file": "upstream/site/news/index.html",
+      "bytes": 30955,
+      "sha256": "da9ee0881c2912469c315751bba42c89255547bdb6962f69a3ab1b4d55ce7190",
+      "depth": 1
+    },
+    {
+      "url": "https://www.preora.com/contacts/",
+      "file": "upstream/site/contacts/index.html",
+      "bytes": 36948,
+      "sha256": "263a4f2ee95bae70584a10255095ba001f84aef1b8c5789675a13ca3306c7653",
+      "depth": 1
+    },
+    {
+      "url": "https://www.preora.com/catalog/modulnye-ibp-preora-upsp/",
+      "file": "upstream/site/catalog/modulnye-ibp-preora-upsp/index.html",
+      "bytes": 54122,
+      "sha256": "2b85704a334fa9ff8ddbbf5f1fb3d00d89a8bdc13589d065deb5a7daff96a407",
+      "depth": 1
+    },
+    {
+      "url": "https://www.preora.com/catalog/monoblochnye-ibp-preora-upsp/",
+      "file": "upstream/site/catalog/monoblochnye-ibp-preora-upsp/index.html",
+      "bytes": 52285,
+      "sha256": "1f26be4cd118cb9bfe47b329ba6ba057157c46004e27b730227e0b99eb7c9ef6",
+      "depth": 1
+    },
+    {
+      "url": "https://www.preora.com/catalog/promyshlennye-ibp/",
+      "file": "upstream/site/catalog/promyshlennye-ibp/index.html",
+      "bytes": 54597,
+      "sha256": "23b9b992919a645b7e474479d3fc21a8415fba72007ccc9f7947394350a2703d",
+      "depth": 1
+    },
+    {
+      "url": "https://www.preora.com/catalog/modulnye-ibp-preora-upsp/preora-upsp-mod-100/",
+      "file": "upstream/site/catalog/modulnye-ibp-preora-upsp/preora-upsp-mod-100/index.html",
+      "bytes": 55058,
+      "sha256": "4600aa90c079845bed5655665fb02c8de1b23a777428585dc26fa0c34b86910d",
+      "depth": 1
+    },
+    {
+      "url": "https://www.preora.com/catalog/modulnye-ibp-preora-upsp/preora-upsp-mod-50/",
+      "file": "upstream/site/catalog/modulnye-ibp-preora-upsp/preora-upsp-mod-50/index.html",
+      "bytes": 63335,
+      "sha256": "5c7d547aaa1b4beea682b02248a4df6d6d90e98f7b0faac7aff581cb43570c18",
+      "depth": 1
+    },
+    {
+      "url": "https://www.preora.com/catalog/modulnye-ibp-preora-upsp/preora-upsp-mod-30/",
+      "file": "upstream/site/catalog/modulnye-ibp-preora-upsp/preora-upsp-mod-30/index.html",
+      "bytes": 50576,
+      "sha256": "599388bbe6257497a59ae12537fe9c54c141d82b6740cf5a267a35bc25e3a54b",
+      "depth": 1
+    },
+    {
+      "url": "https://www.preora.com/catalog/modulnye-ibp-preora-upsp/preora-upsp-mod-25/",
+      "file": "upstream/site/catalog/modulnye-ibp-preora-upsp/preora-upsp-mod-25/index.html",
+      "bytes": 50562,
+      "sha256": "9a9f060f47ddabcdf6b0727616cf6e3fe0e59824e068bceb0770c8b95cbca496",
+      "depth": 1
+    },
+    {
+      "url": "https://www.preora.com/catalog/modulnye-ibp-preora-upsp/preora-upsp-mod-20/",
+      "file": "upstream/site/catalog/modulnye-ibp-preora-upsp/preora-upsp-mod-20/index.html",
+      "bytes": 50576,
+      "sha256": "24d641618673e44f15422095c7fded184ea2f16a552dc08b64b0eeb38e67ab5e",
+      "depth": 1
+    },
+    {
+      "url": "https://www.preora.com/catalog/modulnye-ibp-preora-upsp/preora-upsp-mod-fm/",
+      "file": "upstream/site/catalog/modulnye-ibp-preora-upsp/preora-upsp-mod-fm/index.html",
+      "bytes": 53747,
+      "sha256": "2c0107d481eb65b78c5119746945b3178769c8547bcb4a043501b7057745eed7",
+      "depth": 1
+    },
+    {
+      "url": "https://www.preora.com/catalog/monoblochnye-ibp-preora-upsp/preora-upsp-tm11-1-10-kvt/",
+      "file": "upstream/site/catalog/monoblochnye-ibp-preora-upsp/preora-upsp-tm11-1-10-kvt/index.html",
+      "bytes": 61008,
+      "sha256": "698c5c9a061e3241c695fb76d13b490425478a3d42847ee813aaab229fbf9c76",
+      "depth": 1
+    },
+    {
+      "url": "https://www.preora.com/catalog/monoblochnye-ibp-preora-upsp/preora-upsp-rm11-1-10-kvt/",
+      "file": "upstream/site/catalog/monoblochnye-ibp-preora-upsp/preora-upsp-rm11-1-10-kvt/index.html",
+      "bytes": 61706,
+      "sha256": "0f1079a8b46427ea1cd19e9b25bea2253b07172a760cacb56e651e3de35ab044",
+      "depth": 1
+    },
+    {
+      "url": "https://www.preora.com/catalog/monoblochnye-ibp-preora-upsp/preora-upsp-tm33-10-200-kvt/",
+      "file": "upstream/site/catalog/monoblochnye-ibp-preora-upsp/preora-upsp-tm33-10-200-kvt/index.html",
+      "bytes": 80428,
+      "sha256": "44bc1813e54915936718d480930e6549240ec8b6dfc86c2b9f0000024baff097",
+      "depth": 1
+    },
+    {
+      "url": "https://www.preora.com/catalog/monoblochnye-ibp-preora-upsp/preora-upsp-rm33-10-40-kvt/",
+      "file": "upstream/site/catalog/monoblochnye-ibp-preora-upsp/preora-upsp-rm33-10-40-kvt/index.html",
+      "bytes": 73995,
+      "sha256": "553baffd417c544dd2edf1fd140d7b92e19ae6ace46b369584778684a8bde437",
+      "depth": 1
+    },
+    {
+      "url": "https://www.preora.com/catalog/monoblochnye-ibp-preora-upsp/preora-upsp-tm31-10-20-kvt/",
+      "file": "upstream/site/catalog/monoblochnye-ibp-preora-upsp/preora-upsp-tm31-10-20-kvt/index.html",
+      "bytes": 48052,
+      "sha256": "ca17b26e57dedccf60901e92faac040f2c2a19d0c9f7c120d4450fcc208ba2fe",
+      "depth": 1
+    },
+    {
+      "url": "https://www.preora.com/catalog/monoblochnye-ibp-preora-upsp/preora-upsp-rm31-10-20-kvt/",
+      "file": "upstream/site/catalog/monoblochnye-ibp-preora-upsp/preora-upsp-rm31-10-20-kvt/index.html",
+      "bytes": 48040,
+      "sha256": "fb27c72c7da6b9a496c026ba6a780db54b0990132974a21330233dffcc41e00c",
+      "depth": 1
+    },
+    {
+      "url": "https://www.preora.com/catalog/promyshlennye-ibp/preora-upsp-ana-1-40-kva/",
+      "file": "upstream/site/catalog/promyshlennye-ibp/preora-upsp-ana-1-40-kva/index.html",
+      "bytes": 86327,
+      "sha256": "c9224666977fdddb97802a6bb9261a1ffa52aa054e2106190367765f39baed75",
+      "depth": 1
+    },
+    {
+      "url": "https://www.preora.com/catalog/promyshlennye-ibp/preora-upsp-ni-10-300-kva/",
+      "file": "upstream/site/catalog/promyshlennye-ibp/preora-upsp-ni-10-300-kva/index.html",
+      "bytes": 143189,
+      "sha256": "4691da8f37b779e246d08c53c57bab1114d3b5b1d7bfa2b55adb559ea8c0bfd4",
+      "depth": 1
+    },
+    {
+      "url": "https://www.preora.com/catalog/promyshlennye-ibp/preora-upsp-nd-10-80-kva/",
+      "file": "upstream/site/catalog/promyshlennye-ibp/preora-upsp-nd-10-80-kva/index.html",
+      "bytes": 84061,
+      "sha256": "8ae20e0d2d22cd2274a139e35a0896ad2db8175af8c09100cde88f93ae1e25a1",
+      "depth": 1
+    },
+    {
+      "url": "https://www.preora.com/catalog/promyshlennye-ibp/preora-upsp-cng-10-600-kva/",
+      "file": "upstream/site/catalog/promyshlennye-ibp/preora-upsp-cng-10-600-kva/index.html",
+      "bytes": 112269,
+      "sha256": "996591ad482fdb25c8fea0e740ff2d82ba5eac04d8fbb50bb66e2ea01d21ac46",
+      "depth": 1
+    },
+    {
+      "url": "https://www.preora.com/catalog/promyshlennye-ibp/preora-upsp-adp-10-1000-kva/",
+      "file": "upstream/site/catalog/promyshlennye-ibp/preora-upsp-adp-10-1000-kva/index.html",
+      "bytes": 94098,
+      "sha256": "a80d679a5a09314b30d6a8bbd06aef921943741c1816b9f99194f901e5664948",
+      "depth": 1
+    },
+    {
+      "url": "https://www.preora.com/privacy-policy/",
+      "file": "upstream/site/privacy-policy/index.html",
+      "bytes": 35270,
+      "sha256": "a5b1411f96801e714fb826d98345d8302ff479dbe05e7b991a0b7ed9b6e1864c",
+      "depth": 1
+    },
+    {
+      "url": "https://www.preora.com/news/energiya_kotoroy_mozhno_doveryat/",
+      "file": "upstream/site/news/energiya_kotoroy_mozhno_doveryat/index.html",
+      "bytes": 32468,
+      "sha256": "d5cb736e7eea796795f67b988d4ffc107f3f92746b387b6fc358405a592a0e39",
+      "depth": 1
+    },
+    {
+      "url": "https://www.preora.com/news/mezhdunarodnyy-forum-elektricheskie-seti/",
+      "file": "upstream/site/news/mezhdunarodnyy-forum-elektricheskie-seti/index.html",
+      "bytes": 35324,
+      "sha256": "3c98c8b4998cb0f3f88ecd95fb7216c7f66a78b5fd0397ae7d7482a42e31a020",
+      "depth": 1
+    },
+    {
+      "url": "https://www.preora.com/news/ups-upsp-mod-medicine/",
+      "file": "upstream/site/news/ups-upsp-mod-medicine/index.html",
+      "bytes": 46815,
+      "sha256": "1b3acc5161e9448bcb24ab30b37e20a9a45a2b0019bd06f3e4a2c9f35e56aad3",
+      "depth": 1
+    },
+    {
+      "url": "https://www.preora.com/news/electro_2026/",
+      "file": "upstream/site/news/electro_2026/index.html",
+      "bytes": 32448,
+      "sha256": "e5307f50a073c746aac042fc41cbef975f260d6690d21879144f84d9e31039be",
+      "depth": 1
+    },
+    {
+      "url": "https://www.preora.com/confidentiality/",
+      "file": "upstream/site/confidentiality/index.html",
+      "bytes": 33162,
+      "sha256": "59c8b736c183097b99f1bf661f91a7d400f75cc68771c7e0f037c785c7822896",
+      "depth": 1
+    }
+  ],
+  "assetCount": 187,
+  "errors": [
+    {
+      "url": "https://www.preora.com/catalog/promyshlennye-ibp/preora-upsp-anr-10-800-kva/",
+      "error": "HTTP Error 500: Internal Server Error"
+    }
+  ]
+}
