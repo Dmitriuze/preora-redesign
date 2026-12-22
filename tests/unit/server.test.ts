@@ -80,6 +80,10 @@ describe('GET /api/health', () => {
     expect(response.body.workingHours.timezone).toBe('Europe/Moscow');
     expect(typeof response.body.workingHours.afterHoursNow).toBe('boolean');
     expect(JSON.stringify(response.body)).not.toMatch(/api[_-]?key|secret|token/i);
+    expect(response.headers['x-content-type-options']).toBe('nosniff');
+    expect(response.headers['x-frame-options']).toBe('DENY');
+    expect(response.headers['content-security-policy']).toContain("default-src 'self'");
+    expect(response.headers['content-security-policy']).toContain("frame-ancestors 'none'");
   });
 });
 

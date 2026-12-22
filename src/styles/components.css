@@ -3524,6 +3524,25 @@ dialog::backdrop {
   letter-spacing: -0.01em;
 }
 
+.chat-lead-form__summary {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  margin: 0;
+  padding: 8px 10px;
+  border: 1px solid #dcd9f9;
+  border-radius: 10px;
+  background: var(--electric-soft);
+  color: #3a367e;
+  font-size: 11.5px;
+  line-height: 1.5;
+}
+
+.chat-lead-form__summary svg {
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
 .chat-lead-form .field {
   gap: 4px;
 }
@@ -3553,13 +3572,13 @@ dialog::backdrop {
 }
 
 @keyframes dialog-pop {
-  from { opacity: 0; transform: translateY(10px) scale(0.985); }
-  to { opacity: 1; transform: translateY(0) scale(1); }
+  from { transform: translateY(10px) scale(0.985); }
+  to { transform: translateY(0) scale(1); }
 }
 
 @keyframes assistant-slide {
-  from { opacity: 0.55; transform: translateX(26px); }
-  to { opacity: 1; transform: translateX(0); }
+  from { transform: translateX(26px); }
+  to { transform: translateX(0); }
 }
 
 @keyframes typing {

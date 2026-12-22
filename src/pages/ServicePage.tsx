@@ -1,7 +1,8 @@
 import { Link } from 'react-router-dom';
-import { COMPANY, PROCESS_STEPS, SERVICES } from '../../shared/catalog.js';
+import { COMPANY, PROCESS_STEPS, SERVICES, SITE_URL } from '../../shared/catalog.js';
 import { useSite } from '../context/SiteContext';
 import { Icon } from '../components/Icon';
+import { useSeo } from '../lib/seo';
 
 const serviceFaq = [
   { q: 'С какими ИБП работаете?', a: 'На сайте заявлено обслуживание любых источников бесперебойного питания, а также поставка комплектующих и постгарантийный сервис. Точный объём работ по вашей модели уточнит инженер.' },
@@ -10,8 +11,40 @@ const serviceFaq = [
   { q: 'Работаете в нерабочее время?', a: 'Помощник принимает заявки круглосуточно. Инженеры работают по графику: ежедневно 9:00–18:00 (МСК); обращение сохраняется и передаётся в работу.' },
 ];
 
+const SERVICE_JSON_LD = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Service',
+      name: 'Сервис ИБП ПРЕОРА',
+      serviceType: 'Пусконаладка, техническое обслуживание, диагностика и ремонт ИБП',
+      provider: { '@type': 'Organization', name: COMPANY.name, url: `${SITE_URL}/` },
+      areaServed: { '@type': 'Country', name: 'Россия' },
+      url: `${SITE_URL}/service`,
+      description:
+        'Поставка, установка и обслуживание источников бесперебойного питания: пусконаладочные работы, техническое обслуживание, диагностика, ремонт, проектирование и монтаж.',
+    },
+    {
+      '@type': 'FAQPage',
+      mainEntity: serviceFaq.map((item) => ({
+        '@type': 'Question',
+        name: item.q,
+        acceptedAnswer: { '@type': 'Answer', text: item.a },
+      })),
+    },
+  ],
+};
+
 export function ServicePage() {
   const { openAssistant, openLead } = useSite();
+  useSeo({
+    title: 'Сервис ИБП ПРЕОРА — пусконаладка, обслуживание, диагностика и ремонт',
+    description:
+      'Сервис источников бесперебойного питания по России: пусконаладочные работы, техническое обслуживание, диагностика и ремонт, проектирование и монтаж. Помощник принимает заявки круглосуточно.',
+    path: '/service',
+    image: '/brand/services/maintenance.jpg',
+    jsonLd: SERVICE_JSON_LD,
+  });
   const openService = () => openAssistant({ intent: 'service' });
 
   return (

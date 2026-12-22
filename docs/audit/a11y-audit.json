@@ -1,0 +1,271 @@
+{
+  "capturedAt": "2026-12-22T22:40:30.513Z",
+  "baseUrl": "http://127.0.0.1:8787",
+  "tagSet": [
+    "wcag2a",
+    "wcag2aa",
+    "wcag21a",
+    "wcag21aa",
+    "wcag22aa",
+    "best-practice"
+  ],
+  "scans": [
+    {
+      "label": "home-desktop",
+      "passes": 39,
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "aria-prohibited-attr",
+          "impact": "serious",
+          "help": "Elements must only use permitted ARIA attributes",
+          "nodeCount": 1
+        },
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodeCount": 69
+        }
+      ]
+    },
+    {
+      "label": "catalog-desktop",
+      "passes": 43,
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodeCount": 26
+        }
+      ]
+    },
+    {
+      "label": "product-desktop",
+      "passes": 39,
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodeCount": 22
+        }
+      ]
+    },
+    {
+      "label": "about-desktop",
+      "passes": 39,
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodeCount": 17
+        }
+      ]
+    },
+    {
+      "label": "contacts-desktop",
+      "passes": 39,
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodeCount": 15
+        }
+      ]
+    },
+    {
+      "label": "service-desktop",
+      "passes": 38,
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodeCount": 11
+        }
+      ]
+    },
+    {
+      "label": "news-desktop",
+      "passes": 37,
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodeCount": 5
+        }
+      ]
+    },
+    {
+      "label": "article-desktop",
+      "passes": 37,
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodeCount": 6
+        }
+      ]
+    },
+    {
+      "label": "notFound-desktop",
+      "passes": 37,
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "label": "home-mobile",
+      "passes": 38,
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "aria-prohibited-attr",
+          "impact": "serious",
+          "help": "Elements must only use permitted ARIA attributes",
+          "nodeCount": 1
+        },
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodeCount": 69
+        }
+      ]
+    },
+    {
+      "label": "catalog-mobile",
+      "passes": 39,
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodeCount": 26
+        }
+      ]
+    },
+    {
+      "label": "product-mobile",
+      "passes": 38,
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodeCount": 22
+        }
+      ]
+    },
+    {
+      "label": "contacts-mobile",
+      "passes": 38,
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodeCount": 15
+        }
+      ]
+    },
+    {
+      "label": "service-mobile",
+      "passes": 37,
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodeCount": 11
+        }
+      ]
+    },
+    {
+      "label": "assistant-open-desktop",
+      "passes": 30,
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "aria-prohibited-attr",
+          "impact": "serious",
+          "help": "Elements must only use permitted ARIA attributes",
+          "nodeCount": 1
+        }
+      ]
+    },
+    {
+      "label": "lead-modal-desktop",
+      "passes": 27,
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "label": "assistant-lead-form-desktop",
+      "passes": 33,
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "label": "mobile-menu-open",
+      "passes": 38,
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "aria-prohibited-attr",
+          "impact": "serious",
+          "help": "Elements must only use permitted ARIA attributes",
+          "nodeCount": 1
+        },
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodeCount": 69
+        }
+      ]
+    },
+    {
+      "label": "catalog-filters-mobile",
+      "passes": 42,
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodeCount": 26
+        }
+      ]
+    },
+    {
+      "label": "assistant-open-mobile",
+      "passes": 30,
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "aria-prohibited-attr",
+          "impact": "serious",
+          "help": "Elements must only use permitted ARIA attributes",
+          "nodeCount": 1
+        }
+      ]
+    }
+  ]
+}

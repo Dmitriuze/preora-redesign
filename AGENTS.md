@@ -16,6 +16,8 @@
 - `npm run dev` — локальная разработка; `npm run build` — typecheck + production-сборка; `npm start` — API + статика на одном порту.
 - `npm test` — unit/integration; `npm run test:e2e` — production-сборка + браузерные сценарии.
 - `node scripts/audit_redesign.mjs` — скриншоты, вес, адаптивность и ключевые сценарии на запущенном сервере.
+- `node scripts/audit_a11y.mjs` — доступность по axe-core; новые интерактивные состояния добавлять в этот скрипт.
+- `npm run build` включает `scripts/generate-seo-files.mjs` и `scripts/prerender.mjs`; маршруты и метаданные добавлять через `scripts/seo-routes.mjs` и `useSeo`.
 
 ## Архитектурные инварианты
 
@@ -24,6 +26,9 @@
 - `server/index.mjs` — единственная точка API. Внешние ключи только из окружения; PII из чата не отправлять в LLM; honeypot, лимиты, валидация и согласие обязательны.
 - Заявки: локальный JSONL — демо-хранилище; продакшен требует CRM-вебхука/интеграции. Не логировать телефоны/email и секреты.
 - UI: нативные `<dialog>` с доступным именем; поля с `<label>`; видимый фокус; кнопки ≥44 px там, где позволяет контекст; никаких `alert/confirm/prompt`; уважать `prefers-reduced-motion`.
+- Доступное имя кнопки должно включать её видимый текст (WCAG 2.5.3 / axe `label-content-name-mismatch`); не перекрывать видимый текст произвольным `aria-label`.
+- SEO: у каждого индексируемого маршрута — свой `title`, `description`, canonical и при необходимости JSON-LD; 404 и отсутствующие сущности — `noindex`. При добавлении маршрута обновить `scripts/seo-routes.mjs`, `src/App.tsx`, `sitemap.xml` и тесты.
+- В production-сервере сохранять CSP и security-заголовки; не ослаблять `script-src 'self'` без крайней необходимости.
 - Шрифты — только валидные `.woff` в `public/brand/fonts` (Bounded Bold, Inter Regular/Medium). Не возвращать исходные `.woff2`: они были PostScript Type 1.
 
 ## Тесты и приёмка

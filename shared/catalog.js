@@ -6,6 +6,8 @@
  * Точные технические параметры, цены, сроки и состав комплекта подтверждает инженер.
  */
 
+export const SITE_URL = 'https://www.preora.com';
+
 export const COMPANY = {
   name: 'ПРЕОРА',
   legalName: 'ООО «ПРЕОРА»',

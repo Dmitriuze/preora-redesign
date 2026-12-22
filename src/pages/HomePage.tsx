@@ -7,15 +7,63 @@ import {
   PROCESS_STEPS,
   PRODUCTS,
   SERVICES,
+  SITE_URL,
   TRUST_FACTS,
 } from '../../shared/catalog.js';
 import { useSite } from '../context/SiteContext';
 import { Icon, type IconName } from '../components/Icon';
+import { useSeo } from '../lib/seo';
 
 const industryIcons: IconName[] = ['layers', 'wrench', 'shield', 'bolt', 'users', 'spark', 'layers', 'check'];
 
+const ORGANIZATION_JSON_LD = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Organization',
+      '@id': `${SITE_URL}/#organization`,
+      name: COMPANY.name,
+      legalName: COMPANY.legalName,
+      url: `${SITE_URL}/`,
+      logo: `${SITE_URL}/brand/logo-dark.png`,
+      email: COMPANY.email,
+      telephone: '+7-495-781-43-46',
+      foundingDate: '2007',
+      address: {
+        '@type': 'PostalAddress',
+        streetAddress: 'мкр. Чертаново Северное, д. 1А, этаж 3',
+        addressLocality: 'Москва',
+        postalCode: '117648',
+        addressCountry: 'RU',
+      },
+      contactPoint: {
+        '@type': 'ContactPoint',
+        telephone: '+7-495-781-43-46',
+        contactType: 'customer service',
+        areaServed: 'RU',
+        availableLanguage: 'ru',
+      },
+    },
+    {
+      '@type': 'WebSite',
+      '@id': `${SITE_URL}/#website`,
+      url: `${SITE_URL}/`,
+      name: 'ПРЕОРА',
+      inLanguage: 'ru-RU',
+      publisher: { '@id': `${SITE_URL}/#organization` },
+    },
+  ],
+};
+
 export function HomePage() {
   const { openAssistant, openLead } = useSite();
+  useSeo({
+    title: 'ПРЕОРА — бесперебойность для критической инфраструктуры',
+    description:
+      'ИБП PREORA UPSP от 1 кВт до 4 800 кВА: инженерный подбор, поставка, монтаж и сервис. Помощник по подбору принимает обращения круглосуточно.',
+    path: '/',
+    jsonLd: ORGANIZATION_JSON_LD,
+  });
   const openSelection = () => openAssistant({ intent: 'selection' });
   const openService = () => openAssistant({ intent: 'service' });
 

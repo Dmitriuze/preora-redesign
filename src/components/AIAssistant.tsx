@@ -8,6 +8,7 @@ import {
 } from 'react';
 import { Link } from 'react-router-dom';
 import { COMPANY } from '../../shared/catalog.js';
+import { summarizeDraft } from '../../shared/assistant.js';
 import { useSite, type ChatLeadFields } from '../context/SiteContext';
 import type { Recommendation } from '../lib/api';
 import { Icon } from './Icon';
@@ -75,7 +76,7 @@ function RecommendationCard({ recommendation, onNavigate }: { recommendation: Re
 }
 
 function ChatLeadForm() {
-  const { submitChatLead } = useSite();
+  const { submitChatLead, chat } = useSite();
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
   const [company, setCompany] = useState('');
@@ -85,6 +86,7 @@ function ChatLeadForm() {
   const [errors, setErrors] = useState<{ name?: string; phone?: string; consent?: string }>({});
   const [serverError, setServerError] = useState('');
   const [submitting, setSubmitting] = useState(false);
+  const summary = chat.draft ? summarizeDraft(chat.draft) : '';
 
   const handleSubmit = async (event: FormEvent) => {
     event.preventDefault();
@@ -113,6 +115,11 @@ function ChatLeadForm() {
         <span className="chat-lead-form__step">Заявка инженеру</span>
         <span>Сохраним в базе и передадим в рабочее время</span>
       </div>
+      {summary && (
+        <p className="chat-lead-form__summary">
+          <Icon name="shield" size={15} /> {summary}
+        </p>
+      )}
       <div className="field">
         <label htmlFor="chat-name">Имя *</label>
         <input
@@ -265,7 +272,6 @@ export function AIAssistant() {
         className="assistant-launcher"
         aria-haspopup="dialog"
         aria-controls="assistant-dialog"
-        aria-label="Открыть помощника по подбору ИБП"
         onClick={() => openAssistant()}
       >
         <span className="assistant-launcher__icon">

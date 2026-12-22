@@ -1,7 +1,8 @@
 import { Link, useParams } from 'react-router-dom';
-import { NEWS, getNews } from '../../shared/catalog.js';
+import { NEWS, SITE_URL, getNews } from '../../shared/catalog.js';
 import { useSite } from '../context/SiteContext';
 import { Icon } from '../components/Icon';
+import { useSeo } from '../lib/seo';
 
 interface NewsItem {
   slug: string;
@@ -16,6 +17,30 @@ interface NewsItem {
 }
 
 export function NewsPage() {
+  useSeo({
+    title: 'Новости и статьи ПРЕОРА — оборудование, выставки и экспертиза ИБП',
+    description:
+      'Новости ПРЕОРА и статьи об ИБП: новые серии PREORA UPSP, выставки, выбор модульных решений для медицины и другие материалы для инженеров и руководителей.',
+    path: '/news',
+    jsonLd: {
+      '@context': 'https://schema.org',
+      '@type': 'CollectionPage',
+      name: 'Новости и статьи ПРЕОРА',
+      url: `${SITE_URL}/news`,
+      inLanguage: 'ru-RU',
+      mainEntity: {
+        '@type': 'ItemList',
+        numberOfItems: NEWS.length,
+        itemListElement: (NEWS as NewsItem[]).map((item, index) => ({
+          '@type': 'ListItem',
+          position: index + 1,
+          name: item.title,
+          url: `${SITE_URL}/news/${item.slug}`,
+        })),
+      },
+    },
+  });
+
   return (
     <>
       <section className="page-hero page-hero--news" aria-labelledby="news-title">
@@ -60,6 +85,40 @@ export function NewsArticlePage() {
   const { slug } = useParams<{ slug: string }>();
   const { openAssistant, openLead } = useSite();
   const item = slug ? (getNews(slug) as NewsItem | undefined) : undefined;
+  const isoDate = item ? item.date.split('.').reverse().join('-') : '';
+
+  useSeo(
+    item
+      ? {
+          title: `${item.title} | ПРЕОРА`,
+          description: item.excerpt,
+          path: `/news/${item.slug}`,
+          type: 'article',
+          image: item.image,
+          jsonLd: {
+            '@context': 'https://schema.org',
+            '@type': 'NewsArticle',
+            headline: item.title,
+            description: item.excerpt,
+            datePublished: isoDate,
+            inLanguage: 'ru-RU',
+            image: `${SITE_URL}${item.image}`,
+            mainEntityOfPage: `${SITE_URL}/news/${item.slug}`,
+            author: { '@type': 'Organization', name: 'ПРЕОРА', url: `${SITE_URL}/` },
+            publisher: {
+              '@type': 'Organization',
+              name: 'ПРЕОРА',
+              logo: { '@type': 'ImageObject', url: `${SITE_URL}/brand/logo-dark.png` },
+            },
+          },
+        }
+      : {
+          title: 'Материал не найден — новости ПРЕОРА',
+          description: 'Запрошенный материал не найден. Все актуальные материалы собраны в разделе новостей ПРЕОРА.',
+          path: '/news',
+          noindex: true,
+        },
+  );
 
   if (!item) {
     return (

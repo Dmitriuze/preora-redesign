@@ -13,6 +13,9 @@
 - Сохранение заявок в локальный JSONL с номером, временем МСК, признаком нерабочего времени, параметрами диалога и статусом доставки; опциональный вебхук.
 - Опциональный ИИ-режим через OpenAI-совместимый API с безопасным откатом на сценарный помощник; email/телефоны вырезаются перед отправкой в модель.
 - Адаптивность 320–1440 px, доступные нативные `<dialog>`, видимый фокус, закрытие по Esc, reduced motion.
+- SEO production-сборки: 28 маршрутов prerender-ятся в статический HTML с индивидуальными `title`, `description`, canonical, Open Graph и JSON-LD (`Organization`, `Product`, `NewsArticle`, `FAQPage`, `ItemList`), есть `robots.txt` и `sitemap.xml`; неизвестные адреса отдают HTTP 404.
+- Базовая безопасность: CSP, `X-Content-Type-Options`, `X-Frame-Options: DENY`, `Referrer-Policy`, `Permissions-Policy`, rate limit на API, honeypot, валидация Zod.
+- Доступность: 20 сканирований axe-core (WCAG 2.0/2.1/2.2 A/AA + best-practice, включая открытые диалоги, чат и мобильное меню) — 0 нарушений.
 
 ## Быстрый запуск
 
@@ -34,12 +37,13 @@ npm start          # http://127.0.0.1:8787
 ## Проверки
 
 ```bash
-npm test           # 40 unit/integration-тестов (Vitest)
-npm run test:e2e   # production-сборка + 6 браузерных сценариев (Playwright, Chrome)
+npm test           # 46 unit/integration-тестов (Vitest)
+npm run test:e2e   # production-сборка с prerender + 7 браузерных сценариев (Playwright, Chrome)
 node scripts/audit_redesign.mjs http://127.0.0.1:8787   # скриншоты, вес, адаптивность
+node scripts/audit_a11y.mjs http://127.0.0.1:8787       # доступность по axe-core
 ```
 
-E2E использует Chrome по пути `/Applications/Google Chrome.app/Contents/MacOS/Google Chrome`; другой путь задаётся `CHROME_PATH`. Временные заявки E2E пишет во временный каталог ОС и удаляет после прогона.
+`npm run build` выполняет `tsc`, Vite-сборку и prerender 28 маршрутов через Playwright. E2E и prerender используют Chrome по пути `/Applications/Google Chrome.app/Contents/MacOS/Google Chrome`; другой путь задаётся `CHROME_PATH`. Если Chrome не найден, prerender пропускается с предупреждением, а SPA-сборка остаётся рабочей. Временные заявки E2E пишет во временный каталог ОС и удаляет после прогона.
 
 Скрипты первичного аудита исходника: `scripts/mirror_upstream.py`, `scripts/audit_live.mjs`, `scripts/audit_interactions.mjs` (требуют сеть и Playwright; исходные доказательства уже сохранены в `docs/audit`).
 
@@ -93,5 +97,7 @@ upstream/      статический снимок публичных стран
 - [Визуальный аудит и концепция](docs/design/visual-audit-and-concept.md)
 - [Визуальная схема (PNG)](docs/screenshots/concept-board.png)
 - [ADR 0001: архитектура прототипа и помощника](docs/adr/0001-prototype-and-assistant.md)
+- [ADR 0002: SEO prerender и production-обвязка](docs/adr/0002-seo-prerender.md)
 - [Тест-кейсы и матрица трассировки](docs/testing/test-cases.md)
+- [Runbook развёртывания (рекомендации, не применены)](docs/deployment.md)
 - [Правила проекта для агентов](AGENTS.md)

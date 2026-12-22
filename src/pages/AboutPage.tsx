@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { COMPANY, HISTORY, PROJECTS, TRUST_FACTS } from '../../shared/catalog.js';
 import { useSite } from '../context/SiteContext';
 import { Icon } from '../components/Icon';
+import { useSeo } from '../lib/seo';
 
 const capabilities = [
   { title: 'Собственное производство', text: 'С 2014 года развиваем производство систем бесперебойного питания. С 2022 года поставляем ИБП под брендом PREORA UPSP.' },
@@ -12,6 +13,29 @@ const capabilities = [
 
 export function AboutPage() {
   const { openAssistant, openLead } = useSite();
+  useSeo({
+    title: 'О компании ПРЕОРА — инженерные решения для бесперебойного питания с 2007 года',
+    description:
+      'ПРЕОРА: более 18 лет на рынке, собственное производство PREORA UPSP, офисы в пяти городах и сервис по России. История, компетенции и проекты компании.',
+    path: '/about',
+    image: '/brand/hero-data-center.jpg',
+    jsonLd: {
+      '@context': 'https://schema.org',
+      '@type': 'AboutPage',
+      name: 'О компании ПРЕОРА',
+      url: 'https://www.preora.com/about',
+      inLanguage: 'ru-RU',
+      mainEntity: {
+        '@type': 'Organization',
+        name: COMPANY.name,
+        legalName: COMPANY.legalName,
+        foundingDate: '2007',
+        url: 'https://www.preora.com/',
+        telephone: '+7-495-781-43-46',
+        email: COMPANY.email,
+      },
+    },
+  });
 
   return (
     <>

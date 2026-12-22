@@ -38,22 +38,31 @@
 | UI-03 | Форма | Пустая отправка показывает 3 ошибки; валидная отправка уходит с consent=true и показывает номер | `ui.test.tsx` | PASS |
 | UI-04 | Фильтры | Поиск «MOD 50» → 1; сброс → 18; категория «Моноблочные» → 6; «Подобрать» открывает помощника с моделью | `ui.test.tsx` | PASS |
 | UI-05 | 404 | Понятный экран и ссылка в каталог | `ui.test.tsx` | PASS |
+| SEO-01 | Абсолютные URL и canonical | Главная → `https://www.preora.com/`, вложенная страница → без слэша; внешние URL не меняются | `tests/unit/seo.test.tsx` → «строит абсолютные URL…» | PASS |
+| SEO-02 | Метаданные и JSON-LD | Хук обновляет title/description/robots/canonical/OG/Twitter и JSON-LD; noindex удаляет прежний JSON-LD | `seo.test.tsx` → два теста хука | PASS |
+| SEO-03 | Sitemap и robots | 28 `<loc>` (6 статических + 18 моделей + 4 статьи), есть товар и статья, нет `/api/`; robots запрещает API и указывает sitemap | `seo.test.tsx` → «сгенерированные SEO-файлы» | PASS |
+| SEO-04 | База и OG-обложка | `index.html` содержит canonical/OG, файл `og-preora.jpg` существует | `seo.test.tsx` + E2E `seo-prerender-and-production-security` | PASS |
+| SEC-01 | Security-заголовки | `GET /api/health` и `/` содержат CSP (`default-src 'self'`, `frame-ancestors 'none'`), nosniff, DENY | `server.test.ts` + E2E | PASS |
 | E2E-01 | Главная desktop + чат | 200, один H1, нет переполнения и ошибок консоли, диалог открывается/закрывается | `tests/e2e.mjs` → home-desktop-and-chat-open | PASS |
-| E2E-02 | Сквозной путь заявки | 5 шагов помощника → пустая форма даёт 3 ошибки → валидная форма сохраняет заявку с loadKw=100, city=Москва, productSlug=mod-fm, afterHours | `assistant-qualifies-and-persists-lead` | PASS |
+| E2E-02 | Сквозной путь заявки | 5 шагов помощника → в форме видна сводка параметров → пустая форма даёт 3 ошибки → валидная форма сохраняет заявку с loadKw=100, city=Москва, productSlug=mod-fm, afterHours | `assistant-qualifies-and-persists-lead` | PASS |
 | E2E-03 | Фильтры каталога | Поиск, сброс, категория, «Стоечное» → 3, запуск подбора по RM11 | `catalog-filters-desktop` | PASS |
 | E2E-04 | Заявка из товара | Карточка MOD 50 → модальная форма с чипом модели → успешное сохранение source=product, productSlug=mod-50 | `lead-modal-from-product` | PASS |
 | E2E-05 | Мобильный | 390 px: меню → контакты (6 карточек), фильтры открываются, 1 H1 и 0 переполнения на 7 маршрутах, чат во всю ширину | `mobile-navigation-and-responsive-pages` | PASS |
 | E2E-06 | Клавиатура | Esc закрывает диалог помощника и модальную форму | `keyboard-escape-and-focus` | PASS |
+| E2E-07 | Prerender и 404 | `/` и карточка товара отдают H1/метаданные/JSON-LD без выполнения JS; статья содержит NewsArticle; неизвестный адрес → HTTP 404; в браузере нет ошибок консоли при CSP | `seo-prerender-and-production-security` | PASS |
 | AUD-01 | Адаптивность | Ширины 320, 360, 390, 768, 1024, 1440 на 4 маршрутах → нет горизонтальной прокрутки | `scripts/audit_redesign.mjs` | PASS |
 | AUD-02 | Доступность форм | 16 страниц (8 × desktop/mobile) → 0 элементов формы без доступного имени; 1 H1 | `audit_redesign.mjs` | PASS |
 | AUD-03 | Консоль и сеть | 16 страниц → 0 ошибок консоли; ассеты локальные | `audit_redesign.mjs` | PASS |
 | AUD-04 | Контраст ключевых пар | Текст на белом 6,38:1, на бумаге 5,9:1, CTA 6,28:1, приглушённый 5,03:1, ссылки 7,23:1 | `audit_redesign.mjs` | PASS |
+| AXE-01 | Доступность страниц | 9 маршрутов desktop + 5 ключевых mobile; WCAG 2.0/2.1/2.2 A/AA + best-practice; 0 нарушений | `scripts/audit_a11y.mjs` | PASS |
+| AXE-02 | Доступность интерактивных состояний | Открытые чат (desktop/mobile), форма заявки в чате, модальная форма, мобильное меню и фильтры; 0 нарушений | `audit_a11y.mjs` | PASS |
+| AXE-03 | Регрессия имени кнопки | Плавающая кнопка: доступное имя включает видимый текст «Подобрать ИБП … Помощник»; нет `label-content-name-mismatch` | `audit_a11y.mjs` + `ui.test.tsx` | PASS |
 
 ## Ручные / ограниченные проверки
 
 - **Реальный LLM:** не проверялся на внешнем провайдере, так как ключ не предоставлен. Проверен контракт через mock; качество конкретной модели остаётся риском.
 - **Публикация на preora.com и Bitrix-интеграция:** не выполнялись, доступа и согласования нет.
-- **Скринридер (VoiceOver/NVDA):** автоматическая проверка семантики и имён выполнена; ручной проход скринридером не проводился.
+- **Скринридер (VoiceOver/NVDA):** автоматическая проверка семантики, имён и axe-core (20 сканов, 0 нарушений) выполнена; ручной проход скринридером не проводился.
 - **200% zoom:** проверено сужение вьюпорта до 360–390 px; отдельный браузерный zoom 200% на реальном устройстве не снимался.
 - **Браузеры:** проверено в Chrome 159; Safari/Firefox не проверялись.
 - **Реальные заявки/CRM:** не отправлялись; используются синтетические данные и локальное хранилище.
@@ -61,6 +70,7 @@
 ## Команды и окружение
 
 - Node.js v24.22.3, npm 11.19.1, Chrome 159, macOS (текущая рабочая среда).
-- `npm test` → 4 файла, 40 тестов PASS.
-- `npm run test:e2e` → 6 сценариев PASS (включая production-сборку перед прогоном).
+- `npm test` → 5 файлов, 46 тестов PASS.
+- `npm run test:e2e` → 7 сценариев PASS (включая production-сборку с prerender 28 маршрутов).
 - `node scripts/audit_redesign.mjs` → PASS, отчёт `docs/audit/redesign-audit.json`, скриншоты `docs/screenshots`.
+- `node scripts/audit_a11y.mjs` → 20 сканов, 0 нарушений, отчёт `docs/audit/a11y-audit.json`.

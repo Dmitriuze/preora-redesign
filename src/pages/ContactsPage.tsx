@@ -1,7 +1,8 @@
 import { Link } from 'react-router-dom';
-import { COMPANY, OFFICES } from '../../shared/catalog.js';
+import { COMPANY, OFFICES, SITE_URL } from '../../shared/catalog.js';
 import { useSite } from '../context/SiteContext';
 import { Icon } from '../components/Icon';
+import { useSeo } from '../lib/seo';
 
 const departments = [
   { email: 'info@preora.com', label: 'Общие вопросы и корреспонденция', href: 'mailto:info@preora.com' },
@@ -20,6 +21,41 @@ interface Office {
 
 export function ContactsPage() {
   const { openAssistant, openLead } = useSite();
+  useSeo({
+    title: 'Контакты ПРЕОРА — офисы в Москве, Санкт-Петербурге, Новосибирске, Краснодаре и Владивостоке',
+    description:
+      'Центральный офис и склад в Москве, офисы в Санкт-Петербурге, Новосибирске, Краснодаре и Владивостоке. Телефон +7 (495) 781-43-46, почта info@preora.com.',
+    path: '/contacts',
+    jsonLd: {
+      '@context': 'https://schema.org',
+      '@type': 'ContactPage',
+      name: 'Контакты ПРЕОРА',
+      url: `${SITE_URL}/contacts`,
+      inLanguage: 'ru-RU',
+      mainEntity: {
+        '@type': 'Organization',
+        name: COMPANY.name,
+        url: `${SITE_URL}/`,
+        telephone: '+7-495-781-43-46',
+        email: COMPANY.email,
+        address: {
+          '@type': 'PostalAddress',
+          streetAddress: 'мкр. Чертаново Северное, д. 1А, этаж 3',
+          addressLocality: 'Москва',
+          postalCode: '117648',
+          addressCountry: 'RU',
+        },
+        contactPoint: (OFFICES as Office[]).map((office) => ({
+          '@type': 'ContactPoint',
+          telephone: office.phoneHref.replace('tel:', ''),
+          email: office.email,
+          contactType: office.role.toLowerCase(),
+          areaServed: 'RU',
+          availableLanguage: 'ru',
+        })),
+      },
+    },
+  });
 
   return (
     <>

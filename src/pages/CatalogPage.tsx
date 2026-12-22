@@ -1,8 +1,9 @@
 import { useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
-import { CATEGORIES, PRODUCTS, getCategory } from '../../shared/catalog.js';
+import { CATEGORIES, PRODUCTS, SITE_URL, getCategory } from '../../shared/catalog.js';
 import { useSite } from '../context/SiteContext';
 import { Icon } from '../components/Icon';
+import { useSeo } from '../lib/seo';
 
 interface CatalogProduct {
   slug: string;
@@ -22,8 +23,33 @@ interface CatalogProduct {
 const CATEGORY_TABS = [{ id: 'all', label: 'Все решения' }, ...CATEGORIES.map((c: { id: string; shortName: string }) => ({ id: c.id, label: c.shortName }))];
 const PLACEMENT_OPTIONS = ['Напольное', 'Стоечное', 'Модульное', 'Промышленный корпус'];
 
+const CATALOG_JSON_LD = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: 'Каталог ИБП PREORA UPSP',
+  url: `${SITE_URL}/catalog`,
+  inLanguage: 'ru-RU',
+  mainEntity: {
+    '@type': 'ItemList',
+    numberOfItems: PRODUCTS.length,
+    itemListElement: (PRODUCTS as CatalogProduct[]).map((product, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      name: product.name,
+      url: `${SITE_URL}/catalog/${product.slug}`,
+    })),
+  },
+};
+
 export function CatalogPage() {
   const { openAssistant } = useSite();
+  useSeo({
+    title: 'Каталог ИБП PREORA UPSP — подбор по мощности и исполнению | ПРЕОРА',
+    description:
+      'Модульные, моноблочные и промышленные ИБП PREORA UPSP: 18 моделей и серий, фильтры по мощности и исполнению, предварительный подбор с помощником.',
+    path: '/catalog',
+    jsonLd: CATALOG_JSON_LD,
+  });
   const [searchParams, setSearchParams] = useSearchParams();
   const activeCategory = searchParams.get('category') || 'all';
   const [query, setQuery] = useState('');
@@ -192,6 +218,7 @@ export function CatalogPage() {
             </aside>
 
             <div className="catalog-results">
+              <h2 className="sr-only">Результаты подбора</h2>
               <div className="catalog-results__bar">
                 <p role="status" aria-live="polite">
                   {filtered.length > 0 ? `Найдено моделей: ${filtered.length}` : 'По заданным фильтрам ничего не найдено'}

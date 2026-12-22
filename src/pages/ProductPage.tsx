@@ -1,7 +1,8 @@
 import { Link, useParams } from 'react-router-dom';
-import { COMPANY, PRODUCTS, getCategory, getProduct } from '../../shared/catalog.js';
+import { COMPANY, PRODUCTS, SITE_URL, getCategory, getProduct } from '../../shared/catalog.js';
 import { useSite } from '../context/SiteContext';
 import { Icon } from '../components/Icon';
+import { useSeo } from '../lib/seo';
 
 interface Product {
   slug: string;
@@ -24,6 +25,40 @@ export function ProductPage() {
   const { slug } = useParams<{ slug: string }>();
   const { openAssistant, openLead } = useSite();
   const product = slug ? (getProduct(slug) as Product | undefined) : undefined;
+  const category = product ? getCategory(product.categoryId) : null;
+
+  useSeo(
+    product
+      ? {
+          title: `${product.name} — ${product.rangeLabel} | ПРЕОРА`,
+          description: `${product.summary} Диапазон ${product.rangeLabel}, исполнение: ${product.placement}. Точную конфигурацию, цену и срок подтверждает инженер.`,
+          path: `/catalog/${product.slug}`,
+          type: 'product',
+          image: category?.image || '/brand/products/modular.png',
+          jsonLd: {
+            '@context': 'https://schema.org',
+            '@type': 'Product',
+            name: product.name,
+            description: product.summary,
+            category: category?.name || 'Источники бесперебойного питания',
+            brand: { '@type': 'Brand', name: 'PREORA UPSP' },
+            manufacturer: { '@type': 'Organization', name: COMPANY.name, url: `${SITE_URL}/` },
+            url: `${SITE_URL}/catalog/${product.slug}`,
+            image: `${SITE_URL}${category?.image || '/brand/products/modular.png'}`,
+            additionalProperty: [
+              { '@type': 'PropertyValue', name: 'Диапазон мощности', value: product.rangeLabel },
+              { '@type': 'PropertyValue', name: 'Исполнение', value: product.placement },
+              { '@type': 'PropertyValue', name: 'Фазы вход/выход', value: product.phases },
+            ],
+          },
+        }
+      : {
+          title: 'Модель не найдена — каталог ИБП ПРЕОРА',
+          description: 'Запрошенная модель не найдена в публичном каталоге. Вернитесь в каталог или подберите линейку с помощником.',
+          path: '/catalog',
+          noindex: true,
+        },
+  );
 
   if (!product) {
     return (
@@ -41,7 +76,6 @@ export function ProductPage() {
     );
   }
 
-  const category = getCategory(product.categoryId);
   const related = (PRODUCTS as Product[]).filter((item) => item.categoryId === product.categoryId && item.slug !== product.slug).slice(0, 3);
   const image = category?.image || '/brand/products/modular.png';
 

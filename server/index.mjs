@@ -2,6 +2,7 @@ import express from 'express';
 import { z } from 'zod';
 import crypto from 'node:crypto';
 import fs from 'node:fs/promises';
+import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { COMPANY, PRODUCTS } from '../shared/catalog.js';
@@ -219,6 +220,10 @@ export function createApp(options = {}) {
     res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
     res.setHeader('X-Frame-Options', 'DENY');
     res.setHeader('Permissions-Policy', 'camera=(), microphone=(), geolocation=()');
+    res.setHeader(
+      'Content-Security-Policy',
+      "default-src 'self'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; object-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; manifest-src 'self'",
+    );
     next();
   });
   app.use(express.json({ limit: '64kb' }));
@@ -368,6 +373,26 @@ export function createApp(options = {}) {
     if (options.staticDir) {
       app.use(express.static(options.staticDir));
     } else if (process.env.NODE_ENV === 'production') {
+      const manifestPath = path.join(DIST, 'prerender-manifest.json');
+      const spaFallback = path.join(DIST, '_spa.html');
+      let prerenderedRoutes = new Set();
+      try {
+        const manifest = JSON.parse(readFileSync(manifestPath, 'utf8'));
+        prerenderedRoutes = new Set(Array.isArray(manifest.routes) ? manifest.routes : []);
+      } catch {
+        // Сборка без prerender всё ещё работает как обычное SPA.
+      }
+      if (prerenderedRoutes.size > 0) {
+        app.use((req, res, next) => {
+          if (req.method !== 'GET' || req.path.startsWith('/api/') || path.extname(req.path)) return next();
+          const cleanPath = req.path === '/' ? '/' : req.path.replace(/\/+$/, '');
+          if (!prerenderedRoutes.has(cleanPath)) return next();
+          const file = cleanPath === '/' ? path.join(DIST, 'index.html') : path.join(DIST, cleanPath.replace(/^\//, ''), 'index.html');
+          if (!existsSync(file)) return next();
+          res.setHeader('Cache-Control', 'no-cache');
+          return res.sendFile(file);
+        });
+      }
       app.use(
         express.static(DIST, {
           setHeaders(res, filePath) {
@@ -384,7 +409,9 @@ export function createApp(options = {}) {
       app.get('/{*splat}', (req, res, next) => {
         if (req.path.startsWith('/api/')) return next();
         res.setHeader('Cache-Control', 'no-cache');
-        return res.sendFile(path.join(DIST, 'index.html'));
+        const fallback = existsSync(spaFallback) ? spaFallback : path.join(DIST, 'index.html');
+        if (prerenderedRoutes.size > 0) return res.status(404).sendFile(fallback);
+        return res.sendFile(fallback);
       });
     }
   }

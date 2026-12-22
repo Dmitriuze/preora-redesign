@@ -107,6 +107,57 @@ try {
   await waitForServer();
   browser = await chromium.launch({ headless: true, executablePath: CHROME, args: ['--no-sandbox', '--disable-dev-shm-usage'] });
 
+  await run('seo-prerender-and-production-security', async (savePage) => {
+    const homeResponse = await fetch(`${BASE}/`);
+    assert.equal(homeResponse.status, 200);
+    const csp = homeResponse.headers.get('content-security-policy') || '';
+    assert.match(csp, /default-src 'self'/);
+    assert.match(csp, /frame-ancestors 'none'/);
+    assert.equal(homeResponse.headers.get('x-content-type-options'), 'nosniff');
+    assert.equal(homeResponse.headers.get('x-frame-options'), 'DENY');
+    const homeHtml = await homeResponse.text();
+    assert.match(homeHtml, /<title>ПРЕОРА —/);
+    assert.match(homeHtml, /<h1 id="hero-title"/);
+    assert.match(homeHtml, /<link rel="canonical" href="https:\/\/www\.preora\.com\/">/);
+    assert.match(homeHtml, /"@type":"Organization"/);
+    assert.doesNotMatch(homeHtml, /<div id="root"><\/div>/);
+
+    const productHtml = await (await fetch(`${BASE}/catalog/preora-upsp-mod-50`)).text();
+    assert.match(productHtml, /<title>PREORA UPSP MOD 50 — до 800 кВт \| ПРЕОРА<\/title>/);
+    assert.match(productHtml, /<h1 id="product-title">PREORA UPSP MOD 50<\/h1>/);
+    assert.match(productHtml, /<link rel="canonical" href="https:\/\/www\.preora\.com\/catalog\/preora-upsp-mod-50">/);
+    assert.match(productHtml, /"@type":"Product"/);
+
+    const articleHtml = await (await fetch(`${BASE}/news/energiya-kotoroy-mozhno-doveryat`)).text();
+    assert.match(articleHtml, /<title>Энергия, которой можно доверять/);
+    assert.match(articleHtml, /"@type":"NewsArticle"/);
+    assert.match(articleHtml, /<h1>Энергия, которой можно доверять/);
+
+    const robots = await (await fetch(`${BASE}/robots.txt`)).text();
+    assert.match(robots, /Disallow: \/api\//);
+    assert.match(robots, /Sitemap: https:\/\/www\.preora\.com\/sitemap\.xml/);
+    const sitemap = await (await fetch(`${BASE}/sitemap.xml`)).text();
+    assert.equal((sitemap.match(/<loc>/g) || []).length, 28);
+    assert.match(sitemap, /https:\/\/www\.preora\.com\/catalog\/preora-upsp-mod-fm<\/loc>/);
+
+    const missing = await fetch(`${BASE}/definitely-missing-page`);
+    assert.equal(missing.status, 404);
+
+    const { context, page, errors } = await newPage(1440, 900);
+    savePage(page);
+    try {
+      await page.goto(`${BASE}/catalog/preora-upsp-mod-50`, { waitUntil: 'networkidle' });
+      await expectNoHorizontalOverflow(page, 'prerendered-product');
+      assert.match(await page.locator('h1').innerText(), /PREORA UPSP MOD 50/);
+      const json = await page.locator('#seo-jsonld').textContent();
+      assert.match(json || '', /"@type":"Product"/);
+      assert.equal(await page.locator('link[rel="canonical"]').getAttribute('href'), 'https://www.preora.com/catalog/preora-upsp-mod-50');
+      assert.deepEqual(errors, [], `console errors on prerendered page: ${errors.join(' | ')}`);
+    } finally {
+      await context.close();
+    }
+  });
+
   await run('home-desktop-and-chat-open', async (savePage) => {
     const { context, page, errors } = await newPage(1440, 900);
     savePage(page);
@@ -268,8 +319,14 @@ try {
       await page.getByLabel('Модель или серия').fill('TM33');
       await page.getByText('Найдено моделей: 1').waitFor();
       for (const route of ['/about', '/service', '/news', '/news/energiya-kotoroy-mozhno-doveryat', '/catalog/preora-upsp-mod-100', '/missing-page']) {
+        const errorsBefore = errors.length;
         await page.goto(`${BASE}${route}`, { waitUntil: 'networkidle' });
         await expectNoHorizontalOverflow(page, `${route}-mobile`);
+        // Для несуществующего адреса сервер обязан вернуть 404; браузер пишет это в консоль.
+        if (route === '/missing-page') {
+          assert.ok(errors.slice(errorsBefore).every((line) => /404/.test(line)), '404-страница не должна давать других ошибок консоли');
+          errors.splice(errorsBefore);
+        }
       }
       await page.goto(`${BASE}/`, { waitUntil: 'networkidle' });
       await page.locator('.assistant-launcher').click();

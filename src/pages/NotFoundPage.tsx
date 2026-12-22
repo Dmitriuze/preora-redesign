@@ -1,9 +1,16 @@
 import { Link } from 'react-router-dom';
 import { useSite } from '../context/SiteContext';
 import { Icon } from '../components/Icon';
+import { useSeo } from '../lib/seo';
 
 export function NotFoundPage() {
   const { openAssistant } = useSite();
+  useSeo({
+    title: 'Страница не найдена — ПРЕОРА',
+    description: 'Такой страницы нет. Перейдите в каталог ИБП PREORA UPSP или спросите помощника по подбору.',
+    path: '/404',
+    noindex: true,
+  });
   return (
     <section className="section not-found">
       <div className="container not-found__inner">

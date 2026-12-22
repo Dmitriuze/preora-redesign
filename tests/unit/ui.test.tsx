@@ -73,7 +73,7 @@ describe('главная страница', () => {
     expect(screen.getByRole('heading', { name: /Не знаете, какой ИБП нужен/ })).toBeInTheDocument();
     expect(screen.getAllByRole('heading', { level: 1 })).toHaveLength(1);
     expect(screen.getAllByRole('link', { name: /Смотреть серию/ }).length).toBe(3);
-    expect(screen.getByRole('button', { name: 'Открыть помощника по подбору ИБП' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /Подобрать ИБП.*Помощник/i })).toBeInTheDocument();
     await waitFor(() => expect(fetchMock).toHaveBeenCalledWith('/api/health'));
   });
 });
@@ -100,12 +100,12 @@ describe('помощник', () => {
   it('закрывается по кнопке закрытия и открывается снова из плавающей кнопки', async () => {
     const user = userEvent.setup();
     renderApp('/');
-    await user.click(screen.getByRole('button', { name: 'Открыть помощника по подбору ИБП' }));
+    await user.click(screen.getByRole('button', { name: /Подобрать ИБП.*Помощник/i }));
     const dialog = screen.getByRole('dialog', { name: /Помощник по подбору ИБП/ });
     expect(dialog).toHaveAttribute('open');
     await user.click(within(dialog).getByRole('button', { name: 'Закрыть помощника' }));
     expect(dialog).not.toHaveAttribute('open');
-    await user.click(screen.getByRole('button', { name: 'Открыть помощника по подбору ИБП' }));
+    await user.click(screen.getByRole('button', { name: /Подобрать ИБП.*Помощник/i }));
     expect(dialog).toHaveAttribute('open');
   });
 });
