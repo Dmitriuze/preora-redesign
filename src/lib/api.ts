@@ -85,7 +85,7 @@ export interface LeadResponse {
 
 export interface HealthResponse {
   status: 'ok';
-  assistant: { aiEnabled: boolean; model: string | null; fallback: string };
+  assistant: { aiEnabled: boolean; model: string | null; fallback: string; provider?: string; knowledgeChunks?: number };
   leads: { localStore: boolean; webhookConfigured: boolean };
   workingHours: { schedule: string; timezone: string; afterHoursNow: boolean; moscowTime: string };
 }

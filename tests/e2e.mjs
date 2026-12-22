@@ -99,7 +99,20 @@ async function run(name, fn) {
 try {
   server = spawn(process.execPath, ['server/index.mjs'], {
     cwd: ROOT,
-    env: { ...process.env, NODE_ENV: 'production', PORT: String(PORT), HOST: '127.0.0.1', DATA_DIR, LEAD_WEBHOOK_URL: '', OPENAI_API_KEY: '', LLM_API_KEY: '' },
+    env: {
+      ...process.env,
+      NODE_ENV: 'production',
+      PORT: String(PORT),
+      HOST: '127.0.0.1',
+      DATA_DIR,
+      LEAD_WEBHOOK_URL: '',
+      OPENAI_API_KEY: '',
+      LLM_API_KEY: '',
+      LLM_PROVIDER: '',
+      LLM_BASE_URL: '',
+      LLM_MODEL: '',
+      LLM_LOCAL: '',
+    },
     stdio: ['ignore', 'pipe', 'pipe'],
   });
   let serverErrors = '';

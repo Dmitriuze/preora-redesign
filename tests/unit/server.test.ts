@@ -3,7 +3,7 @@ import os from 'node:os';
 import path from 'node:path';
 import request from 'supertest';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { buildSystemPrompt, createApp, isAfterHours, redactPII } from '../../server/index.mjs';
+import { buildSystemPrompt, cleanLlmText, createApp, isAfterHours, redactPII, withAdvisoryCaveat } from '../../server/index.mjs';
 
 const tempDirs: string[] = [];
 
@@ -76,6 +76,18 @@ describe('рабочие часы и приватность', () => {
     expect(prompt).toContain('Не обещай отсутствие простоя');
     expect(prompt).toContain('PREORA UPSP MOD 100');
     expect(prompt).toContain('9:00–18:00');
+  });
+
+  it('очищает markdown в ответе модели и гарантирует оговорку о подтверждении инженером', () => {
+    const cleaned = cleanLlmText('**PREORA UPSP MOD 50** — до 800 кВт\n### Детали\n- резервирование N+X\n- горячая замена');
+    expect(cleaned).toContain('PREORA UPSP MOD 50 — до 800 кВт');
+    expect(cleaned).toContain('Детали');
+    expect(cleaned).toContain('— резервирование N+X');
+    expect(cleaned).not.toContain('**');
+    expect(cleaned).not.toContain('###');
+    expect(withAdvisoryCaveat('Рекомендую PREORA UPSP MOD 50 для серверной.')).toMatch(/подтверждает инженер после расчёта/);
+    expect(withAdvisoryCaveat('Точную конфигурацию подтверждает инженер.')).toBe('Точную конфигурацию подтверждает инженер.');
+    expect(withAdvisoryCaveat('')).toBe('');
   });
 });
 
@@ -150,6 +162,68 @@ describe('POST /api/assistant', () => {
     expect((options.headers as Record<string, string>).Authorization).toBe('Bearer test-key');
     expect(response.body.reply.text).toContain('резервирование модулей');
     expect(response.body.meta).toEqual({ aiUsed: true, mode: 'llm' });
+  });
+
+  it('подключает локальную Ollama без ключа и передаёт в промпт найденные фрагменты базы знаний', async () => {
+    const fetchMock = vi.fn(async () => ({
+      ok: true,
+      status: 200,
+      json: async () => ({
+        choices: [{ message: { content: 'КПД показывает, какая часть входной энергии доходит до нагрузки; остальное рассеивается теплом.' } }],
+      }),
+    }));
+    const { app } = await setup(
+      { LLM_PROVIDER: 'ollama', LLM_MODEL: 'qwen2.5:3b', LLM_BASE_URL: 'http://127.0.0.1:11434/v1' },
+      fetchMock as unknown as typeof fetch,
+    );
+    const health = await request(app).get('/api/health').expect(200);
+    expect(health.body.assistant).toMatchObject({
+      aiEnabled: true,
+      provider: 'ollama',
+      model: 'qwen2.5:3b',
+      knowledgeChunks: 73,
+    });
+
+    const response = await request(app)
+      .post('/api/assistant')
+      .send({ messages: [{ role: 'user', content: 'Что такое КПД инвертора и почему он важен?' }], draft: {} })
+      .expect(200);
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+    const [url, options] = fetchMock.mock.calls[0] as unknown as [string, RequestInit];
+    expect(url).toBe('http://127.0.0.1:11434/v1/chat/completions');
+    expect((options.headers as Record<string, string>).Authorization).toBe('Bearer local-ollama');
+    const sent = JSON.parse(String(options.body));
+    expect(sent.model).toBe('qwen2.5:3b');
+    expect(sent.messages[0].content).toContain('Релевантные фрагменты базы знаний ПРЕОРА');
+    expect(sent.messages[0].content).toContain('eng-efficiency');
+    expect(sent.messages[0].content).toContain('старший консультант-продавец и инженерный эксперт');
+    expect(response.body.meta).toEqual({ aiUsed: true, mode: 'llm' });
+    expect(response.body.reply.text).toMatch(/КПД показывает/);
+  });
+
+  it('обогащает ответ о конкретной модели через LLM, сохраняя карточку товара и черновик', async () => {
+    const fetchMock = vi.fn(async () => ({
+      ok: true,
+      status: 200,
+      json: async () => ({
+        choices: [{ message: { content: 'PREORA UPSP MOD 50 подходит для масштабируемых объектов до 800 кВт; уточните нагрузку в кВт или кВА.' } }],
+      }),
+    }));
+    const { app } = await setup(
+      { LLM_PROVIDER: 'ollama', LLM_MODEL: 'qwen2.5:3b' },
+      fetchMock as unknown as typeof fetch,
+    );
+    const response = await request(app)
+      .post('/api/assistant')
+      .send({ messages: [{ role: 'user', content: 'Расскажите подробнее про MOD 50' }], draft: {} })
+      .expect(200);
+    expect(response.body.meta.mode).toBe('llm');
+    expect(response.body.reply.recommendation.primary.slug).toBe('preora-upsp-mod-50');
+    expect(response.body.draft.productSlug).toBe('preora-upsp-mod-50');
+    const [, options] = fetchMock.mock.calls[0] as unknown as [string, RequestInit];
+    const sent = JSON.parse(String(options.body));
+    expect(sent.messages[0].content).toContain('product-preora-upsp-mod-50');
+    expect(sent.messages[0].content).toContain('до 800 кВт');
   });
 
   it('при сбое LLM возвращает сценарный ответ и не теряет диалог', async () => {

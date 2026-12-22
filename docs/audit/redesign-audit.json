@@ -1,5 +1,5 @@
 {
-  "capturedAt": "2026-12-22T23:01:21.105Z",
+  "capturedAt": "2026-12-22T23:28:34.568Z",
   "baseUrl": "http://127.0.0.1:8787",
   "contrast": {
     "body text #0e1219 on #ffffff": 18.76,
@@ -193,16 +193,16 @@
         "Читать"
       ],
       "unnamedButtons": 3,
-      "resourceCount": 19,
-      "encodedBytes": 1379985,
+      "resourceCount": 18,
+      "encodedBytes": 1367880,
       "byType": {
         "js": 424158,
-        "css": 78118,
+        "css": 78139,
+        "webp": 335256,
         "png": 9824,
-        "webp": 347430,
         "svg": 26499,
         "woff": 443700,
-        "/api/hea": 289
+        "/api/hea": 337
       },
       "fonts": [
         "Bounded",
@@ -349,15 +349,15 @@
       ],
       "unnamedButtons": 0,
       "resourceCount": 11,
-      "encodedBytes": 1058635,
+      "encodedBytes": 1058704,
       "byType": {
         "js": 424158,
-        "css": 78118,
+        "css": 78139,
         "png": 9824,
         "svg": 26499,
         "woff": 443700,
         "webp": 21562,
-        "/api/hea": 289
+        "/api/hea": 337
       },
       "fonts": [
         "Bounded",
@@ -452,15 +452,15 @@
       ],
       "unnamedButtons": 0,
       "resourceCount": 10,
-      "encodedBytes": 1023330,
+      "encodedBytes": 1023399,
       "byType": {
         "js": 424158,
-        "css": 78118,
-        "webp": 12942,
+        "css": 78139,
         "png": 9824,
+        "webp": 12942,
         "svg": 26499,
         "woff": 443700,
-        "/api/hea": 289
+        "/api/hea": 337
       },
       "fonts": [
         "Bounded",
@@ -587,15 +587,15 @@
       ],
       "unnamedButtons": 0,
       "resourceCount": 10,
-      "encodedBytes": 1219580,
+      "encodedBytes": 1219649,
       "byType": {
         "js": 424158,
-        "css": 78118,
+        "css": 78139,
         "png": 9824,
         "svg": 26499,
         "webp": 207232,
         "woff": 443700,
-        "/api/hea": 289
+        "/api/hea": 337
       },
       "fonts": [
         "Bounded",
@@ -698,14 +698,14 @@
       ],
       "unnamedButtons": 0,
       "resourceCount": 9,
-      "encodedBytes": 1016574,
+      "encodedBytes": 1016643,
       "byType": {
-        "css": 78118,
         "js": 424158,
+        "css": 78139,
         "png": 9824,
         "svg": 26499,
         "woff": 443700,
-        "/api/hea": 289
+        "/api/hea": 337
       },
       "fonts": [
         "Bounded",
@@ -820,15 +820,15 @@
       ],
       "unnamedButtons": 0,
       "resourceCount": 13,
-      "encodedBytes": 1089324,
+      "encodedBytes": 1089393,
       "byType": {
         "js": 424158,
-        "css": 78118,
+        "css": 78139,
         "png": 9824,
         "svg": 26499,
         "woff": 443700,
         "webp": 76166,
-        "/api/hea": 289
+        "/api/hea": 337
       },
       "fonts": [
         "Bounded",
@@ -911,15 +911,15 @@
       ],
       "unnamedButtons": 4,
       "resourceCount": 13,
-      "encodedBytes": 1142698,
+      "encodedBytes": 1142767,
       "byType": {
+        "css": 78139,
         "js": 424158,
-        "css": 78118,
         "png": 9824,
         "svg": 26499,
         "woff": 443700,
         "webp": 137648,
-        "/api/hea": 289
+        "/api/hea": 337
       },
       "fonts": [
         "Bounded",
@@ -1006,15 +1006,15 @@
       ],
       "unnamedButtons": 3,
       "resourceCount": 13,
-      "encodedBytes": 1144815,
+      "encodedBytes": 1144884,
       "byType": {
+        "css": 78139,
         "js": 424158,
-        "css": 78118,
         "webp": 137648,
         "png": 9824,
         "svg": 26499,
         "woff": 443700,
-        "/api/hea": 289
+        "/api/hea": 337
       },
       "fonts": [
         "Bounded",
@@ -1121,14 +1121,14 @@
       ],
       "unnamedButtons": 0,
       "resourceCount": 9,
-      "encodedBytes": 1011939,
+      "encodedBytes": 1012008,
       "byType": {
         "js": 424158,
-        "css": 78118,
+        "css": 78139,
         "png": 9824,
         "svg": 26499,
         "woff": 443700,
-        "/api/hea": 289
+        "/api/hea": 337
       },
       "fonts": [
         "Bounded",
@@ -1227,14 +1227,14 @@
       ],
       "unnamedButtons": 0,
       "resourceCount": 9,
-      "encodedBytes": 1010013,
+      "encodedBytes": 1010082,
       "byType": {
+        "css": 78139,
         "js": 424158,
-        "css": 78118,
         "png": 9824,
         "svg": 26499,
         "woff": 443700,
-        "/api/hea": 289
+        "/api/hea": 337
       },
       "fonts": [
         "Bounded",
@@ -1425,15 +1425,15 @@
       ],
       "unnamedButtons": 3,
       "resourceCount": 14,
-      "encodedBytes": 1291645,
+      "encodedBytes": 1291714,
       "byType": {
-        "css": 78118,
-        "png": 9824,
         "js": 424158,
+        "css": 78139,
         "webp": 259090,
+        "png": 9824,
         "svg": 26499,
         "woff": 443700,
-        "/api/hea": 289
+        "/api/hea": 337
       },
       "fonts": [
         "Bounded",
@@ -1580,15 +1580,15 @@
       ],
       "unnamedButtons": 0,
       "resourceCount": 10,
-      "encodedBytes": 1050015,
+      "encodedBytes": 1050084,
       "byType": {
-        "css": 78118,
+        "css": 78139,
         "png": 9824,
-        "svg": 26499,
         "js": 424158,
+        "svg": 26499,
         "woff": 443700,
         "webp": 12942,
-        "/api/hea": 289
+        "/api/hea": 337
       },
       "fonts": [
         "Bounded",
@@ -1683,15 +1683,15 @@
       ],
       "unnamedButtons": 0,
       "resourceCount": 10,
-      "encodedBytes": 1023330,
+      "encodedBytes": 1023399,
       "byType": {
         "js": 424158,
-        "css": 78118,
+        "css": 78139,
         "webp": 12942,
         "png": 9824,
         "svg": 26499,
         "woff": 443700,
-        "/api/hea": 289
+        "/api/hea": 337
       },
       "fonts": [
         "Bounded",
@@ -1818,15 +1818,15 @@
       ],
       "unnamedButtons": 0,
       "resourceCount": 10,
-      "encodedBytes": 1219580,
+      "encodedBytes": 1219649,
       "byType": {
         "js": 424158,
-        "css": 78118,
+        "css": 78139,
         "png": 9824,
         "svg": 26499,
         "webp": 207232,
         "woff": 443700,
-        "/api/hea": 289
+        "/api/hea": 337
       },
       "fonts": [
         "Bounded",
@@ -1929,14 +1929,14 @@
       ],
       "unnamedButtons": 0,
       "resourceCount": 9,
-      "encodedBytes": 1016574,
+      "encodedBytes": 1016643,
       "byType": {
         "js": 424158,
-        "css": 78118,
+        "css": 78139,
         "png": 9824,
         "svg": 26499,
         "woff": 443700,
-        "/api/hea": 289
+        "/api/hea": 337
       },
       "fonts": [
         "Bounded",
@@ -2051,15 +2051,15 @@
       ],
       "unnamedButtons": 0,
       "resourceCount": 13,
-      "encodedBytes": 1089324,
+      "encodedBytes": 1089393,
       "byType": {
         "js": 424158,
-        "css": 78118,
+        "css": 78139,
         "png": 9824,
         "svg": 26499,
         "woff": 443700,
         "webp": 76166,
-        "/api/hea": 289
+        "/api/hea": 337
       },
       "fonts": [
         "Bounded",
@@ -2142,15 +2142,15 @@
       ],
       "unnamedButtons": 4,
       "resourceCount": 13,
-      "encodedBytes": 1142698,
+      "encodedBytes": 1142767,
       "byType": {
         "js": 424158,
-        "css": 78118,
+        "css": 78139,
         "png": 9824,
         "svg": 26499,
         "woff": 443700,
         "webp": 137648,
-        "/api/hea": 289
+        "/api/hea": 337
       },
       "fonts": [
         "Bounded",
@@ -2237,15 +2237,15 @@
       ],
       "unnamedButtons": 3,
       "resourceCount": 11,
-      "encodedBytes": 1080863,
+      "encodedBytes": 1080932,
       "byType": {
-        "css": 78118,
         "js": 424158,
-        "webp": 73696,
+        "css": 78139,
         "png": 9824,
+        "webp": 73696,
         "svg": 26499,
         "woff": 443700,
-        "/api/hea": 289
+        "/api/hea": 337
       },
       "fonts": [
         "Bounded",
@@ -2352,14 +2352,14 @@
       ],
       "unnamedButtons": 0,
       "resourceCount": 9,
-      "encodedBytes": 1011939,
+      "encodedBytes": 1012008,
       "byType": {
-        "css": 78118,
         "js": 424158,
+        "css": 78139,
         "png": 9824,
         "svg": 26499,
         "woff": 443700,
-        "/api/hea": 289
+        "/api/hea": 337
       },
       "fonts": [
         "Bounded",
@@ -2458,14 +2458,14 @@
       ],
       "unnamedButtons": 0,
       "resourceCount": 9,
-      "encodedBytes": 1010013,
+      "encodedBytes": 1010082,
       "byType": {
         "js": 424158,
-        "css": 78118,
+        "css": 78139,
         "png": 9824,
         "svg": 26499,
         "woff": 443700,
-        "/api/hea": 289
+        "/api/hea": 337
       },
       "fonts": [
         "Bounded",
@@ -2671,7 +2671,7 @@
   ],
   "interactions": {
     "recommendationText": "ПРЕДВАРИТЕЛЬНЫЙ ПОДБОР | Модульные ИБП | PREORA UPSP MOD FM | 10–150 кВт | Открыть карточку | Ещё варианты: | PREORA UPSP MOD 20 до 200 кВт | PREORA UPSP MOD 25 до 250 кВт | Это ориентир по публичному каталогу. Конфигурацию, батареи, цену и срок подтверждает инженер.",
-    "assistantSuccessText": "Готово. Заявка сохранена. Сейчас нерабочее время — передадим её инженеру, когда начнётся рабочий день: ежедневно с 9:00 до 18:00 (МСК). Номер обращения: PR-20261222-0FB9D4. Если удобнее, инженеру можно позвонить: +7 (495) 781-43-46. | +7 (495) 781-43-46",
+    "assistantSuccessText": "Готово. Заявка сохранена. Сейчас нерабочее время — передадим её инженеру, когда начнётся рабочий день: ежедневно с 9:00 до 18:00 (МСК). Номер обращения: PR-20261222-B00964. Если удобнее, инженеру можно позвонить: +7 (495) 781-43-46. | +7 (495) 781-43-46",
     "assistantConsoleErrors": []
   }
 }

@@ -3409,6 +3409,7 @@ dialog::backdrop {
 
 .chat-bubble p {
   margin: 0;
+  white-space: pre-line;
 }
 
 .chat-row--user .chat-bubble {

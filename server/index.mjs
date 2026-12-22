@@ -7,6 +7,8 @@ import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { COMPANY, PRODUCTS, SITE_URL } from '../shared/catalog.js';
 import { processMessage, summarizeDraft, createInitialDraft } from '../shared/assistant.js';
+import { KNOWLEDGE_STATS } from '../shared/knowledge.js';
+import { retrieveKnowledge } from '../shared/retrieval.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DIST = path.join(ROOT, 'dist');
@@ -43,6 +45,36 @@ export function redactPII(text) {
   return String(text || '')
     .replace(/\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}\b/gi, '[email скрыт]')
     .replace(/(?:\+?7|8)?[\s(-]*\d{3}[\s)-]*\d{3}[\s-]*\d{2}[\s-]*\d{2}\b/g, '[телефон скрыт]');
+}
+
+/** Убирает markdown-разметку из ответа локальной модели, сохраняя абзацы и списки. */
+export function cleanLlmText(text) {
+  return String(text || '')
+    .replace(/\r\n/g, '\n')
+    .replace(/\*\*(.*?)\*\*/g, '$1')
+    .replace(/__(.*?)__/g, '$1')
+    .replace(/`([^`]+)`/g, '$1')
+    .replace(/^#{1,6}\s+/gm, '')
+    .replace(/^\s*[-*•]\s+/gm, '— ')
+    .replace(/[ \t]+\n/g, '\n')
+    .replace(/\n{3,}/g, '\n\n')
+    .trim()
+    .slice(0, 1800);
+}
+
+/**
+ * Страховка для рекомендаций: если модель назвала линейку/модель или советует выбор,
+ * но забыла оговорку о подтверждении инженером — добавляем её детерминированно.
+ */
+export function withAdvisoryCaveat(text) {
+  const value = String(text || '').trim();
+  if (!value) return value;
+  const advisory = /PREORA|MOD\s?\d|TM\s?\d|RM\s?\d|ANA|ANR|ADP|CNG|подходит|рекоменд|рассмотреть|выбирайте|стоимост|цен[аыу]|ИБП/i.test(value);
+  const hasCaveat = /инженер|расч[её]т|подтверд|конфигурац|прайс/i.test(value);
+  if (advisory && !hasCaveat) {
+    return `${value} Точную конфигурацию, батареи, цену и срок подтверждает инженер после расчёта.`;
+  }
+  return value;
 }
 
 const draftSchema = z
@@ -151,15 +183,26 @@ function createRateLimiter({ windowMs, max }) {
   };
 }
 
-function buildSystemPrompt(draft) {
+function buildSystemPrompt(draft, retrieved = []) {
   const lines = PRODUCTS.map(
     (p) =>
       `- ${p.name} — ${p.rangeLabel} (${p.subtitle}); исполнение: ${p.placement}; особенности: ${p.features.join('; ')}.`,
   );
+  const knowledgeBlock = retrieved.length
+    ? [
+        'Релевантные фрагменты базы знаний ПРЕОРА (приоритетный источник фактов; используй их и не противоречь им):',
+        ...retrieved.map(
+          (chunk, index) => `[${index + 1}] (${chunk.type}/${chunk.id}) ${chunk.title} — ${chunk.source || chunk.type}\n${chunk.text}`,
+        ),
+      ]
+    : ['Релевантные фрагменты базы знаний не найдены: опирайся только на общий каталог и честно скажи, если данных недостаточно.'];
   return [
-    'Ты — консультант-помощник по подбору ИБП компании ПРЕОРА (Россия). Ты помогаешь посетителю сайта до обращения к инженеру.',
-    'Твоя задача: коротко и по делу ответить на вопрос, помочь сориентироваться в линейке, не теряя доверия клиента. Пиши на русском, 2–4 предложения, без давления и без markdown-таблиц.',
+    'Ты — старший консультант-продавец и инженерный эксперт компании ПРЕОРА (Россия): источники бесперебойного питания, электроника и промышленная электрическая инфраструктура. Ты помогаешь посетителю сайта до обращения к инженеру.',
+    'Твоя задача: коротко и по делу ответить на вопрос, помочь клиенту принять взвешенное решение и предложить следующий шаг: подбор по нагрузке, передачу задачи инженеру или заявку. Пиши на русском, 2–5 предложений, простым и точным языком, без давления и лести. Не используй markdown-разметку (**жирный**, ##, таблицы); если перечисляешь модели, пиши каждую с новой строки через тире.',
     'Позиционирование компании: ПРЕОРА — партнёр по бесперебойности, а не подрядчик и не просто поставщик. Подчёркивай партнёрский подход и долгосрочную ответственность за результат, но без лести, давления и неподтверждённых обещаний.',
+    'Как эксперт: объясняй термины через пользу для клиента, разделяй общие инженерные принципы и факты о продукции PREORA. Если для рекомендации не хватает данных, задай один короткий уточняющий вопрос (например, мощность нагрузки в кВт или кВА, тип оборудования, нужна ли автономия). Не давай инструкций по работам под напряжением, самостоятельному вскрытию или ремонту ИБП; сложные проектные решения передавай инженеру.',
+    'Как продавец: не дави и не выдумывай скидки, наличие или сроки. При интересе к модели коротко объясни, для каких задач она подходит, и предложи проверить её по нагрузке или получить расчёт у инженера. При вопросе «что выбрать» сравни 1–2 линейки по делу и назови, каких данных не хватает для точного вывода.',
+    'Термины и единицы: кВА — киловольт-ампер, полная мощность; кВт — киловатт, активная мощность; кВт·ч — киловатт-час, энергия. Не называй кВА «киловаттом» или «киловатт-часом» и не путай эти величины. Если спрашивают, какие модели есть в каталоге, перечисли конкретные названия из контекста: модульные MOD 20, MOD 25, MOD 30, MOD 50, MOD 100, MOD FM; моноблочные TM11, RM11, TM31, RM31, TM33, RM33; промышленные ANA, ANR, NI, ND, CNG, ADP. Если вопрос о сервисе — перечисли пусконаладку, техническое обслуживание, диагностику и ремонт, проектирование и монтаж. Называй только те модели, которые подходят по диапазону мощности из контекста; не предлагай TM11/RM11 для нагрузок выше 10 кВт.',
     'СТРОГИЕ ФАКТЫ. Опирайся только на сведения ниже и на сообщения пользователя. Не придумывай цены, наличие на складе, сроки поставки, срок гарантии, SLA, процент доступности, скидки, имена клиентов и технические параметры, которых нет в контексте.',
     'Не обещай отсутствие простоя и не называй гарантированный срок реакции инженера. Если данных не хватает, скажи об этом и предложи передать задачу инженеру.',
     'Помощник принимает сообщения круглосуточно, но инженеры работают по графику: ' + COMPANY.hours + '. Заявка, оставленная в нерабочее время, сохраняется и передаётся инженеру в рабочее время.',
@@ -168,35 +211,51 @@ function buildSystemPrompt(draft) {
     `Текущие параметры обращения: ${summarizeDraft(draft)}`,
     'Публичный каталог (данные сайта, не заменяют опросный лист):',
     ...lines,
+    ...knowledgeBlock,
   ].join('\n');
 }
 
 function llmConfig(env = process.env) {
   const apiKey = env.LLM_API_KEY || env.OPENAI_API_KEY || '';
-  if (!apiKey) return null;
-  const baseUrl = (env.LLM_BASE_URL || 'https://api.openai.com/v1').replace(/\/$/, '');
-  return { apiKey, baseUrl, model: env.LLM_MODEL || 'gpt-4o-mini' };
+  const requestedBaseUrl = env.LLM_BASE_URL || '';
+  const provider = (env.LLM_PROVIDER || '').toLowerCase();
+  const localOllama =
+    provider === 'ollama' ||
+    env.LLM_LOCAL === '1' ||
+    /^https?:\/\/(127\.0\.0\.1|localhost)(:\d+)?(\/|$)/.test(requestedBaseUrl);
+  if (!apiKey && !localOllama) return null;
+  const baseUrl = (requestedBaseUrl || (localOllama ? 'http://127.0.0.1:11434/v1' : 'https://api.openai.com/v1')).replace(/\/$/, '');
+  return {
+    apiKey: apiKey || 'local-ollama',
+    baseUrl,
+    model: env.LLM_MODEL || (localOllama ? 'qwen2.5:3b' : 'gpt-4o-mini'),
+    provider: localOllama ? 'ollama' : 'openai-compatible',
+    local: localOllama,
+    timeoutMs: localOllama ? 30000 : 9000,
+  };
 }
 
-async function enhanceWithLlm({ messages, draft, engineReply, config, fetchImpl = fetch }) {
+async function enhanceWithLlm({ messages, draft, engineReply, config, fetchImpl = fetch, retrieved = [] }) {
   const recent = messages.slice(-8).map((m) => ({ role: m.role, content: redactPII(m.content) }));
   const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), 9000);
+  const timer = setTimeout(() => controller.abort(), config.timeoutMs || 9000);
   try {
     const response = await fetchImpl(`${config.baseUrl}/chat/completions`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${config.apiKey}` },
       body: JSON.stringify({
         model: config.model,
-        temperature: 0.3,
-        max_tokens: 320,
+        temperature: 0.25,
+        top_p: 0.9,
+        max_tokens: 420,
         messages: [
-          { role: 'system', content: buildSystemPrompt(draft) },
+          { role: 'system', content: buildSystemPrompt(draft, retrieved) },
           ...recent,
           {
             role: 'system',
             content:
-              'Черновик ответа сценарного помощника (учти его факты и следующий шаг, но перепиши естественно): ' + engineReply.text,
+              'Черновик ответа сценарного помощника (учти его факты, ограничения и следующий шаг, но перепиши естественно и не противоречь базе знаний): ' +
+              engineReply.text,
           },
         ],
       }),
@@ -205,7 +264,9 @@ async function enhanceWithLlm({ messages, draft, engineReply, config, fetchImpl 
     if (!response.ok) throw new Error(`LLM HTTP ${response.status}`);
     const data = await response.json();
     const text = data?.choices?.[0]?.message?.content;
-    return typeof text === 'string' && text.trim() ? text.trim().slice(0, 1500) : null;
+    if (typeof text !== 'string') return null;
+    const cleaned = withAdvisoryCaveat(cleanLlmText(text));
+    return cleaned || null;
   } finally {
     clearTimeout(timer);
   }
@@ -240,7 +301,13 @@ export function createApp(options = {}) {
     const now = new Date();
     res.json({
       status: 'ok',
-      assistant: { aiEnabled: Boolean(ai), model: ai ? ai.model : null, fallback: 'scenario' },
+      assistant: {
+        aiEnabled: Boolean(ai),
+        model: ai ? ai.model : null,
+        provider: ai ? ai.provider : 'scenario',
+        fallback: 'scenario',
+        knowledgeChunks: KNOWLEDGE_STATS.total,
+      },
       leads: { localStore: true, webhookConfigured: Boolean(env.LEAD_WEBHOOK_URL) },
       workingHours: {
         schedule: WORKING_HOURS.label,
@@ -263,12 +330,22 @@ export function createApp(options = {}) {
     let reply = engineReply;
     let aiUsed = false;
     if (ai) {
-      const shouldEnhance = /\?|как |какие|какой|что такое|почему|можно ли|расскажи|подскажи|гарант|срок|стоимост|батаре|автоном|n\+x/i.test(
-        last?.content || '',
-      );
+      const questionText = last?.content || '';
+      const shouldEnhance =
+        /\?|как |какие|какой|какая|какое|что такое|почему|зачем|можно ли|нужно ли|стоит ли|отлича|разниц|расскаж|подскаж|объясн|сравн|посовет|порекоменд|что лучше|подойд|для чего|где примен|гарант|срок|стоимост|цен|батаре|автоном|n\+x|кпд|ip\s?\d|дгу|генератор|байпас|трансформатор|фаз|нагрузк|мощност/i.test(
+          questionText,
+        );
       if (shouldEnhance && !engineReply.showLeadForm) {
         try {
-          const enhanced = await enhanceWithLlm({ messages, draft: engineReply.draft, engineReply, config: ai, fetchImpl });
+          const retrieved = retrieveKnowledge(questionText, { limit: 5 });
+          const enhanced = await enhanceWithLlm({
+            messages,
+            draft: engineReply.draft,
+            engineReply,
+            config: ai,
+            fetchImpl,
+            retrieved,
+          });
           if (enhanced) {
             reply = { ...engineReply, text: enhanced };
             aiUsed = true;
