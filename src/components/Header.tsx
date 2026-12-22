@@ -56,7 +56,7 @@ export function Header() {
     <header className="site-header">
       <div className="container site-header__inner">
         <Link to="/" className="site-header__logo" aria-label="ПРЕОРА — на главную">
-          <img src="/brand/logo-dark.png" alt="ПРЕОРА" width="182" height="21" />
+          <img src="brand/logo-dark.png" alt="ПРЕОРА" width="182" height="21" />
         </Link>
 
         <nav className="site-nav" aria-label="Основная навигация">

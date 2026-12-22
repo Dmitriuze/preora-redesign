@@ -81,7 +81,7 @@ export function AboutPage() {
             </div>
           </div>
           <div className="about-intro__media">
-            <img src="/brand/hero-data-center.jpg" alt="Ряды серверных стоек в центре обработки данных" width="1920" height="900" loading="lazy" />
+            <img src="brand/hero-data-center.jpg" alt="Ряды серверных стоек в центре обработки данных" width="1920" height="900" loading="lazy" />
             <div className="about-intro__badge">
               <span className="eyebrow eyebrow--light">собственный бренд</span>
               <strong>PREORA UPSP</strong>

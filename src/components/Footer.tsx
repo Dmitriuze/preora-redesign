@@ -9,7 +9,7 @@ export function Footer() {
         <div className="site-footer__top">
           <div className="site-footer__brand">
             <Link to="/" aria-label="ПРЕОРА — на главную">
-              <img src="/brand/logo-light.svg" alt="ПРЕОРА" width="150" height="28" />
+              <img src="brand/logo-light.svg" alt="ПРЕОРА" width="150" height="28" />
             </Link>
             <p className="site-footer__lead">
               Бесперебойное питание для критической инфраструктуры: подбор, поставка, монтаж и сервис.

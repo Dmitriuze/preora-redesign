@@ -2,7 +2,7 @@ import { Link, useParams } from 'react-router-dom';
 import { NEWS, SITE_URL, getNews } from '../../shared/catalog.js';
 import { useSite } from '../context/SiteContext';
 import { Icon } from '../components/Icon';
-import { useSeo } from '../lib/seo';
+import { absoluteUrl, useSeo } from '../lib/seo';
 
 interface NewsItem {
   slug: string;
@@ -102,7 +102,7 @@ export function NewsArticlePage() {
             description: item.excerpt,
             datePublished: isoDate,
             inLanguage: 'ru-RU',
-            image: `${SITE_URL}${item.image}`,
+            image: absoluteUrl(item.image),
             mainEntityOfPage: `${SITE_URL}/news/${item.slug}`,
             author: { '@type': 'Organization', name: 'ПРЕОРА', url: `${SITE_URL}/` },
             publisher: {

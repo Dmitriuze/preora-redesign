@@ -1,6 +1,6 @@
 @font-face {
   font-family: 'Bounded';
-  src: url('/brand/fonts/bounded-bold.woff') format('woff');
+  src: url('../assets/fonts/bounded-bold.woff') format('woff');
   font-style: normal;
   font-weight: 700;
   font-display: swap;
@@ -8,7 +8,7 @@
 
 @font-face {
   font-family: 'Inter';
-  src: url('/brand/fonts/inter-regular.woff') format('woff');
+  src: url('../assets/fonts/inter-regular.woff') format('woff');
   font-style: normal;
   font-weight: 400;
   font-display: swap;
@@ -16,7 +16,7 @@
 
 @font-face {
   font-family: 'Inter';
-  src: url('/brand/fonts/inter-medium.woff') format('woff');
+  src: url('../assets/fonts/inter-medium.woff') format('woff');
   font-style: normal;
   font-weight: 500 700;
   font-display: swap;
@@ -182,6 +182,17 @@ main {
 
 .skip-link:focus {
   transform: translateY(0);
+}
+
+.demo-ribbon {
+  padding: 8px 16px;
+  border-bottom: 1px solid #d6d2f6;
+  background: var(--electric-soft);
+  color: #38337f;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.45;
+  text-align: center;
 }
 
 .eyebrow {

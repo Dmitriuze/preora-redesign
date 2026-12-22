@@ -12,6 +12,7 @@ import { ContactsPage } from './pages/ContactsPage';
 import { ServicePage } from './pages/ServicePage';
 import { NewsPage, NewsArticlePage } from './pages/NewsPages';
 import { NotFoundPage } from './pages/NotFoundPage';
+import { IS_STATIC_DEMO } from './lib/api';
 
 function ScrollManager() {
   const { pathname, hash } = useLocation();
@@ -38,6 +39,11 @@ export default function App() {
   return (
     <>
       <ScrollManager />
+      {IS_STATIC_DEMO && (
+        <div className="demo-ribbon" role="note">
+          Демо-версия для просмотра · заявки сохраняются только в этом браузере и не отправляются в CRM
+        </div>
+      )}
       <a href="#main-content" className="skip-link">Перейти к содержанию</a>
       <Header />
       <main id="main-content" tabIndex={-1}>

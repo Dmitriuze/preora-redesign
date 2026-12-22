@@ -47,11 +47,12 @@ export function useSeo({ title, description, path, noindex = false, type = 'webs
   const canonical = absoluteUrl(path);
   const ogImage = absoluteUrl(image || '/brand/og-preora.jpg');
   const json = jsonLd ? JSON.stringify(jsonLd) : '';
+  const staticDemo = import.meta.env.VITE_STATIC_DEMO === 'true';
 
   useEffect(() => {
     document.title = title;
     upsertMeta('name', 'description', description);
-    upsertMeta('name', 'robots', noindex ? 'noindex, nofollow' : 'index, follow');
+    upsertMeta('name', 'robots', noindex || staticDemo ? 'noindex, nofollow' : 'index, follow');
     upsertMeta('property', 'og:title', title);
     upsertMeta('property', 'og:description', description);
     upsertMeta('property', 'og:url', canonical);

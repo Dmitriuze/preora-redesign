@@ -39,7 +39,7 @@ export const CATEGORIES = [
     parallel: 'параллельно — до 4 800 кВА',
     description:
       'Масштабируемые модульные ИБП с силовыми модулями от 10 до 100 кВт. Резервирование N+X и параллельная работа для ЦОД и крупных объектов.',
-    image: '/brand/products/modular.png',
+    image: 'brand/products/modular.png',
     sourcePath: '/catalog/modulnye-ibp-preora-upsp/',
   },
   {
@@ -51,7 +51,7 @@ export const CATEGORIES = [
     parallel: 'напольное и стоечное исполнение',
     description:
       'Серии TM и RM с онлайн-топологией двойного преобразования. Для серверных, офисов, медицинского и производственного оборудования.',
-    image: '/brand/products/monoblock.png',
+    image: 'brand/products/monoblock.png',
     sourcePath: '/catalog/monoblochnye-ibp-preora-upsp/',
   },
   {
@@ -63,7 +63,7 @@ export const CATEGORIES = [
     parallel: 'трансформаторное исполнение и защита IP',
     description:
       'Промышленные ИБП с гальванической развязкой и повышенной защитой для критической инфраструктуры, нефтегазового сектора и тяжёлого оборудования.',
-    image: '/brand/products/industrial.png',
+    image: 'brand/products/industrial.png',
     sourcePath: '/catalog/promyshlennye-ibp/',
   },
 ];
@@ -400,28 +400,28 @@ export const SERVICES = [
     id: 'commissioning',
     title: 'Пуско-наладочные работы',
     description: 'Проверка оборудования, настройка параметров, тестирование режимов и комплексные испытания.',
-    image: '/brand/services/commissioning.jpg',
+    image: 'brand/services/commissioning.jpg',
     alt: 'Монтаж и пусконаладка электротехнического оборудования',
   },
   {
     id: 'maintenance',
     title: 'Техническое обслуживание',
     description: 'Плановое сопровождение ИБП, контроль состояния оборудования и тестирование режимов работы.',
-    image: '/brand/services/maintenance.jpg',
+    image: 'brand/services/maintenance.jpg',
     alt: 'Инженер работает с серверным оборудованием',
   },
   {
     id: 'repair',
     title: 'Диагностика и ремонт',
     description: 'Поиск неисправности, диагностика узлов и восстановление работоспособности оборудования.',
-    image: '/brand/services/repair.jpg',
+    image: 'brand/services/repair.jpg',
     alt: 'Диагностика электронной платы',
   },
   {
     id: 'design',
     title: 'Проектирование и монтаж',
     description: 'Инженерные решения и монтаж систем энергоснабжения под задачи объекта.',
-    image: '/brand/services/design.jpg',
+    image: 'brand/services/design.jpg',
     alt: 'Проектирование инженерной системы',
   },
 ];
@@ -479,7 +479,7 @@ export const NEWS = [
     date: '30.11.2026',
     category: 'Новости',
     excerpt: 'Представляем серию ИБП PREORA UPSP TR со встроенным выходным разделительным трансформатором мощностью от 10 до 600 кВА.',
-    image: '/brand/news/series-tr.jpg',
+    image: 'brand/news/series-tr.jpg',
     imageAlt: 'Силовые шкафы ИБП PREORA UPSP серии TR в производственном помещении',
     paragraphs: [
       'Представляем новую серию ИБП PREORA UPSP TR со встроенным выходным разделительным трансформатором мощностью от 10 до 600 кВА. Она разработана для стабильного и качественного электропитания критически важных систем.',
@@ -494,7 +494,7 @@ export const NEWS = [
     date: '03.11.2026',
     category: 'Новости',
     excerpt: 'Международный форум «Электрические сети»: 17–19 ноября, Москва. ПРЕОРА — на стенде B44 в Зале Чаянова.',
-    image: '/brand/news/mfes-2026.png',
+    image: 'brand/news/mfes-2026.png',
     imageAlt: 'Анонс участия ПРЕОРА в форуме МФЭС-2026',
     paragraphs: [
       '17–19 ноября в Москве состоялся МФЭС-2026 — площадка, где встречаются проектировщики, производители и эксплуатанты электросетевой инфраструктуры. ПРЕОРА была представлена на стенде B44 в Зале Чаянова.',
@@ -508,7 +508,7 @@ export const NEWS = [
     date: '29.07.2026',
     category: 'Статья',
     excerpt: 'Ключевые аспекты выбора модульных решений ИБП PREORA UPSP серии MOD для медицинских учреждений.',
-    image: '/brand/news/mod-medicine.jpg',
+    image: 'brand/news/mod-medicine.jpg',
     imageAlt: 'Модульные ИБП в технологическом помещении',
     paragraphs: [
       'Медицинские учреждения зависят от бесперебойного электроснабжения: от него зависит безопасность пациентов и работа диагностического оборудования. В статье разбираем, почему для таких объектов рассматривают модульные системы.',
@@ -523,7 +523,7 @@ export const NEWS = [
     date: '26.05.2026',
     category: 'Новости',
     excerpt: 'Встречаемся 8–10 июня в МВЦ «Крокус Экспо» на выставке электрооборудования, светотехники и автоматизации зданий.',
-    image: '/brand/news/electro-2026.png',
+    image: 'brand/news/electro-2026.png',
     imageAlt: 'Анонс участия ПРЕОРА в выставке Электро-2026',
     paragraphs: [
       '8–10 июня ПРЕОРА приняла участие в выставке «Электро-2026» в МВЦ «Крокус Экспо». На стенде были представлены решения для бесперебойного электроснабжения и собственный бренд PREORA UPSP.',
