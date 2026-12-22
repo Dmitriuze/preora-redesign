@@ -3,7 +3,7 @@ import os from 'node:os';
 import path from 'node:path';
 import request from 'supertest';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { createApp, isAfterHours, redactPII } from '../../server/index.mjs';
+import { buildSystemPrompt, createApp, isAfterHours, redactPII } from '../../server/index.mjs';
 
 const tempDirs: string[] = [];
 
@@ -67,6 +67,15 @@ describe('рабочие часы и приватность', () => {
     expect(redacted).toContain('[email скрыт]');
     expect(redacted).toContain('[телефон скрыт]');
     expect(redacted).toContain('N+X');
+  });
+
+  it('системный промпт LLM сохраняет партнёрское позиционирование и запреты на выдуманные условия', () => {
+    const prompt = buildSystemPrompt({});
+    expect(prompt).toContain('партнёр по бесперебойности, а не подрядчик');
+    expect(prompt).toContain('Не придумывай цены');
+    expect(prompt).toContain('Не обещай отсутствие простоя');
+    expect(prompt).toContain('PREORA UPSP MOD 100');
+    expect(prompt).toContain('9:00–18:00');
   });
 });
 

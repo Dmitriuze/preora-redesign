@@ -33,6 +33,7 @@
 | API-03 | Приватность LLM | Телефон и email редактируются перед отправкой в модель; заголовок Authorization содержит ключ; ответ LLM возвращается с mode=llm | `server.test.ts` | PASS |
 | API-04 | Сбой LLM | Ошибка провайдера → 200, сценарный ответ, mode=scenario | `server.test.ts` | PASS |
 | API-05 | Валидация чата | Пустой список, недопустимая роль, пустой текст → 400 | `server.test.ts` | PASS |
+| API-06 | Промпт LLM | Системный промпт содержит партнёрское позиционирование, запрет выдумывать цены и обещать отсутствие простоя, каталог и график инженеров | `server.test.ts` → «системный промпт LLM…» | PASS |
 | LEAD-01 | Заявка ночью | 01:30 МСК → 201, `afterHours=true`, сообщение о передаче в рабочее время; запись в JSONL с резюме и согласием | `server.test.ts` | PASS |
 | LEAD-02 | Заявка днём | 12:15 МСК → `afterHours=false`, сообщение о рабочем времени | `server.test.ts` | PASS |
 | LEAD-03 | Невалидные данные | Без согласия / плохой телефон / плохой email → 400, файл пуст | `server.test.ts` | PASS |
@@ -86,7 +87,7 @@
 ## Команды и окружение
 
 - Node.js v24.22.3, npm 11.19.1, Chrome 159, macOS (текущая рабочая среда).
-- `npm test` → 7 файлов, 64 теста PASS.
+- `npm test` → 7 файлов, 65 тестов PASS.
 - `npm run test:e2e` → 8 сценариев PASS (включая production-сборку с prerender 30 маршрутов).
 - `node scripts/audit_redesign.mjs` → PASS, отчёт `docs/audit/redesign-audit.json`, скриншоты `docs/screenshots`.
 - `node scripts/audit_a11y.mjs` → 24 скана, 0 нарушений, отчёт `docs/audit/a11y-audit.json`.

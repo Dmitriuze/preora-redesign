@@ -49,7 +49,7 @@ npm start          # http://127.0.0.1:8787
 ## Проверки
 
 ```bash
-npm test           # 64 unit/integration-теста (Vitest)
+npm test           # 65 unit/integration-тестов (Vitest)
 npm run test:e2e   # production-сборка с prerender + 8 браузерных сценариев (Playwright, Chrome)
 node scripts/audit_redesign.mjs http://127.0.0.1:8787   # скриншоты, вес, адаптивность
 node scripts/audit_a11y.mjs http://127.0.0.1:8787       # доступность по axe-core
