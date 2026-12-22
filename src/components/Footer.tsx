@@ -12,7 +12,7 @@ export function Footer() {
               <img src="brand/logo-light.svg" alt="ПРЕОРА" width="150" height="28" />
             </Link>
             <p className="site-footer__lead">
-              Бесперебойное питание для критической инфраструктуры: подбор, поставка, монтаж и сервис.
+              Партнёр по бесперебойности: подбор, поставка, монтаж и сервис для критической инфраструктуры.
             </p>
             <p className="site-footer__address">
               Юридический адрес: {COMPANY.address}, этаж 3 (над ТРЦ «Авентура»).

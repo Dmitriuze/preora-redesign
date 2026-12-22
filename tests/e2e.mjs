@@ -250,6 +250,31 @@ try {
     }
   });
 
+  await run('assistant-answers-product-model-query', async (savePage) => {
+    const { context, page, errors } = await newPage(1440, 900);
+    savePage(page);
+    try {
+      await page.goto(`${BASE}/`, { waitUntil: 'networkidle' });
+      await page.locator('.assistant-launcher').click();
+      const dialog = page.getByRole('dialog', { name: /Помощник по подбору ИБП/ });
+      await dialog.waitFor({ state: 'visible' });
+      await dialog.locator('#assistant-input').fill('Расскажите про MOD 50');
+      await dialog.locator('.assistant-send').click();
+      const card = dialog.locator('.rec-card');
+      await card.waitFor({ state: 'visible' });
+      assert.match(await card.innerText(), /PREORA UPSP MOD 50/);
+      assert.match(await card.innerText(), /до 800 кВт/);
+      assert.equal(await card.locator('a.rec-card__primary').getAttribute('href'), '/catalog/preora-upsp-mod-50');
+      const chip = dialog.locator('.quick-chip', { hasText: '100 кВт' }).first();
+      await chip.waitFor({ state: 'visible' });
+      await chip.click();
+      await dialog.locator('.quick-chip', { hasText: 'Москва' }).first().waitFor({ state: 'visible' });
+      assert.deepEqual(errors, [], `console errors: ${errors.join(' | ')}`);
+    } finally {
+      await context.close();
+    }
+  });
+
   await run('catalog-filters-desktop', async (savePage) => {
     const { context, page, errors } = await newPage(1440, 900);
     savePage(page);

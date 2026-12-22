@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   createInitialDraft,
+  findProductByText,
   parsePower,
   processMessage,
   recommend,
@@ -147,5 +148,76 @@ describe('assistant engine', () => {
     const result = processMessage('', createInitialDraft());
     expect(result.text.length).toBeGreaterThan(5);
     expect(result.quickReplies.length).toBeGreaterThan(0);
+  });
+});
+
+describe('запросы о конкретных моделях и консультации', () => {
+  it('распознаёт модель или серию в свободном тексте, включая кириллицу и слитное написание', () => {
+    expect(findProductByText('Расскажите про PREORA UPSP MOD 50')?.slug).toBe('preora-upsp-mod-50');
+    expect(findProductByText('А TM 33 на 150 кВт подойдёт?')?.slug).toBe('preora-upsp-tm33-10-200-kvt');
+    expect(findProductByText('что такое RM11?')?.slug).toBe('preora-upsp-rm11-1-10-kvt');
+    expect(findProductByText('нужен мод 50')?.slug).toBe('preora-upsp-mod-50');
+    expect(findProductByText('ADP 100 кВА')?.slug).toBe('preora-upsp-adp-10-1000-kva');
+    expect(findProductByText('CNG для котельной')?.slug).toBe('preora-upsp-cng-10-600-kva');
+    expect(findProductByText('нужен ИБП на 100 кВт')).toBeNull();
+    expect(findProductByText('Что такое N+X?')).toBeNull();
+    expect(findProductByText('гарантия и сервис')).toBeNull();
+  });
+
+  it('на вопрос о модели сразу показывает карточку, а затем ведёт к подбору по нагрузке', () => {
+    const start = startConversation();
+    const about = processMessage('Расскажите про MOD 50', start.draft);
+    expect(about.recommendation?.primary?.slug).toBe('preora-upsp-mod-50');
+    expect(about.text).toMatch(/MOD 50/);
+    expect(about.text).toMatch(/до 800 кВт/);
+    expect(about.quickReplies).toContain('100 кВт');
+    expect(about.draft).toMatchObject({ intent: 'selection', productSlug: 'preora-upsp-mod-50', sourceProduct: 'preora-upsp-mod-50' });
+    expect(about.showLeadForm).toBe(false);
+
+    const afterLoad = processMessage('100 кВт', about.draft);
+    expect(afterLoad.text).toMatch(/В каком городе/);
+    const afterCity = processMessage('Москва', afterLoad.draft);
+    expect(afterCity.recommendation?.primary?.slug).toBe('preora-upsp-mod-50');
+    expect(afterCity.draft.recommended).toBe(true);
+  });
+
+  it('на вопрос о цене конкретной модели не выдумывает стоимость, но показывает модель', () => {
+    const result = processMessage('Сколько стоит MOD 50?', createInitialDraft());
+    expect(result.recommendation?.primary?.slug).toBe('preora-upsp-mod-50');
+    expect(result.text).toMatch(/Публичного прайса нет/);
+    expect(result.text).not.toMatch(/₽|руб\./);
+    expect(result.draft.productSlug).toBe('preora-upsp-mod-50');
+  });
+
+  it('если выбранная модель не перекрывает нагрузку, предлагает альтернативы и поясняет почему', () => {
+    const about = processMessage('MOD 100', createInitialDraft());
+    expect(about.recommendation?.primary?.slug).toBe('preora-upsp-mod-100');
+    const afterLoad = processMessage('10 кВт', about.draft);
+    const rec = processMessage('Москва', afterLoad.draft);
+    expect(rec.recommendation?.primary?.slug).not.toBe('preora-upsp-mod-100');
+    expect(rec.recommendation?.note).toMatch(/не перекрывает нагрузку/);
+    expect(rec.recommendation?.note).toMatch(/до 1 200 кВт/);
+    expect(rec.recommendation?.alternatives.length).toBeGreaterThan(0);
+  });
+
+  it('отвечает на сравнение модульных и моноблочных ИБП, не уводя сразу в подбор', () => {
+    const result = processMessage('Чем отличается модульный ИБП от моноблочного?', createInitialDraft());
+    expect(result.text).toMatch(/N\+X/);
+    expect(result.text).toMatch(/TM\/RM/);
+    expect(result.text).toMatch(/4 800 кВА/);
+    expect(result.draft.intent).toBeNull();
+    expect(result.quickReplies).toContain('Подобрать ИБП');
+  });
+
+  it('даёт ориентир для серверной или офиса без конкретной нагрузки и честно говорит об условиях оплаты', () => {
+    const forOffice = processMessage('Какой ИБП нужен для сервера?', createInitialDraft());
+    expect(forOffice.text).toMatch(/TM\/RM/);
+    expect(forOffice.text).toMatch(/1 до 200 кВА/);
+    expect(forOffice.draft.intent).toBeNull();
+
+    const discount = processMessage('Есть ли скидки или рассрочка?', createInitialDraft());
+    expect(discount.text).toMatch(/не опубликованы/);
+    expect(discount.text).toMatch(/не буду их выдумывать/);
+    expect(discount.draft.intent).toBeNull();
   });
 });

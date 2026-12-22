@@ -23,6 +23,54 @@ const PRIORITY_REPLIES = ['Масштабирование', 'Компактно�
 const CONTACT_REPLIES = ['Подготовить заявку', 'Позвать инженера'];
 const SERVICE_REPLIES = ['Техническое обслуживание', 'Диагностика и ремонт', 'Пусконаладка', 'Проектирование и монтаж'];
 
+function normalizeModelText(value) {
+  return String(value || '')
+    .toLowerCase()
+    .replace(/ё/g, 'е')
+    .replace(/[_\-/.,:;()]+/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function productAliases(product) {
+  const full = normalizeModelText(product.name);
+  const short = full.replace(/^preora upsp\s+/, '').trim();
+  const addSpaced = (value) => value.replace(/([a-zа-я]+)\s*(\d+)/g, '$1 $2');
+  const translit = short
+    .replace(/^mod(?=\s|\d|$)/, 'мод')
+    .replace(/^tm(?=\s|\d|$)/, 'тм')
+    .replace(/^rm(?=\s|\d|$)/, 'рм');
+  const aliases = new Set();
+  for (const value of [full, short, short.replace(/\s+/g, ''), addSpaced(short), translit, translit.replace(/\s+/g, ''), addSpaced(translit), product.slug]) {
+    if (value && value.length >= 2) aliases.add(value);
+  }
+  if (product.slug.includes('-ana-')) aliases.add('ana');
+  if (product.slug.includes('-anr-')) aliases.add('anr');
+  return [...aliases];
+}
+
+const PRODUCT_ALIAS_INDEX = PRODUCTS.map((product) => ({
+  product,
+  aliases: productAliases(product),
+}));
+
+/** Находит конкретную модель/серию в свободном тексте: «MOD 50», «TM33», «мод 50», «ADP 100». */
+export function findProductByText(text) {
+  const normalized = normalizeModelText(text);
+  if (!normalized) return null;
+  let best = null;
+  for (const entry of PRODUCT_ALIAS_INDEX) {
+    for (const alias of entry.aliases) {
+      const escaped = alias.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      const pattern = new RegExp(`(^|[^a-zа-я0-9])${escaped}(?=$|[^a-zа-я0-9])`, 'i');
+      if (pattern.test(normalized) && (!best || alias.length > best.aliasLength)) {
+        best = { product: entry.product, aliasLength: alias.length };
+      }
+    }
+  }
+  return best ? best.product : null;
+}
+
 export function createInitialDraft(overrides = {}) {
   return {
     intent: null,
@@ -100,7 +148,7 @@ export function startConversation(preset = {}) {
     };
   }
   return {
-    text: 'Здравствуйте! Я помощник по подбору ИБП ПРЕОРА. Помогу сориентироваться по линейке, мощности и сервису. Отвечаю круглосуточно; обращения для инженера сохраняются и в нерабочее время.',
+    text: 'Здравствуйте! Я помощник по подбору ИБП ПРЕОРА. Помогу сориентироваться по линейке, мощности и сервису. Можно написать, например, «MOD 50» или «нужен ИБП 100 кВт». Отвечаю круглосуточно; обращения для инженера сохраняются и в нерабочее время.',
     quickReplies: INITIAL_QUICK_REPLIES,
     draft,
     showLeadForm: false,
@@ -184,6 +232,15 @@ function intentFromText(text) {
 
 function knowledgeAnswer(text) {
   const value = text.toLowerCase();
+  if (/модульн.*моноблоч|моноблоч.*модульн|чем отлича|в чем разниц/.test(value)) {
+    return 'Модульная линейка PREORA UPSP MOD собирается из силовых модулей 10–100 кВт, поддерживает резервирование N+X и «горячую» замену, а параллельно заявлена до 4 800 кВА — это выбор для роста нагрузки и ЦОД. Моноблочные TM/RM — готовый корпус от 1 до 200 кВА, компактнее для серверной или производственного участка. Что важнее: запас на рост или минимальная площадь? Могу подобрать по нагрузке.';
+  }
+  if (/рассрочк|скидк|акци|оплат[аы] частями/.test(value)) {
+    return 'Условия оплаты, скидок и рассрочки в публичном каталоге не опубликованы, поэтому не буду их выдумывать. Инженер подтвердит коммерческие условия после расчёта. Могу зафиксировать задачу и контакт.';
+  }
+  if (/для (сервер|офис|цод|медицин|производств|магазин|банк)/.test(value)) {
+    return 'Для небольшой серверной или офиса обычно смотрят моноблочные TM/RM мощностью от 1 до 200 кВА, а для ЦОД и крупных объектов — модульные MOD с резервированием и запасом на рост. Точный выбор зависит от нагрузки, фазы и площадки. Назовите ожидаемую мощность в кВт или кВА — сориентирую по линейке.';
+  }
   if (/n\+x|резервир/.test(value)) {
     return 'N+X — схема резервирования: часть силовых модулей находится в работе, а резервные включаются при отказе. В модульной линейке PREORA UPSP заявлены резервирование N+X, «горячая» замена модуля и параллельная работа до 4 800 кВА. Конкретную схему подтверждает инженер по расчёту нагрузки.';
   }
@@ -313,9 +370,15 @@ export function recommend(draft) {
     note = 'Это потребует параллельной конфигурации: в каталоге заявлено до 4 800 кВА при параллельной работе модульных систем.';
   }
 
+  let sourceFitNote = null;
   if (draft.sourceProduct && getProduct(draft.sourceProduct) && load <= 4800) {
     const selected = getProduct(draft.sourceProduct);
-    if (selected.powerMax >= load || parallel) pool = [selected, ...pool.filter((p) => p.slug !== selected.slug)];
+    const selectedFits = selected.powerMin <= load && load <= selected.powerMax;
+    if (selectedFits || (parallel && selected.slug === 'preora-upsp-mod-100')) {
+      pool = [selected, ...pool.filter((p) => p.slug !== selected.slug)];
+    } else {
+      sourceFitNote = `Модель ${selected.name} рассчитана на ${selected.rangeLabel} и не перекрывает нагрузку ${load} ${draft.loadUnit || 'кВт'} — ниже варианты из каталога, которые стоит рассмотреть.`;
+    }
   }
 
   const withoutPlacement = pool;
@@ -357,6 +420,8 @@ export function recommend(draft) {
 
   if (parallel && primary) {
     note = 'Для мощности выше 1 200 кВт рассматривается параллельная конфигурация: производитель заявляет до 4 800 кВА. Точный состав подтверждает инженер.';
+  } else if (sourceFitNote && primary) {
+    note = [sourceFitNote, note].filter(Boolean).join(' ');
   }
 
   return { primary, alternatives, note };
@@ -514,12 +579,43 @@ export function processMessage(text, incomingDraft = {}) {
   }
   let draft = compactDraft(createInitialDraft(incomingDraft));
 
+  // Запрос о конкретной модели/серии: сразу показываем карточку и уточняем нагрузку.
+  if (!draft.intent || (draft.intent === 'selection' && !draft.loadKw)) {
+    const mentioned = findProductByText(value);
+    if (mentioned) {
+      const lower = value.toLowerCase();
+      const priceRequest = /сколько стоит|цен[аыу]|стоимост|прайс|бюджет/.test(lower);
+      const warrantyRequest = /гаранти/.test(lower);
+      const extras = [];
+      if (priceRequest) extras.push('Публичного прайса нет: стоимость зависит от конфигурации, батарей и условий поставки.');
+      if (warrantyRequest) extras.push('Гарантийные условия зависят от оборудования и договора — их подтвердит инженер.');
+      const nextDraft = {
+        ...draft,
+        intent: 'selection',
+        productSlug: mentioned.slug,
+        sourceProduct: mentioned.slug,
+        recommended: false,
+        readyForContact: false,
+      };
+      return {
+        text: `${mentioned.name} — ${mentioned.rangeLabel} (${mentioned.subtitle}). ${mentioned.summary} ${mentioned.features.slice(0, 2).join('; ')}. ${extras.join(' ')}${extras.length ? ' ' : ''}Чтобы проверить, подходит ли модель, назовите ожидаемую мощность нагрузки в кВт или кВА. Точную конфигурацию, батареи, цену и срок подтвердит инженер.`,
+        quickReplies: ['10 кВт', '100 кВт', '500 кВт', 'Позвать инженера'],
+        draft: nextDraft,
+        showLeadForm: false,
+        recommendation: { type: 'product', primary: mentioned, alternatives: [], note: null, city: draft.city || null },
+      };
+    }
+  }
+
   // Вопросы из базы знаний не должны превращаться в выбор мощности.
   if (!draft.intent) {
     const answer = knowledgeAnswer(value);
     const intent = intentFromText(value);
     const isPriceQuestion = /сколько стоит|цен[ауы]|стоимост|прайс|бюджет/.test(value.toLowerCase());
-    if (answer && !intent) {
+    const strongKnowledge =
+      /чем отлича|в чем разниц|рассрочк|скидк|акци|оплат[аы] частями/.test(value.toLowerCase()) ||
+      (/для (сервер|офис|цод|медицин|производств|магазин|банк)/.test(value.toLowerCase()) && !parsePower(value));
+    if (answer && (!intent || strongKnowledge)) {
       return { text: answer, quickReplies: INITIAL_QUICK_REPLIES, draft, showLeadForm: false, recommendation: null };
     }
     if (isPriceQuestion && /^сколько стоит|^цена|^стоимость|^прайс/.test(value.toLowerCase())) {

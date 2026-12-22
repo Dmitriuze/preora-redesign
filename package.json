@@ -12,6 +12,7 @@
     "build": "tsc --noEmit && vite build && node scripts/prerender.mjs",
     "build:pages": "tsc --noEmit && node scripts/build-pages.mjs",
     "start": "NODE_ENV=production node server/index.mjs",
+    "leads:retry": "node scripts/retry-deliveries.mjs",
     "test": "vitest run",
     "test:watch": "vitest",
     "pretest:e2e": "npm run build",

@@ -1,5 +1,5 @@
 {
-  "capturedAt": "2026-12-22T22:53:58.865Z",
+  "capturedAt": "2026-12-22T23:01:21.105Z",
   "baseUrl": "http://127.0.0.1:8787",
   "contrast": {
     "body text #0e1219 on #ffffff": 18.76,
@@ -16,7 +16,7 @@
       "route": "/",
       "status": 200,
       "title": "ПРЕОРА — бесперебойность для критической инфраструктуры",
-      "description": "ИБП PREORA UPSP от 1 кВт до 4 800 кВА: инженерный подбор, поставка, монтаж и сервис. Помощник по подбору принимает обращения круглосуточно.",
+      "description": "ПРЕОРА — партнёр по бесперебойности: ИБП PREORA UPSP от 1 кВт до 4 800 кВА, инженерный подбор, поставка, монтаж и сервис. Помощник принимает обращения круглосуточно.",
       "lang": "ru",
       "viewport": {
         "width": 1440,
@@ -76,7 +76,7 @@
         },
         {
           "level": "H3",
-          "text": "Без громких обещаний «нулевого простоя» на словах."
+          "text": "Не подрядчики — партнёры по бесперебойности."
         },
         {
           "level": "H2",
@@ -136,7 +136,7 @@
         },
         {
           "level": "H2",
-          "text": "Инженерная компания, а не просто поставщик оборудования"
+          "text": "Партнёр по бесперебойности, а не просто поставщик ИБП"
         },
         {
           "level": "H2",
@@ -194,12 +194,12 @@
       ],
       "unnamedButtons": 3,
       "resourceCount": 19,
-      "encodedBytes": 1378888,
+      "encodedBytes": 1379985,
       "byType": {
+        "js": 424158,
         "css": 78118,
-        "js": 423309,
-        "webp": 347430,
         "png": 9824,
+        "webp": 347430,
         "svg": 26499,
         "woff": 443700,
         "/api/hea": 289
@@ -208,7 +208,7 @@
         "Bounded",
         "Inter"
       ],
-      "textLength": 7372,
+      "textLength": 7428,
       "consoleErrors": []
     },
     "catalog-desktop": {
@@ -349,9 +349,9 @@
       ],
       "unnamedButtons": 0,
       "resourceCount": 11,
-      "encodedBytes": 1057777,
+      "encodedBytes": 1058635,
       "byType": {
-        "js": 423309,
+        "js": 424158,
         "css": 78118,
         "png": 9824,
         "svg": 26499,
@@ -363,7 +363,7 @@
         "Bounded",
         "Inter"
       ],
-      "textLength": 4987,
+      "textLength": 4992,
       "consoleErrors": []
     },
     "product-desktop": {
@@ -452,9 +452,9 @@
       ],
       "unnamedButtons": 0,
       "resourceCount": 10,
-      "encodedBytes": 1022472,
+      "encodedBytes": 1023330,
       "byType": {
-        "js": 423309,
+        "js": 424158,
         "css": 78118,
         "webp": 12942,
         "png": 9824,
@@ -466,7 +466,7 @@
         "Bounded",
         "Inter"
       ],
-      "textLength": 2563,
+      "textLength": 2568,
       "consoleErrors": []
     },
     "about-desktop": {
@@ -483,13 +483,13 @@
       },
       "overflowX": false,
       "h1s": [
-        "Инженерная компания с ответственностью за питание"
+        "Инженерный партнёр с ответственностью за питание"
       ],
       "h2Count": 7,
       "headings": [
         {
           "level": "H1",
-          "text": "Инженерная компания с ответственностью за питание"
+          "text": "Инженерный партнёр с ответственностью за питание"
         },
         {
           "level": "H2",
@@ -505,7 +505,7 @@
         },
         {
           "level": "H3",
-          "text": "Один подрядчик"
+          "text": "Один партнёр"
         },
         {
           "level": "H3",
@@ -549,7 +549,7 @@
         },
         {
           "level": "H2",
-          "text": "Нужен подрядчик, который отвечает за результат?"
+          "text": "Ищете партнёра, который отвечает за бесперебойность?"
         },
         {
           "level": "H2",
@@ -587,9 +587,9 @@
       ],
       "unnamedButtons": 0,
       "resourceCount": 10,
-      "encodedBytes": 1218718,
+      "encodedBytes": 1219580,
       "byType": {
-        "js": 423309,
+        "js": 424158,
         "css": 78118,
         "png": 9824,
         "svg": 26499,
@@ -601,7 +601,7 @@
         "Bounded",
         "Inter"
       ],
-      "textLength": 4318,
+      "textLength": 4325,
       "consoleErrors": []
     },
     "contacts-desktop": {
@@ -698,10 +698,10 @@
       ],
       "unnamedButtons": 0,
       "resourceCount": 9,
-      "encodedBytes": 1015716,
+      "encodedBytes": 1016574,
       "byType": {
-        "js": 423309,
         "css": 78118,
+        "js": 424158,
         "png": 9824,
         "svg": 26499,
         "woff": 443700,
@@ -711,7 +711,7 @@
         "Bounded",
         "Inter"
       ],
-      "textLength": 2692,
+      "textLength": 2697,
       "consoleErrors": []
     },
     "service-desktop": {
@@ -820,9 +820,9 @@
       ],
       "unnamedButtons": 0,
       "resourceCount": 13,
-      "encodedBytes": 1088466,
+      "encodedBytes": 1089324,
       "byType": {
-        "js": 423309,
+        "js": 424158,
         "css": 78118,
         "png": 9824,
         "svg": 26499,
@@ -834,7 +834,7 @@
         "Bounded",
         "Inter"
       ],
-      "textLength": 2818,
+      "textLength": 2823,
       "consoleErrors": []
     },
     "news-desktop": {
@@ -911,9 +911,9 @@
       ],
       "unnamedButtons": 4,
       "resourceCount": 13,
-      "encodedBytes": 1141840,
+      "encodedBytes": 1142698,
       "byType": {
-        "js": 423309,
+        "js": 424158,
         "css": 78118,
         "png": 9824,
         "svg": 26499,
@@ -925,7 +925,7 @@
         "Bounded",
         "Inter"
       ],
-      "textLength": 1843,
+      "textLength": 1848,
       "consoleErrors": []
     },
     "article-desktop": {
@@ -1006,12 +1006,12 @@
       ],
       "unnamedButtons": 3,
       "resourceCount": 13,
-      "encodedBytes": 1143957,
+      "encodedBytes": 1144815,
       "byType": {
-        "js": 423309,
+        "js": 424158,
         "css": 78118,
-        "png": 9824,
         "webp": 137648,
+        "png": 9824,
         "svg": 26499,
         "woff": 443700,
         "/api/hea": 289
@@ -1020,7 +1020,7 @@
         "Bounded",
         "Inter"
       ],
-      "textLength": 2513,
+      "textLength": 2518,
       "consoleErrors": []
     },
     "privacy-desktop": {
@@ -1121,10 +1121,10 @@
       ],
       "unnamedButtons": 0,
       "resourceCount": 9,
-      "encodedBytes": 1011081,
+      "encodedBytes": 1011939,
       "byType": {
+        "js": 424158,
         "css": 78118,
-        "js": 423309,
         "png": 9824,
         "svg": 26499,
         "woff": 443700,
@@ -1134,7 +1134,7 @@
         "Bounded",
         "Inter"
       ],
-      "textLength": 5865,
+      "textLength": 5870,
       "consoleErrors": []
     },
     "confidentiality-desktop": {
@@ -1227,10 +1227,10 @@
       ],
       "unnamedButtons": 0,
       "resourceCount": 9,
-      "encodedBytes": 1009155,
+      "encodedBytes": 1010013,
       "byType": {
+        "js": 424158,
         "css": 78118,
-        "js": 423309,
         "png": 9824,
         "svg": 26499,
         "woff": 443700,
@@ -1240,20 +1240,20 @@
         "Bounded",
         "Inter"
       ],
-      "textLength": 4961,
+      "textLength": 4966,
       "consoleErrors": []
     },
     "home-mobile": {
       "route": "/",
       "status": 200,
       "title": "ПРЕОРА — бесперебойность для критической инфраструктуры",
-      "description": "ИБП PREORA UPSP от 1 кВт до 4 800 кВА: инженерный подбор, поставка, монтаж и сервис. Помощник по подбору принимает обращения круглосуточно.",
+      "description": "ПРЕОРА — партнёр по бесперебойности: ИБП PREORA UPSP от 1 кВт до 4 800 кВА, инженерный подбор, поставка, монтаж и сервис. Помощник принимает обращения круглосуточно.",
       "lang": "ru",
       "viewport": {
         "width": 390,
         "height": 844,
         "scrollWidth": 390,
-        "scrollHeight": 14641
+        "scrollHeight": 14656
       },
       "overflowX": false,
       "h1s": [
@@ -1307,7 +1307,7 @@
         },
         {
           "level": "H3",
-          "text": "Без громких обещаний «нулевого простоя» на словах."
+          "text": "Не подрядчики — партнёры по бесперебойности."
         },
         {
           "level": "H2",
@@ -1367,7 +1367,7 @@
         },
         {
           "level": "H2",
-          "text": "Инженерная компания, а не просто поставщик оборудования"
+          "text": "Партнёр по бесперебойности, а не просто поставщик ИБП"
         },
         {
           "level": "H2",
@@ -1425,12 +1425,12 @@
       ],
       "unnamedButtons": 3,
       "resourceCount": 14,
-      "encodedBytes": 1290548,
+      "encodedBytes": 1291645,
       "byType": {
-        "js": 423309,
         "css": 78118,
-        "webp": 259090,
         "png": 9824,
+        "js": 424158,
+        "webp": 259090,
         "svg": 26499,
         "woff": 443700,
         "/api/hea": 289
@@ -1439,7 +1439,7 @@
         "Bounded",
         "Inter"
       ],
-      "textLength": 7294,
+      "textLength": 7350,
       "consoleErrors": []
     },
     "catalog-mobile": {
@@ -1580,12 +1580,12 @@
       ],
       "unnamedButtons": 0,
       "resourceCount": 10,
-      "encodedBytes": 1049157,
+      "encodedBytes": 1050015,
       "byType": {
-        "js": 423309,
         "css": 78118,
         "png": 9824,
         "svg": 26499,
+        "js": 424158,
         "woff": 443700,
         "webp": 12942,
         "/api/hea": 289
@@ -1594,7 +1594,7 @@
         "Bounded",
         "Inter"
       ],
-      "textLength": 4616,
+      "textLength": 4621,
       "consoleErrors": []
     },
     "product-mobile": {
@@ -1683,10 +1683,10 @@
       ],
       "unnamedButtons": 0,
       "resourceCount": 10,
-      "encodedBytes": 1022472,
+      "encodedBytes": 1023330,
       "byType": {
+        "js": 424158,
         "css": 78118,
-        "js": 423309,
         "webp": 12942,
         "png": 9824,
         "svg": 26499,
@@ -1697,7 +1697,7 @@
         "Bounded",
         "Inter"
       ],
-      "textLength": 2485,
+      "textLength": 2490,
       "consoleErrors": []
     },
     "about-mobile": {
@@ -1710,17 +1710,17 @@
         "width": 390,
         "height": 844,
         "scrollWidth": 390,
-        "scrollHeight": 7523
+        "scrollHeight": 7557
       },
       "overflowX": false,
       "h1s": [
-        "Инженерная компания с ответственностью за питание"
+        "Инженерный партнёр с ответственностью за питание"
       ],
       "h2Count": 7,
       "headings": [
         {
           "level": "H1",
-          "text": "Инженерная компания с ответственностью за питание"
+          "text": "Инженерный партнёр с ответственностью за питание"
         },
         {
           "level": "H2",
@@ -1736,7 +1736,7 @@
         },
         {
           "level": "H3",
-          "text": "Один подрядчик"
+          "text": "Один партнёр"
         },
         {
           "level": "H3",
@@ -1780,7 +1780,7 @@
         },
         {
           "level": "H2",
-          "text": "Нужен подрядчик, который отвечает за результат?"
+          "text": "Ищете партнёра, который отвечает за бесперебойность?"
         },
         {
           "level": "H2",
@@ -1818,10 +1818,10 @@
       ],
       "unnamedButtons": 0,
       "resourceCount": 10,
-      "encodedBytes": 1218718,
+      "encodedBytes": 1219580,
       "byType": {
+        "js": 424158,
         "css": 78118,
-        "js": 423309,
         "png": 9824,
         "svg": 26499,
         "webp": 207232,
@@ -1832,7 +1832,7 @@
         "Bounded",
         "Inter"
       ],
-      "textLength": 4240,
+      "textLength": 4247,
       "consoleErrors": []
     },
     "contacts-mobile": {
@@ -1929,10 +1929,10 @@
       ],
       "unnamedButtons": 0,
       "resourceCount": 9,
-      "encodedBytes": 1015716,
+      "encodedBytes": 1016574,
       "byType": {
+        "js": 424158,
         "css": 78118,
-        "js": 423309,
         "png": 9824,
         "svg": 26499,
         "woff": 443700,
@@ -1942,7 +1942,7 @@
         "Bounded",
         "Inter"
       ],
-      "textLength": 2614,
+      "textLength": 2619,
       "consoleErrors": []
     },
     "service-mobile": {
@@ -2051,9 +2051,9 @@
       ],
       "unnamedButtons": 0,
       "resourceCount": 13,
-      "encodedBytes": 1088466,
+      "encodedBytes": 1089324,
       "byType": {
-        "js": 423309,
+        "js": 424158,
         "css": 78118,
         "png": 9824,
         "svg": 26499,
@@ -2065,7 +2065,7 @@
         "Bounded",
         "Inter"
       ],
-      "textLength": 2740,
+      "textLength": 2745,
       "consoleErrors": []
     },
     "news-mobile": {
@@ -2142,9 +2142,9 @@
       ],
       "unnamedButtons": 4,
       "resourceCount": 13,
-      "encodedBytes": 1141840,
+      "encodedBytes": 1142698,
       "byType": {
-        "js": 423309,
+        "js": 424158,
         "css": 78118,
         "png": 9824,
         "svg": 26499,
@@ -2156,7 +2156,7 @@
         "Bounded",
         "Inter"
       ],
-      "textLength": 1765,
+      "textLength": 1770,
       "consoleErrors": []
     },
     "article-mobile": {
@@ -2237,12 +2237,12 @@
       ],
       "unnamedButtons": 3,
       "resourceCount": 11,
-      "encodedBytes": 1080005,
+      "encodedBytes": 1080863,
       "byType": {
-        "js": 423309,
         "css": 78118,
-        "png": 9824,
+        "js": 424158,
         "webp": 73696,
+        "png": 9824,
         "svg": 26499,
         "woff": 443700,
         "/api/hea": 289
@@ -2251,7 +2251,7 @@
         "Bounded",
         "Inter"
       ],
-      "textLength": 2435,
+      "textLength": 2440,
       "consoleErrors": []
     },
     "privacy-mobile": {
@@ -2352,10 +2352,10 @@
       ],
       "unnamedButtons": 0,
       "resourceCount": 9,
-      "encodedBytes": 1011081,
+      "encodedBytes": 1011939,
       "byType": {
-        "js": 423309,
         "css": 78118,
+        "js": 424158,
         "png": 9824,
         "svg": 26499,
         "woff": 443700,
@@ -2365,7 +2365,7 @@
         "Bounded",
         "Inter"
       ],
-      "textLength": 5787,
+      "textLength": 5792,
       "consoleErrors": []
     },
     "confidentiality-mobile": {
@@ -2458,9 +2458,9 @@
       ],
       "unnamedButtons": 0,
       "resourceCount": 9,
-      "encodedBytes": 1009155,
+      "encodedBytes": 1010013,
       "byType": {
-        "js": 423309,
+        "js": 424158,
         "css": 78118,
         "png": 9824,
         "svg": 26499,
@@ -2471,7 +2471,7 @@
         "Bounded",
         "Inter"
       ],
-      "textLength": 4883,
+      "textLength": 4888,
       "consoleErrors": []
     }
   },
@@ -2671,7 +2671,7 @@
   ],
   "interactions": {
     "recommendationText": "ПРЕДВАРИТЕЛЬНЫЙ ПОДБОР | Модульные ИБП | PREORA UPSP MOD FM | 10–150 кВт | Открыть карточку | Ещё варианты: | PREORA UPSP MOD 20 до 200 кВт | PREORA UPSP MOD 25 до 250 кВт | Это ориентир по публичному каталогу. Конфигурацию, батареи, цену и срок подтверждает инженер.",
-    "assistantSuccessText": "Готово. Заявка сохранена. Сейчас нерабочее время — передадим её инженеру, когда начнётся рабочий день: ежедневно с 9:00 до 18:00 (МСК). Номер обращения: PR-20261222-A5CB54. Если удобнее, инженеру можно позвонить: +7 (495) 781-43-46. | +7 (495) 781-43-46",
+    "assistantSuccessText": "Готово. Заявка сохранена. Сейчас нерабочее время — передадим её инженеру, когда начнётся рабочий день: ежедневно с 9:00 до 18:00 (МСК). Номер обращения: PR-20261222-0FB9D4. Если удобнее, инженеру можно позвонить: +7 (495) 781-43-46. | +7 (495) 781-43-46",
     "assistantConsoleErrors": []
   }
 }

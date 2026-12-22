@@ -76,6 +76,15 @@ describe('главная страница', () => {
     expect(screen.getByRole('button', { name: /Подобрать ИБП.*Помощник/i })).toBeInTheDocument();
     await waitFor(() => expect(fetchMock).toHaveBeenCalledWith('/api/health'));
   });
+
+  it('позиционирует ПРЕОРА как партнёра по бесперебойности, а не как подрядчика', async () => {
+    renderApp('/');
+    expect(screen.getByText(/Не просто поставка — партнёрство/)).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Не подрядчики — партнёры по бесперебойности.' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Партнёр по бесперебойности, а не просто поставщик ИБП' })).toBeInTheDocument();
+    expect(screen.queryByText(/Один подрядчик/i)).toBeNull();
+    await waitFor(() => expect(fetchMock).toHaveBeenCalledWith('/api/health'));
+  });
 });
 
 describe('помощник', () => {
