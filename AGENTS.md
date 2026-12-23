@@ -22,7 +22,6 @@
 - `npm run build:pages` собирает статическую демо-версию для GitHub Pages (`dist-pages/`, ветка `gh-pages`): HashRouter, помощник и заявки работают в браузере через `localStorage`, без API/CRM.
 - `npm run leads:retry -- --dry-run` и `npm run leads:retry` — повторная доставка pending-заявок в `LEAD_WEBHOOK_URL`; логика в `server/delivery.mjs`.
 - `npm run start:ollama` — запуск полного сервера с локальной бесплатной моделью Qwen2.5 3B через Ollama (нужен `ollama serve` и `ollama pull qwen2.5:3b`); `npm run eval:ai -- http://127.0.0.1:8787` — оценка ИИ-консультанта на 20 вопросах.
-- `.devcontainer/devcontainer.json` + `.devcontainer/start-ai.sh` — автозапуск Ollama и приложения при старте GitHub Codespace; это не автопробуждение остановленного Codespace (его запускает пользователь кнопкой Start).
 
 ## Архитектурные инварианты
 
