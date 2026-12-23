@@ -21,7 +21,8 @@ export type IconName =
   | 'layers'
   | 'wrench'
   | 'spark'
-  | 'chevron-down';
+  | 'chevron-down'
+  | 'attachment';
 
 const paths: Record<IconName, ReactElement> = {
   'arrow-right': <path d="M4 12h15m0 0-5.5-5.5M19 12l-5.5 5.5" />,
@@ -75,6 +76,7 @@ const paths: Record<IconName, ReactElement> = {
   wrench: <path d="M14.8 6.3a5 5 0 0 0-6.4 6.2L3.7 17.2a2.2 2.2 0 0 0 3.1 3.1l4.7-4.7a5 5 0 0 0 6.2-6.4l-3 3-2.4-.6-.6-2.4 3.1-2.9Z" />,
   spark: <path d="m12 3 1.7 5.4L19 10l-5.3 1.6L12 17l-1.7-5.4L5 10l5.3-1.6L12 3Zm6.5 11 .9 2.6 2.6.9-2.6.9-.9 2.6-.9-2.6-2.6-.9 2.6-.9.9-2.6Z" />,
   'chevron-down': <path d="m6.5 9.5 5.5 5.5 5.5-5.5" />,
+  attachment: <path d="M20.5 11.5 12 20a5 5 0 0 1-7.1-7.1l9-9a3.5 3.5 0 0 1 5 5l-9 9a2 2 0 0 1-2.8-2.8l8-8" />,
 };
 
 interface IconProps extends SVGProps<SVGSVGElement> {

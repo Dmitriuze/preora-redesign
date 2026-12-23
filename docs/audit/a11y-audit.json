@@ -1,5 +1,5 @@
 {
-  "capturedAt": "2026-12-22T23:29:39.148Z",
+  "capturedAt": "2026-12-23T10:01:26.895Z",
   "baseUrl": "http://127.0.0.1:8787",
   "tagSet": [
     "wcag2a",
@@ -251,28 +251,35 @@
     },
     {
       "label": "assistant-open-desktop",
-      "passes": 30,
+      "passes": 31,
       "violations": [],
       "incomplete": [
         {
-          "id": "aria-prohibited-attr",
+          "id": "color-contrast",
           "impact": "serious",
-          "help": "Elements must only use permitted ARIA attributes",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
           "nodeCount": 1
         }
       ]
     },
     {
       "label": "lead-modal-desktop",
-      "passes": 27,
+      "passes": 24,
       "violations": [],
       "incomplete": []
     },
     {
       "label": "assistant-lead-form-desktop",
-      "passes": 33,
+      "passes": 34,
       "violations": [],
-      "incomplete": []
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodeCount": 1
+        }
+      ]
     },
     {
       "label": "mobile-menu-open",
@@ -308,13 +315,13 @@
     },
     {
       "label": "assistant-open-mobile",
-      "passes": 30,
+      "passes": 31,
       "violations": [],
       "incomplete": [
         {
-          "id": "aria-prohibited-attr",
+          "id": "color-contrast",
           "impact": "serious",
-          "help": "Elements must only use permitted ARIA attributes",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
           "nodeCount": 1
         }
       ]

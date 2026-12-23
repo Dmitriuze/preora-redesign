@@ -1,5 +1,5 @@
 {
-  "capturedAt": "2026-12-22T23:28:34.568Z",
+  "capturedAt": "2026-12-23T10:00:22.412Z",
   "baseUrl": "http://127.0.0.1:8787",
   "contrast": {
     "body text #0e1219 on #ffffff": 18.76,
@@ -160,7 +160,7 @@
         },
         {
           "level": "H2",
-          "text": "Помощник по подбору ИБП"
+          "text": "Инженер-консультант PREORA"
         },
         {
           "level": "H2",
@@ -178,7 +178,7 @@
         "missingAlt": 0,
         "emptyAlt": 4
       },
-      "controls": 7,
+      "controls": 8,
       "unlabelledControls": [],
       "interactiveCount": 48,
       "smallTargetCount": 23,
@@ -193,22 +193,22 @@
         "Читать"
       ],
       "unnamedButtons": 3,
-      "resourceCount": 18,
-      "encodedBytes": 1367880,
+      "resourceCount": 19,
+      "encodedBytes": 1394003,
       "byType": {
-        "js": 424158,
-        "css": 78139,
-        "webp": 335256,
+        "css": 78876,
+        "js": 437866,
+        "webp": 347430,
         "png": 9824,
         "svg": 26499,
         "woff": 443700,
-        "/api/hea": 337
+        "/api/hea": 338
       },
       "fonts": [
         "Bounded",
         "Inter"
       ],
-      "textLength": 7428,
+      "textLength": 7443,
       "consoleErrors": []
     },
     "catalog-desktop": {
@@ -315,7 +315,7 @@
         },
         {
           "level": "H2",
-          "text": "Помощник по подбору ИБП"
+          "text": "Инженер-консультант PREORA"
         },
         {
           "level": "H2",
@@ -333,7 +333,7 @@
         "missingAlt": 0,
         "emptyAlt": 18
       },
-      "controls": 15,
+      "controls": 16,
       "unlabelledControls": [],
       "interactiveCount": 110,
       "smallTargetCount": 50,
@@ -349,21 +349,21 @@
       ],
       "unnamedButtons": 0,
       "resourceCount": 11,
-      "encodedBytes": 1058704,
+      "encodedBytes": 1072653,
       "byType": {
-        "js": 424158,
-        "css": 78139,
+        "js": 437866,
+        "css": 78876,
         "png": 9824,
         "svg": 26499,
         "woff": 443700,
         "webp": 21562,
-        "/api/hea": 337
+        "/api/hea": 338
       },
       "fonts": [
         "Bounded",
         "Inter"
       ],
-      "textLength": 4992,
+      "textLength": 5007,
       "consoleErrors": []
     },
     "product-desktop": {
@@ -418,7 +418,7 @@
         },
         {
           "level": "H2",
-          "text": "Помощник по подбору ИБП"
+          "text": "Инженер-консультант PREORA"
         },
         {
           "level": "H2",
@@ -436,7 +436,7 @@
         "missingAlt": 0,
         "emptyAlt": 3
       },
-      "controls": 7,
+      "controls": 8,
       "unlabelledControls": [],
       "interactiveCount": 41,
       "smallTargetCount": 25,
@@ -452,21 +452,21 @@
       ],
       "unnamedButtons": 0,
       "resourceCount": 10,
-      "encodedBytes": 1023399,
+      "encodedBytes": 1037348,
       "byType": {
-        "js": 424158,
-        "css": 78139,
-        "png": 9824,
+        "js": 437866,
+        "css": 78876,
         "webp": 12942,
+        "png": 9824,
         "svg": 26499,
         "woff": 443700,
-        "/api/hea": 337
+        "/api/hea": 338
       },
       "fonts": [
         "Bounded",
         "Inter"
       ],
-      "textLength": 2568,
+      "textLength": 2583,
       "consoleErrors": []
     },
     "about-desktop": {
@@ -553,7 +553,7 @@
         },
         {
           "level": "H2",
-          "text": "Помощник по подбору ИБП"
+          "text": "Инженер-консультант PREORA"
         },
         {
           "level": "H2",
@@ -571,7 +571,7 @@
         "missingAlt": 0,
         "emptyAlt": 0
       },
-      "controls": 7,
+      "controls": 8,
       "unlabelledControls": [],
       "interactiveCount": 28,
       "smallTargetCount": 16,
@@ -587,21 +587,21 @@
       ],
       "unnamedButtons": 0,
       "resourceCount": 10,
-      "encodedBytes": 1219649,
+      "encodedBytes": 1233598,
       "byType": {
-        "js": 424158,
-        "css": 78139,
+        "js": 437866,
+        "css": 78876,
         "png": 9824,
         "svg": 26499,
         "webp": 207232,
         "woff": 443700,
-        "/api/hea": 337
+        "/api/hea": 338
       },
       "fonts": [
         "Bounded",
         "Inter"
       ],
-      "textLength": 4325,
+      "textLength": 4340,
       "consoleErrors": []
     },
     "contacts-desktop": {
@@ -664,7 +664,7 @@
         },
         {
           "level": "H2",
-          "text": "Помощник по подбору ИБП"
+          "text": "Инженер-консультант PREORA"
         },
         {
           "level": "H2",
@@ -682,7 +682,7 @@
         "missingAlt": 0,
         "emptyAlt": 0
       },
-      "controls": 7,
+      "controls": 8,
       "unlabelledControls": [],
       "interactiveCount": 42,
       "smallTargetCount": 29,
@@ -698,20 +698,20 @@
       ],
       "unnamedButtons": 0,
       "resourceCount": 9,
-      "encodedBytes": 1016643,
+      "encodedBytes": 1030592,
       "byType": {
-        "js": 424158,
-        "css": 78139,
+        "js": 437866,
+        "css": 78876,
         "png": 9824,
         "svg": 26499,
         "woff": 443700,
-        "/api/hea": 337
+        "/api/hea": 338
       },
       "fonts": [
         "Bounded",
         "Inter"
       ],
-      "textLength": 2697,
+      "textLength": 2712,
       "consoleErrors": []
     },
     "service-desktop": {
@@ -786,7 +786,7 @@
         },
         {
           "level": "H2",
-          "text": "Помощник по подбору ИБП"
+          "text": "Инженер-консультант PREORA"
         },
         {
           "level": "H2",
@@ -804,7 +804,7 @@
         "missingAlt": 0,
         "emptyAlt": 0
       },
-      "controls": 7,
+      "controls": 8,
       "unlabelledControls": [],
       "interactiveCount": 36,
       "smallTargetCount": 20,
@@ -820,21 +820,21 @@
       ],
       "unnamedButtons": 0,
       "resourceCount": 13,
-      "encodedBytes": 1089393,
+      "encodedBytes": 1103342,
       "byType": {
-        "js": 424158,
-        "css": 78139,
+        "css": 78876,
+        "js": 437866,
         "png": 9824,
         "svg": 26499,
         "woff": 443700,
         "webp": 76166,
-        "/api/hea": 337
+        "/api/hea": 338
       },
       "fonts": [
         "Bounded",
         "Inter"
       ],
-      "textLength": 2823,
+      "textLength": 2838,
       "consoleErrors": []
     },
     "news-desktop": {
@@ -877,7 +877,7 @@
         },
         {
           "level": "H2",
-          "text": "Помощник по подбору ИБП"
+          "text": "Инженер-консультант PREORA"
         },
         {
           "level": "H2",
@@ -895,7 +895,7 @@
         "missingAlt": 0,
         "emptyAlt": 4
       },
-      "controls": 7,
+      "controls": 8,
       "unlabelledControls": [],
       "interactiveCount": 36,
       "smallTargetCount": 20,
@@ -911,21 +911,21 @@
       ],
       "unnamedButtons": 4,
       "resourceCount": 13,
-      "encodedBytes": 1142767,
+      "encodedBytes": 1156716,
       "byType": {
-        "css": 78139,
-        "js": 424158,
+        "css": 78876,
+        "js": 437866,
         "png": 9824,
         "svg": 26499,
         "woff": 443700,
         "webp": 137648,
-        "/api/hea": 337
+        "/api/hea": 338
       },
       "fonts": [
         "Bounded",
         "Inter"
       ],
-      "textLength": 1848,
+      "textLength": 1863,
       "consoleErrors": []
     },
     "article-desktop": {
@@ -972,7 +972,7 @@
         },
         {
           "level": "H2",
-          "text": "Помощник по подбору ИБП"
+          "text": "Инженер-консультант PREORA"
         },
         {
           "level": "H2",
@@ -990,7 +990,7 @@
         "missingAlt": 0,
         "emptyAlt": 3
       },
-      "controls": 7,
+      "controls": 8,
       "unlabelledControls": [],
       "interactiveCount": 38,
       "smallTargetCount": 23,
@@ -1006,21 +1006,21 @@
       ],
       "unnamedButtons": 3,
       "resourceCount": 13,
-      "encodedBytes": 1144884,
+      "encodedBytes": 1158833,
       "byType": {
-        "css": 78139,
-        "js": 424158,
+        "js": 437866,
+        "css": 78876,
         "webp": 137648,
         "png": 9824,
         "svg": 26499,
         "woff": 443700,
-        "/api/hea": 337
+        "/api/hea": 338
       },
       "fonts": [
         "Bounded",
         "Inter"
       ],
-      "textLength": 2518,
+      "textLength": 2533,
       "consoleErrors": []
     },
     "privacy-desktop": {
@@ -1087,7 +1087,7 @@
         },
         {
           "level": "H2",
-          "text": "Помощник по подбору ИБП"
+          "text": "Инженер-консультант PREORA"
         },
         {
           "level": "H2",
@@ -1105,7 +1105,7 @@
         "missingAlt": 0,
         "emptyAlt": 0
       },
-      "controls": 7,
+      "controls": 8,
       "unlabelledControls": [],
       "interactiveCount": 35,
       "smallTargetCount": 25,
@@ -1121,20 +1121,20 @@
       ],
       "unnamedButtons": 0,
       "resourceCount": 9,
-      "encodedBytes": 1012008,
+      "encodedBytes": 1025957,
       "byType": {
-        "js": 424158,
-        "css": 78139,
+        "js": 437866,
+        "css": 78876,
         "png": 9824,
         "svg": 26499,
         "woff": 443700,
-        "/api/hea": 337
+        "/api/hea": 338
       },
       "fonts": [
         "Bounded",
         "Inter"
       ],
-      "textLength": 5870,
+      "textLength": 5885,
       "consoleErrors": []
     },
     "confidentiality-desktop": {
@@ -1193,7 +1193,7 @@
         },
         {
           "level": "H2",
-          "text": "Помощник по подбору ИБП"
+          "text": "Инженер-консультант PREORA"
         },
         {
           "level": "H2",
@@ -1211,7 +1211,7 @@
         "missingAlt": 0,
         "emptyAlt": 0
       },
-      "controls": 7,
+      "controls": 8,
       "unlabelledControls": [],
       "interactiveCount": 35,
       "smallTargetCount": 24,
@@ -1227,20 +1227,20 @@
       ],
       "unnamedButtons": 0,
       "resourceCount": 9,
-      "encodedBytes": 1010082,
+      "encodedBytes": 1024031,
       "byType": {
-        "css": 78139,
-        "js": 424158,
+        "js": 437866,
+        "css": 78876,
         "png": 9824,
         "svg": 26499,
         "woff": 443700,
-        "/api/hea": 337
+        "/api/hea": 338
       },
       "fonts": [
         "Bounded",
         "Inter"
       ],
-      "textLength": 4966,
+      "textLength": 4981,
       "consoleErrors": []
     },
     "home-mobile": {
@@ -1391,7 +1391,7 @@
         },
         {
           "level": "H2",
-          "text": "Помощник по подбору ИБП"
+          "text": "Инженер-консультант PREORA"
         },
         {
           "level": "H2",
@@ -1409,7 +1409,7 @@
         "missingAlt": 0,
         "emptyAlt": 4
       },
-      "controls": 7,
+      "controls": 8,
       "unlabelledControls": [],
       "interactiveCount": 43,
       "smallTargetCount": 22,
@@ -1425,21 +1425,21 @@
       ],
       "unnamedButtons": 3,
       "resourceCount": 14,
-      "encodedBytes": 1291714,
+      "encodedBytes": 1305663,
       "byType": {
-        "js": 424158,
-        "css": 78139,
-        "webp": 259090,
+        "js": 437866,
+        "css": 78876,
         "png": 9824,
+        "webp": 259090,
         "svg": 26499,
         "woff": 443700,
-        "/api/hea": 337
+        "/api/hea": 338
       },
       "fonts": [
         "Bounded",
         "Inter"
       ],
-      "textLength": 7350,
+      "textLength": 7354,
       "consoleErrors": []
     },
     "catalog-mobile": {
@@ -1546,7 +1546,7 @@
         },
         {
           "level": "H2",
-          "text": "Помощник по подбору ИБП"
+          "text": "Инженер-консультант PREORA"
         },
         {
           "level": "H2",
@@ -1564,7 +1564,7 @@
         "missingAlt": 0,
         "emptyAlt": 18
       },
-      "controls": 15,
+      "controls": 16,
       "unlabelledControls": [],
       "interactiveCount": 97,
       "smallTargetCount": 51,
@@ -1580,21 +1580,21 @@
       ],
       "unnamedButtons": 0,
       "resourceCount": 10,
-      "encodedBytes": 1050084,
+      "encodedBytes": 1064033,
       "byType": {
-        "css": 78139,
+        "js": 437866,
+        "css": 78876,
         "png": 9824,
-        "js": 424158,
         "svg": 26499,
         "woff": 443700,
         "webp": 12942,
-        "/api/hea": 337
+        "/api/hea": 338
       },
       "fonts": [
         "Bounded",
         "Inter"
       ],
-      "textLength": 4621,
+      "textLength": 4625,
       "consoleErrors": []
     },
     "product-mobile": {
@@ -1649,7 +1649,7 @@
         },
         {
           "level": "H2",
-          "text": "Помощник по подбору ИБП"
+          "text": "Инженер-консультант PREORA"
         },
         {
           "level": "H2",
@@ -1667,7 +1667,7 @@
         "missingAlt": 0,
         "emptyAlt": 3
       },
-      "controls": 7,
+      "controls": 8,
       "unlabelledControls": [],
       "interactiveCount": 36,
       "smallTargetCount": 24,
@@ -1683,21 +1683,21 @@
       ],
       "unnamedButtons": 0,
       "resourceCount": 10,
-      "encodedBytes": 1023399,
+      "encodedBytes": 1037348,
       "byType": {
-        "js": 424158,
-        "css": 78139,
+        "js": 437866,
+        "css": 78876,
         "webp": 12942,
         "png": 9824,
         "svg": 26499,
         "woff": 443700,
-        "/api/hea": 337
+        "/api/hea": 338
       },
       "fonts": [
         "Bounded",
         "Inter"
       ],
-      "textLength": 2490,
+      "textLength": 2494,
       "consoleErrors": []
     },
     "about-mobile": {
@@ -1784,7 +1784,7 @@
         },
         {
           "level": "H2",
-          "text": "Помощник по подбору ИБП"
+          "text": "Инженер-консультант PREORA"
         },
         {
           "level": "H2",
@@ -1802,7 +1802,7 @@
         "missingAlt": 0,
         "emptyAlt": 0
       },
-      "controls": 7,
+      "controls": 8,
       "unlabelledControls": [],
       "interactiveCount": 23,
       "smallTargetCount": 15,
@@ -1818,21 +1818,21 @@
       ],
       "unnamedButtons": 0,
       "resourceCount": 10,
-      "encodedBytes": 1219649,
+      "encodedBytes": 1233598,
       "byType": {
-        "js": 424158,
-        "css": 78139,
+        "css": 78876,
+        "js": 437866,
         "png": 9824,
         "svg": 26499,
         "webp": 207232,
         "woff": 443700,
-        "/api/hea": 337
+        "/api/hea": 338
       },
       "fonts": [
         "Bounded",
         "Inter"
       ],
-      "textLength": 4247,
+      "textLength": 4251,
       "consoleErrors": []
     },
     "contacts-mobile": {
@@ -1895,7 +1895,7 @@
         },
         {
           "level": "H2",
-          "text": "Помощник по подбору ИБП"
+          "text": "Инженер-консультант PREORA"
         },
         {
           "level": "H2",
@@ -1913,7 +1913,7 @@
         "missingAlt": 0,
         "emptyAlt": 0
       },
-      "controls": 7,
+      "controls": 8,
       "unlabelledControls": [],
       "interactiveCount": 37,
       "smallTargetCount": 28,
@@ -1929,20 +1929,20 @@
       ],
       "unnamedButtons": 0,
       "resourceCount": 9,
-      "encodedBytes": 1016643,
+      "encodedBytes": 1030592,
       "byType": {
-        "js": 424158,
-        "css": 78139,
+        "css": 78876,
         "png": 9824,
         "svg": 26499,
+        "js": 437866,
         "woff": 443700,
-        "/api/hea": 337
+        "/api/hea": 338
       },
       "fonts": [
         "Bounded",
         "Inter"
       ],
-      "textLength": 2619,
+      "textLength": 2623,
       "consoleErrors": []
     },
     "service-mobile": {
@@ -2017,7 +2017,7 @@
         },
         {
           "level": "H2",
-          "text": "Помощник по подбору ИБП"
+          "text": "Инженер-консультант PREORA"
         },
         {
           "level": "H2",
@@ -2035,7 +2035,7 @@
         "missingAlt": 0,
         "emptyAlt": 0
       },
-      "controls": 7,
+      "controls": 8,
       "unlabelledControls": [],
       "interactiveCount": 31,
       "smallTargetCount": 19,
@@ -2051,21 +2051,21 @@
       ],
       "unnamedButtons": 0,
       "resourceCount": 13,
-      "encodedBytes": 1089393,
+      "encodedBytes": 1103342,
       "byType": {
-        "js": 424158,
-        "css": 78139,
+        "js": 437866,
+        "css": 78876,
         "png": 9824,
         "svg": 26499,
         "woff": 443700,
         "webp": 76166,
-        "/api/hea": 337
+        "/api/hea": 338
       },
       "fonts": [
         "Bounded",
         "Inter"
       ],
-      "textLength": 2745,
+      "textLength": 2749,
       "consoleErrors": []
     },
     "news-mobile": {
@@ -2108,7 +2108,7 @@
         },
         {
           "level": "H2",
-          "text": "Помощник по подбору ИБП"
+          "text": "Инженер-консультант PREORA"
         },
         {
           "level": "H2",
@@ -2126,7 +2126,7 @@
         "missingAlt": 0,
         "emptyAlt": 4
       },
-      "controls": 7,
+      "controls": 8,
       "unlabelledControls": [],
       "interactiveCount": 31,
       "smallTargetCount": 19,
@@ -2142,21 +2142,21 @@
       ],
       "unnamedButtons": 4,
       "resourceCount": 13,
-      "encodedBytes": 1142767,
+      "encodedBytes": 1156716,
       "byType": {
-        "js": 424158,
-        "css": 78139,
+        "js": 437866,
+        "css": 78876,
         "png": 9824,
         "svg": 26499,
         "woff": 443700,
         "webp": 137648,
-        "/api/hea": 337
+        "/api/hea": 338
       },
       "fonts": [
         "Bounded",
         "Inter"
       ],
-      "textLength": 1770,
+      "textLength": 1774,
       "consoleErrors": []
     },
     "article-mobile": {
@@ -2203,7 +2203,7 @@
         },
         {
           "level": "H2",
-          "text": "Помощник по подбору ИБП"
+          "text": "Инженер-консультант PREORA"
         },
         {
           "level": "H2",
@@ -2221,7 +2221,7 @@
         "missingAlt": 0,
         "emptyAlt": 3
       },
-      "controls": 7,
+      "controls": 8,
       "unlabelledControls": [],
       "interactiveCount": 33,
       "smallTargetCount": 22,
@@ -2237,21 +2237,21 @@
       ],
       "unnamedButtons": 3,
       "resourceCount": 11,
-      "encodedBytes": 1080932,
+      "encodedBytes": 1094881,
       "byType": {
-        "js": 424158,
-        "css": 78139,
-        "png": 9824,
+        "js": 437866,
+        "css": 78876,
         "webp": 73696,
+        "png": 9824,
         "svg": 26499,
         "woff": 443700,
-        "/api/hea": 337
+        "/api/hea": 338
       },
       "fonts": [
         "Bounded",
         "Inter"
       ],
-      "textLength": 2440,
+      "textLength": 2444,
       "consoleErrors": []
     },
     "privacy-mobile": {
@@ -2318,7 +2318,7 @@
         },
         {
           "level": "H2",
-          "text": "Помощник по подбору ИБП"
+          "text": "Инженер-консультант PREORA"
         },
         {
           "level": "H2",
@@ -2336,7 +2336,7 @@
         "missingAlt": 0,
         "emptyAlt": 0
       },
-      "controls": 7,
+      "controls": 8,
       "unlabelledControls": [],
       "interactiveCount": 30,
       "smallTargetCount": 24,
@@ -2352,20 +2352,20 @@
       ],
       "unnamedButtons": 0,
       "resourceCount": 9,
-      "encodedBytes": 1012008,
+      "encodedBytes": 1025957,
       "byType": {
-        "js": 424158,
-        "css": 78139,
+        "css": 78876,
+        "js": 437866,
         "png": 9824,
         "svg": 26499,
         "woff": 443700,
-        "/api/hea": 337
+        "/api/hea": 338
       },
       "fonts": [
         "Bounded",
         "Inter"
       ],
-      "textLength": 5792,
+      "textLength": 5796,
       "consoleErrors": []
     },
     "confidentiality-mobile": {
@@ -2424,7 +2424,7 @@
         },
         {
           "level": "H2",
-          "text": "Помощник по подбору ИБП"
+          "text": "Инженер-консультант PREORA"
         },
         {
           "level": "H2",
@@ -2442,7 +2442,7 @@
         "missingAlt": 0,
         "emptyAlt": 0
       },
-      "controls": 7,
+      "controls": 8,
       "unlabelledControls": [],
       "interactiveCount": 30,
       "smallTargetCount": 24,
@@ -2458,20 +2458,20 @@
       ],
       "unnamedButtons": 0,
       "resourceCount": 9,
-      "encodedBytes": 1010082,
+      "encodedBytes": 1024031,
       "byType": {
-        "js": 424158,
-        "css": 78139,
+        "js": 437866,
+        "css": 78876,
         "png": 9824,
         "svg": 26499,
         "woff": 443700,
-        "/api/hea": 337
+        "/api/hea": 338
       },
       "fonts": [
         "Bounded",
         "Inter"
       ],
-      "textLength": 4888,
+      "textLength": 4892,
       "consoleErrors": []
     }
   },
@@ -2670,8 +2670,8 @@
     }
   ],
   "interactions": {
-    "recommendationText": "ПРЕДВАРИТЕЛЬНЫЙ ПОДБОР | Модульные ИБП | PREORA UPSP MOD FM | 10–150 кВт | Открыть карточку | Ещё варианты: | PREORA UPSP MOD 20 до 200 кВт | PREORA UPSP MOD 25 до 250 кВт | Это ориентир по публичному каталогу. Конфигурацию, батареи, цену и срок подтверждает инженер.",
-    "assistantSuccessText": "Готово. Заявка сохранена. Сейчас нерабочее время — передадим её инженеру, когда начнётся рабочий день: ежедневно с 9:00 до 18:00 (МСК). Номер обращения: PR-20261222-B00964. Если удобнее, инженеру можно позвонить: +7 (495) 781-43-46. | +7 (495) 781-43-46",
+    "assistantMode": "ai-engineer",
+    "assistantSuccessText": "Готово. Заявка сохранена. Передадим её инженеру в рабочее время: ежедневно с 9:00 до 18:00 (МСК). Номер обращения: PR-20261223-DBCB77. Старший инженер проверит предварительный расчёт и свяжется с вами отдельно для уточнения и финального предложения. Если удобнее, позвоните: +7 (495) 781-43-46. | +7 (495) 781-43-46",
     "assistantConsoleErrors": []
   }
 }

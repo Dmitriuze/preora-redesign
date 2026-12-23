@@ -188,25 +188,32 @@ try {
     page.on('console', (message) => { if (message.type() === 'error') errors.push(message.text()); });
     await page.goto(`${BASE}/`, { waitUntil: 'networkidle' });
     await page.locator('.assistant-launcher').click();
-    const dialog = page.getByRole('dialog', { name: /Помощник по подбору ИБП/ });
+    const dialog = page.locator('#assistant-dialog');
     await dialog.waitFor({ state: 'visible' });
     await page.screenshot({ path: path.join(SHOTS, 'assistant-open.png') });
-    const chip = async (label) => {
-      const button = dialog.locator('.quick-chip', { hasText: label }).first();
-      await button.waitFor({ state: 'visible' });
-      await button.click();
-    };
-    await chip('Подобрать ИБП');
-    await dialog.locator('#assistant-input').fill('100 кВт');
-    await dialog.locator('.assistant-send').click();
-    await chip('На полу');
-    await chip('Масштабирование');
-    await dialog.locator('.quick-chip', { hasText: 'Москва' }).first().waitFor({ state: 'visible' });
-    await chip('Москва');
-    await dialog.locator('.rec-card').waitFor({ state: 'visible' });
-    report.interactions.recommendationText = (await dialog.locator('.rec-card').innerText()).replace(/\n+/g, ' | ');
-    await page.screenshot({ path: path.join(SHOTS, 'assistant-recommendation.png') });
-    await chip('Подготовить заявку');
+    const aiMode = (await dialog.locator('.assistant-attach').count()) > 0;
+    if (aiMode) {
+      report.interactions.assistantMode = 'ai-engineer';
+      await dialog.locator('.assistant-ai-actions .quick-chip', { hasText: 'Передать инженеру' }).click();
+    } else {
+      report.interactions.assistantMode = 'scenario';
+      const chip = async (label) => {
+        const button = dialog.locator('.quick-chip', { hasText: label }).first();
+        await button.waitFor({ state: 'visible' });
+        await button.click();
+      };
+      await chip('Подобрать ИБП');
+      await dialog.locator('#assistant-input').fill('100 кВт');
+      await dialog.locator('.assistant-send').click();
+      await chip('На полу');
+      await chip('Масштабирование');
+      await dialog.locator('.quick-chip', { hasText: 'Москва' }).first().waitFor({ state: 'visible' });
+      await chip('Москва');
+      await dialog.locator('.rec-card').waitFor({ state: 'visible' });
+      report.interactions.recommendationText = (await dialog.locator('.rec-card').innerText()).replace(/\n+/g, ' | ');
+      await page.screenshot({ path: path.join(SHOTS, 'assistant-recommendation.png') });
+      await chip('Подготовить заявку');
+    }
     const form = dialog.locator('.chat-lead-form');
     await form.waitFor({ state: 'visible' });
     await page.screenshot({ path: path.join(SHOTS, 'assistant-lead-form.png') });

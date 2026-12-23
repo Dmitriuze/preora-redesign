@@ -59,6 +59,18 @@ export interface AssistantResponse {
   meta: { aiUsed: boolean; mode: 'llm' | 'scenario' };
 }
 
+export interface UploadedDocument {
+  id: string;
+  name: string;
+  format: 'pdf' | 'docx' | 'xlsx' | 'xls' | 'txt' | 'md' | 'markdown' | 'csv' | 'json';
+  mime: string;
+  size: number;
+  status: 'parsed' | 'no_text';
+  charCount: number;
+  excerpt: string;
+  message?: string;
+}
+
 export interface LeadPayload {
   name: string;
   phone: string;
@@ -70,8 +82,25 @@ export interface LeadPayload {
   city?: string;
   productSlug?: string;
   draft?: Record<string, unknown>;
+  dialog?: ChatMessagePayload[];
   page?: string;
   website?: string;
+}
+
+export async function uploadDocument(file: File): Promise<UploadedDocument> {
+  if (IS_STATIC_DEMO) {
+    throw new Error('В статическом демо загрузка документов недоступна. Опишите задачу и ключевые параметры текстом.');
+  }
+  const response = await fetch('/api/documents', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/octet-stream',
+      'X-File-Name': encodeURIComponent(file.name),
+      'X-File-Type': file.type || 'application/octet-stream',
+    },
+    body: file,
+  });
+  return readJson<UploadedDocument>(response);
 }
 
 export interface LeadResponse {

@@ -14,11 +14,13 @@ import {
   fetchHealth,
   requestAssistant,
   submitLead,
+  uploadDocument,
   type ChatMessagePayload,
   type HealthResponse,
   type LeadPayload,
   type LeadResponse,
   type Recommendation,
+  type UploadedDocument,
 } from '../lib/api';
 
 export interface AssistantPreset {
@@ -48,6 +50,7 @@ interface ChatState {
   recommendation: Recommendation | null;
   showLeadForm: boolean;
   loading: boolean;
+  uploading: boolean;
   error: string | null;
   started: boolean;
   leadSaved: LeadResponse | null;
@@ -64,6 +67,8 @@ interface SiteContextValue {
   openAssistant: (preset?: AssistantPreset) => void;
   closeAssistant: () => void;
   sendChatMessage: (text: string) => Promise<void>;
+  attachChatDocuments: (files: File[]) => Promise<void>;
+  requestChatLeadForm: () => void;
   retryLastMessage: () => Promise<void>;
   resetChat: () => void;
   submitChatLead: (fields: ChatLeadFields) => Promise<LeadResponse>;
@@ -76,6 +81,7 @@ interface SiteContextValue {
 export interface ChatLeadFields {
   name: string;
   phone: string;
+  email?: string;
   company?: string;
   comment?: string;
   consent: boolean;
@@ -89,6 +95,7 @@ const EMPTY_CHAT: ChatState = {
   recommendation: null,
   showLeadForm: false,
   loading: false,
+  uploading: false,
   error: null,
   started: false,
   leadSaved: null,
@@ -97,6 +104,9 @@ const EMPTY_CHAT: ChatState = {
 const STORAGE_KEY = 'preora-assistant-session-v1';
 const SiteContext = createContext<SiteContextValue | null>(null);
 const newId = () => `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
+
+const AI_ENGINEER_GREETING =
+  'Здравствуйте. Я инженер-консультант PREORA по бесперебойному питанию. Расскажите своими словами, что нужно защитить и что для вас важно — например, «серверная примерно на 30 кВт, хочу запас минут на 15» или пришлите опросный лист. Я задам уточняющие вопросы, подготовлю предварительный расчёт и передам заявку ответственному инженеру: финальное предложение подготовит старший инженер после проверки и отдельной связи с вами.';
 
 function loadSession(): ChatState | null {
   try {
@@ -108,6 +118,7 @@ function loadSession(): ChatState | null {
       ...EMPTY_CHAT,
       ...parsed,
       loading: false,
+      uploading: false,
       error: null,
       messages: parsed.messages.filter(
         (item): item is ChatItem =>
@@ -130,6 +141,7 @@ export function SiteProvider({ children }: { children: ReactNode }) {
   const [leadDialog, setLeadDialog] = useState<LeadDialogState>({ open: false, preset: {} });
   const [health, setHealth] = useState<HealthResponse | null>(null);
   const pendingRef = useRef(false);
+  const aiEnabled = Boolean(health?.assistant.aiEnabled);
 
   useEffect(() => {
     let alive = true;
@@ -163,13 +175,13 @@ export function SiteProvider({ children }: { children: ReactNode }) {
     setChat({
       ...EMPTY_CHAT,
       started: true,
-      messages: [{ id: newId(), role: 'assistant', text: started.text }],
+      messages: [{ id: newId(), role: 'assistant', text: aiEnabled ? AI_ENGINEER_GREETING : started.text }],
       draft: started.draft,
-      quickReplies: started.quickReplies,
-      recommendation: (started.recommendation as Recommendation | null) || null,
-      showLeadForm: Boolean(started.showLeadForm),
+      quickReplies: aiEnabled ? [] : started.quickReplies,
+      recommendation: aiEnabled ? null : (started.recommendation as Recommendation | null) || null,
+      showLeadForm: aiEnabled ? false : Boolean(started.showLeadForm),
     });
-  }, []);
+  }, [aiEnabled]);
 
   const openAssistant = useCallback(
     (preset?: AssistantPreset) => {
@@ -183,15 +195,15 @@ export function SiteProvider({ children }: { children: ReactNode }) {
           return {
             ...EMPTY_CHAT,
             started: true,
-            messages: [{ id: newId(), role: 'assistant', text: started.text }],
+            messages: [{ id: newId(), role: 'assistant', text: aiEnabled ? AI_ENGINEER_GREETING : started.text }],
             draft: started.draft,
-            quickReplies: started.quickReplies,
+            quickReplies: aiEnabled ? [] : started.quickReplies,
           };
         });
       }
       setAssistantOpen(true);
     },
-    [startNewChat],
+    [startNewChat, aiEnabled],
   );
 
   const closeAssistant = useCallback(() => setAssistantOpen(false), []);
@@ -215,11 +227,12 @@ export function SiteProvider({ children }: { children: ReactNode }) {
         recommendation: response.reply.recommendation,
         showLeadForm: Boolean(response.reply.showLeadForm),
         loading: false,
+        uploading: false,
         error: null,
       }));
     } catch (error) {
       const message = error instanceof Error ? error.message : 'Не удалось получить ответ помощника.';
-      setChat((current) => ({ ...current, loading: false, error: message }));
+      setChat((current) => ({ ...current, loading: false, uploading: false, error: message }));
     }
   }, []);
 
@@ -238,6 +251,7 @@ export function SiteProvider({ children }: { children: ReactNode }) {
         messages: history,
         quickReplies: [],
         loading: true,
+        uploading: false,
         error: null,
         showLeadForm: false,
         recommendation: null,
@@ -247,6 +261,68 @@ export function SiteProvider({ children }: { children: ReactNode }) {
     },
     [chat, requestReply],
   );
+
+  const attachChatDocuments = useCallback(
+    async (files: File[]) => {
+      if (!files.length || pendingRef.current) return;
+      const current = chat.started
+        ? chat
+        : { ...EMPTY_CHAT, started: true, draft: createInitialDraft() as Record<string, unknown> };
+      const draft = (current.draft || {}) as Record<string, unknown>;
+      const existing = Array.isArray(draft.documents) ? (draft.documents as UploadedDocument[]) : [];
+      const freeSlots = 3 - existing.length;
+      if (freeSlots <= 0) {
+        setChat((state) => ({ ...state, error: 'К заявке можно прикрепить не более трёх документов.' }));
+        return;
+      }
+      pendingRef.current = true;
+      setChat((state) => ({ ...state, uploading: true, loading: false, error: null, showLeadForm: false, quickReplies: [], recommendation: null }));
+      try {
+        const uploaded: UploadedDocument[] = [];
+        for (const file of files.slice(0, freeSlots)) {
+          if (file.size > 10 * 1024 * 1024) throw new Error(`Файл «${file.name}» больше 10 МБ.`);
+          uploaded.push(await uploadDocument(file));
+        }
+        const nextDraft = { ...(current.draft || createInitialDraft()), ...draft, documents: [...existing, ...uploaded] };
+        const note = uploaded
+          .map(
+            (doc) =>
+              `📎 Прикреплён документ: ${doc.name}${doc.status === 'parsed' ? ` (текст извлечён, ${doc.charCount} симв.)` : ' (текст не извлечён — это может быть скан)'}`,
+          )
+          .join('\n');
+        const userItem: ChatItem = { id: newId(), role: 'user', text: note };
+        const history = [...current.messages, userItem];
+        setChat((state) => ({
+          ...state,
+          messages: history,
+          draft: nextDraft,
+          uploading: false,
+          loading: true,
+          error: null,
+          quickReplies: [],
+          recommendation: null,
+          showLeadForm: false,
+        }));
+        await requestReply(history, nextDraft);
+      } catch (error) {
+        const message = error instanceof Error ? error.message : 'Не удалось загрузить документ.';
+        setChat((state) => ({ ...state, loading: false, uploading: false, error: message }));
+      } finally {
+        pendingRef.current = false;
+      }
+    },
+    [chat, requestReply],
+  );
+
+  const requestChatLeadForm = useCallback(() => {
+    setChat((current) => ({
+      ...current,
+      showLeadForm: true,
+      quickReplies: [],
+      recommendation: null,
+      error: null,
+    }));
+  }, []);
 
   const retryLastMessage = useCallback(async () => {
     if (pendingRef.current || !chat.messages.length) return;
@@ -263,20 +339,31 @@ export function SiteProvider({ children }: { children: ReactNode }) {
       const payload: LeadPayload = {
         name: fields.name.trim(),
         phone: fields.phone.trim(),
+        email: fields.email?.trim() || '',
         company: fields.company?.trim() || '',
         comment: fields.comment?.trim() || '',
         consent: fields.consent,
         source: 'assistant',
-        city: typeof draft.city === 'string' ? draft.city : '',
+        city:
+          typeof draft.city === 'string'
+            ? draft.city
+            : typeof (draft.brief as { city?: unknown } | undefined)?.city === 'string'
+              ? String((draft.brief as { city?: unknown }).city)
+              : '',
         productSlug:
           (typeof draft.sourceProduct === 'string' && draft.sourceProduct) ||
           (typeof draft.productSlug === 'string' && draft.productSlug) ||
           '',
         draft,
+        dialog: chat.messages
+          .filter((message) => message.meta !== 'saved-lead')
+          .slice(-30)
+          .map((message) => ({ role: message.role, content: message.text.slice(0, 4000) })),
         page: `${location.pathname}${location.search}`,
         website: fields.website || '',
       };
       const response = await submitLead(payload);
+      const documentsCount = Array.isArray((draft as { documents?: unknown[] }).documents) ? (draft as { documents: unknown[] }).documents.length : 0;
       setChat((current) => ({
         ...current,
         showLeadForm: false,
@@ -289,13 +376,13 @@ export function SiteProvider({ children }: { children: ReactNode }) {
             id: newId(),
             role: 'assistant',
             meta: 'saved-lead',
-            text: `Готово. ${response.message}${response.id ? ` Номер обращения: ${response.id}.` : ''} Если удобнее, инженеру можно позвонить: +7 (495) 781-43-46.`,
+            text: `Готово. ${response.message}${response.id ? ` Номер обращения: ${response.id}.` : ''} Старший инженер проверит предварительный расчёт${documentsCount ? ` и приложенные документы (${documentsCount})` : ''} и свяжется с вами отдельно для уточнения и финального предложения. Если удобнее, позвоните: +7 (495) 781-43-46.`,
           },
         ],
       }));
       return response;
     },
-    [chat.draft, location.pathname, location.search],
+    [chat.draft, chat.messages, location.pathname, location.search],
   );
 
   const openLead = useCallback((preset: LeadPreset = {}) => {
@@ -310,6 +397,8 @@ export function SiteProvider({ children }: { children: ReactNode }) {
       openAssistant,
       closeAssistant,
       sendChatMessage,
+      attachChatDocuments,
+      requestChatLeadForm,
       retryLastMessage,
       resetChat,
       submitChatLead,
@@ -324,6 +413,8 @@ export function SiteProvider({ children }: { children: ReactNode }) {
       openAssistant,
       closeAssistant,
       sendChatMessage,
+      attachChatDocuments,
+      requestChatLeadForm,
       retryLastMessage,
       resetChat,
       submitChatLead,

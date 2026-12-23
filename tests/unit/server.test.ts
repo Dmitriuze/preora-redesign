@@ -194,14 +194,15 @@ describe('POST /api/assistant', () => {
     expect((options.headers as Record<string, string>).Authorization).toBe('Bearer local-ollama');
     const sent = JSON.parse(String(options.body));
     expect(sent.model).toBe('qwen2.5:3b');
-    expect(sent.messages[0].content).toContain('Релевантные фрагменты базы знаний ПРЕОРА');
-    expect(sent.messages[0].content).toContain('eng-efficiency');
-    expect(sent.messages[0].content).toContain('старший консультант-продавец и инженерный эксперт');
+    expect(sent.messages[0].content).toContain('База знаний ПРЕОРА');
+    expect(sent.messages[0].content).toContain('КПД ИБП и энергоэффективность');
+    expect(sent.messages[0].content).toContain('инженер-консультант PREORA');
+    expect(sent.response_format).toEqual({ type: 'json_object' });
     expect(response.body.meta).toEqual({ aiUsed: true, mode: 'llm' });
     expect(response.body.reply.text).toMatch(/КПД показывает/);
   });
 
-  it('обогащает ответ о конкретной модели через LLM, сохраняя карточку товара и черновик', async () => {
+  it('отвечает о конкретной модели через LLM без навязчивой карточки и сохраняет интерес к модели в черновике', async () => {
     const fetchMock = vi.fn(async () => ({
       ok: true,
       status: 200,
@@ -218,12 +219,118 @@ describe('POST /api/assistant', () => {
       .send({ messages: [{ role: 'user', content: 'Расскажите подробнее про MOD 50' }], draft: {} })
       .expect(200);
     expect(response.body.meta.mode).toBe('llm');
-    expect(response.body.reply.recommendation.primary.slug).toBe('preora-upsp-mod-50');
+    expect(response.body.reply.recommendation).toBeNull();
+    expect(response.body.reply.quickReplies).toEqual([]);
     expect(response.body.draft.productSlug).toBe('preora-upsp-mod-50');
     const [, options] = fetchMock.mock.calls[0] as unknown as [string, RequestInit];
     const sent = JSON.parse(String(options.body));
-    expect(sent.messages[0].content).toContain('product-preora-upsp-mod-50');
-    expect(sent.messages[0].content).toContain('до 800 кВт');
+    expect(sent.messages[0].content).toContain('PREORA UPSP MOD 50 — 50–800 кВт');
+    expect(sent.messages[0].content).toContain('MOD 50');
+  });
+
+  it('ведёт инженерный диалог через JSON LLM: извлекает брифинг, считает предварительный расчёт и не показывает быстрые ответы', async () => {
+    const fetchMock = vi.fn(async () => ({
+      ok: true,
+      status: 200,
+      json: async () => ({
+        choices: [
+          {
+            message: {
+              content: JSON.stringify({
+                reply: 'Понял: серверная примерно на 30 кВт в Москве, автономия 15 минут. Предварительно подходят RM33/TM33 и модульные MOD; старший инженер проверит расчёт и свяжется с вами.',
+                brief: {
+                  object: 'серверная',
+                  loadKw: 30,
+                  loadKva: 30,
+                  loadType: 'серверная',
+                  autonomy: '15',
+                  city: 'Москва',
+                  placement: 'Москва',
+                },
+                readyForEngineer: false,
+              }),
+            },
+          },
+        ],
+      }),
+    }));
+    const { app } = await setup({ LLM_PROVIDER: 'ollama', LLM_MODEL: 'qwen2.5:7b' }, fetchMock as unknown as typeof fetch);
+    const response = await request(app)
+      .post('/api/assistant')
+      .send({
+        messages: [{ role: 'user', content: 'Нужно защитить серверную, примерно 30 кВт, Москва. Хочу запас минут на 15.' }],
+        draft: {},
+      })
+      .expect(200);
+    expect(response.body.meta).toEqual({ aiUsed: true, mode: 'llm' });
+    expect(response.body.reply.quickReplies).toEqual([]);
+    expect(response.body.reply.recommendation).toBeNull();
+    expect(response.body.reply.showLeadForm).toBe(true);
+    expect(response.body.reply.text).toMatch(/старший инженер/i);
+    expect(response.body.draft.brief).toMatchObject({
+      object: 'серверная',
+      loadKw: 30,
+      loadKva: null,
+      loadType: 'серверы и ИТ-оборудование',
+      autonomy: '15 минут',
+      city: 'Москва',
+      placement: '',
+    });
+    expect(response.body.draft.preliminary.status).toBe('preliminary');
+    expect(response.body.draft.preliminary.requiresSeniorReview).toBe(true);
+    const candidateNames = response.body.draft.preliminary.candidates.map((item: { name: string }) => item.name);
+    expect(candidateNames).toEqual(expect.arrayContaining(['PREORA UPSP RM33', 'PREORA UPSP TM33', 'PREORA UPSP MOD 30']));
+    expect(candidateNames).not.toContain('PREORA UPSP MOD 50');
+    expect(candidateNames).not.toContain('PREORA UPSP TM11');
+    expect(response.body.draft.preliminary.missing).toEqual([]);
+
+    const [, options] = fetchMock.mock.calls[0] as unknown as [string, RequestInit];
+    const sent = JSON.parse(String(options.body));
+    expect(sent.messages[0].content).toContain('инженер-консультант PREORA');
+    expect(sent.messages[0].content).toContain('MOD 30 — 30–300 кВт');
+    expect(sent.messages[0].content).toContain('ТЕКУЩИЙ БРИФИНГ КЛИЕНТА');
+    const reminder = sent.messages[sent.messages.length - 1];
+    expect(reminder.role).toBe('system');
+    expect(reminder.content).toContain('СТОП-ПРОВЕРКА ПЕРЕД ОТВЕТОМ');
+    expect(reminder.content).toContain('Недостающих ключевых данных нет');
+  });
+
+  it('подхватывает контакты из чата для формы, но вырезает их перед отправкой в LLM', async () => {
+    const fetchMock = vi.fn(async () => ({
+      ok: true,
+      status: 200,
+      json: async () => ({
+        choices: [
+          {
+            message: {
+              content: JSON.stringify({
+                reply: 'Иван, спасибо. Зафиксировал контакты — осталось заполнить короткую форму и подтвердить согласие, после этого передам заявку инженеру.',
+                brief: {},
+                readyForEngineer: true,
+              }),
+            },
+          },
+        ],
+      }),
+    }));
+    const { app } = await setup({ LLM_PROVIDER: 'ollama', LLM_MODEL: 'qwen2.5:7b' }, fetchMock as unknown as typeof fetch);
+    const response = await request(app)
+      .post('/api/assistant')
+      .send({
+        messages: [{ role: 'user', content: 'Меня зовут Иван, телефон +7 999 000-00-01, email ivan@example.com. Хочу оставить заявку.' }],
+        draft: {},
+      })
+      .expect(200);
+    expect(response.body.reply.showLeadForm).toBe(true);
+    expect(response.body.draft.contact).toMatchObject({ name: 'Иван', email: 'ivan@example.com' });
+    expect(response.body.draft.contact.phone).toMatch(/999/);
+    const [, options] = fetchMock.mock.calls[0] as unknown as [string, RequestInit];
+    const body = String(options.body);
+    expect(body).not.toContain('ivan@example.com');
+    expect(body).not.toContain('999 000-00-01');
+    expect(body).not.toContain('9990000001');
+    expect(body).toContain('[email скрыт]');
+    expect(body).toContain('[телефон скрыт]');
   });
 
   it('при сбое LLM возвращает сценарный ответ и не теряет диалог', async () => {
@@ -321,6 +428,88 @@ describe('POST /api/leads', () => {
     expect(response.body.delivery).toBe('pending');
     expect((await readLeads(dataDir)).filter((r) => r.type === 'lead')).toHaveLength(1);
     expect(warn).toHaveBeenCalled();
+  });
+
+  it('сохраняет инженерный брифинг, предварительный расчёт, документы и диалог для старшего инженера', async () => {
+    const { app, dataDir } = await setup();
+    const draft = {
+      intent: 'selection',
+      loadKw: 30,
+      city: 'Москва',
+      brief: {
+        object: 'серверная',
+        loadKw: 30,
+        loadType: 'серверы и ИТ-оборудование',
+        autonomy: '15 минут',
+        city: 'Москва',
+        id: 'ignored-unknown-field',
+      },
+      documents: [
+        {
+          id: 'DOC-20261223-ABCD1234',
+          name: 'Опросный лист.txt',
+          format: 'txt',
+          status: 'parsed',
+          charCount: 52,
+          excerpt: 'Серверная, 30 кВт, Москва. Нужна автономия 15 минут.',
+        },
+      ],
+    };
+    const dialog = [
+      { role: 'user', content: 'Нужно защитить серверную на 30 кВт, Москва, запас 15 минут.' },
+      { role: 'assistant', content: 'Понял задачу. Подготовлю предварительный расчёт и передам инженеру.' },
+    ];
+    const response = await request(app)
+      .post('/api/leads')
+      .send({ ...validLead, draft, dialog, comment: 'Прошу проверить расчёт' })
+      .expect(201);
+    expect(response.body.saved).toBe(true);
+    const lead = (await readLeads(dataDir)).find((item) => item.type === 'lead');
+    expect(lead.handoff).toEqual({ required: true, status: 'pending_senior_review', responsibleEngineer: 'to_be_assigned' });
+    expect(lead.brief).toMatchObject({
+      object: 'серверная',
+      loadKw: 30,
+      loadType: 'серверы и ИТ-оборудование',
+      autonomy: '15 минут',
+      city: 'Москва',
+    });
+    expect(lead.brief.id).toBeUndefined();
+    expect(lead.preliminary.status).toBe('preliminary');
+    expect(lead.preliminary.requiresSeniorReview).toBe(true);
+    expect(lead.preliminary.candidates.map((item: { name: string }) => item.name)).toContain('PREORA UPSP RM33');
+    expect(lead.documents).toHaveLength(1);
+    expect(lead.documents[0]).toMatchObject({
+      id: 'DOC-20261223-ABCD1234',
+      name: 'Опросный лист.txt',
+      storedFile: 'DOC-20261223-ABCD1234.txt',
+      status: 'parsed',
+    });
+    expect(lead.dialog).toEqual(dialog);
+    expect(lead.dialogSummary).toMatch(/Нагрузка: 30 кВт/);
+    expect(lead.dialogSummary).toMatch(/старшему инженеру/);
+    expect(lead.draft.preliminary.status).toBe('preliminary');
+  });
+
+  it('принимает документ в /api/documents, извлекает текст и сохраняет оригинал локально', async () => {
+    const { app, dataDir } = await setup();
+    const response = await request(app)
+      .post('/api/documents')
+      .set('Content-Type', 'application/octet-stream')
+      .set('X-File-Name', encodeURIComponent('Опросный лист.txt'))
+      .send(Buffer.from('Серверная, 30 кВт, Москва. Нужна автономия 15 минут.', 'utf8'))
+      .expect(201);
+    expect(response.body).toMatchObject({ name: 'Опросный лист.txt', format: 'txt', status: 'parsed' });
+    expect(response.body.excerpt).toContain('30 кВт');
+    expect(response.body.charCount).toBeGreaterThan(20);
+    expect(response.body.storedFileName).toBeUndefined();
+    const stored = await fs.readdir(path.join(dataDir, 'uploads'));
+    expect(stored).toContain(`${response.body.id}.txt`);
+    await request(app)
+      .post('/api/documents')
+      .set('Content-Type', 'application/octet-stream')
+      .set('X-File-Name', 'test.exe')
+      .send(Buffer.from('MZ'))
+      .expect(415);
   });
 
   it('ограничивает частоту запросов к API помощника', async () => {

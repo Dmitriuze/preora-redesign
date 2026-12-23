@@ -76,7 +76,7 @@ try {
     const page = await context.newPage();
     await page.goto(`${BASE}/`, { waitUntil: 'networkidle' });
     await page.locator('.assistant-launcher').click();
-    await page.getByRole('dialog', { name: /Помощник по подбору ИБП/ }).waitFor({ state: 'visible' });
+    await page.locator('#assistant-dialog').waitFor({ state: 'visible' });
     await page.waitForTimeout(400);
     const v1 = await runAxe(page, 'assistant-open-desktop');
     console.log(`assistant-open-desktop: violations=${v1.length} ${v1.map((v) => `${v.id}×${v.nodeCount}`).join(', ')}`);
@@ -93,12 +93,16 @@ try {
     const page = await context.newPage();
     await page.goto(`${BASE}/`, { waitUntil: 'networkidle' });
     await page.locator('.assistant-launcher').click();
-    const dialog = page.getByRole('dialog', { name: /Помощник по подбору ИБП/ });
+    const dialog = page.locator('#assistant-dialog');
     await dialog.waitFor({ state: 'visible' });
-    for (const label of ['Подобрать ИБП', '100 кВт', 'На полу', 'Масштабирование', 'Москва', 'Подготовить заявку']) {
-      const button = dialog.locator('.quick-chip', { hasText: label }).first();
-      await button.waitFor({ state: 'visible' });
-      await button.click();
+    if ((await dialog.locator('.assistant-attach').count()) > 0) {
+      await dialog.locator('.assistant-ai-actions .quick-chip', { hasText: 'Передать инженеру' }).click();
+    } else {
+      for (const label of ['Подобрать ИБП', '100 кВт', 'На полу', 'Масштабирование', 'Москва', 'Подготовить заявку']) {
+        const button = dialog.locator('.quick-chip', { hasText: label }).first();
+        await button.waitFor({ state: 'visible' });
+        await button.click();
+      }
     }
     await dialog.locator('.chat-lead-form').waitFor({ state: 'visible' });
     await page.waitForTimeout(300);
@@ -124,7 +128,7 @@ try {
     const v2 = await runAxe(page, 'catalog-filters-mobile');
     console.log(`catalog-filters-mobile: violations=${v2.length} ${v2.map((v) => `${v.id}×${v.nodeCount}`).join(', ')}`);
     await page.locator('.assistant-launcher').click();
-    await page.getByRole('dialog', { name: /Помощник по подбору ИБП/ }).waitFor({ state: 'visible' });
+    await page.locator('#assistant-dialog').waitFor({ state: 'visible' });
     await page.waitForTimeout(400);
     const v3 = await runAxe(page, 'assistant-open-mobile');
     console.log(`assistant-open-mobile: violations=${v3.length} ${v3.map((v) => `${v.id}×${v.nodeCount}`).join(', ')}`);

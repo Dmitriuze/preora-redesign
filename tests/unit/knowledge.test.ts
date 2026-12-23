@@ -69,7 +69,7 @@ describe('подключение локальной бесплатной мод�
       provider: 'ollama',
       local: true,
       baseUrl: 'http://127.0.0.1:11434/v1',
-      model: 'qwen2.5:3b',
+      model: 'qwen2.5:7b',
     });
     expect(llmConfig({ LLM_BASE_URL: 'http://127.0.0.1:11434/v1' })).toMatchObject({ provider: 'ollama', local: true });
     expect(llmConfig({ LLM_BASE_URL: 'http://localhost:11434/v1', LLM_MODEL: 'qwen2.5:1.5b' })).toMatchObject({ model: 'qwen2.5:1.5b' });
@@ -85,7 +85,7 @@ describe('подключение локальной бесплатной мод�
   it('вставляет найденные фрагменты базы знаний и партнёрские правила в системный промпт', () => {
     const context = retrieveKnowledge('аккумуляторные батареи и время автономии', { limit: 3 });
     const prompt = buildSystemPrompt({}, context);
-    expect(prompt).toContain('старший консультант-продавец и инженерный эксперт');
+    expect(prompt).toContain('инженер-консультант по бесперебойному питанию PREORA');
     expect(prompt).toContain('партнёр по бесперебойности, а не подрядчик');
     expect(prompt).toContain('Релевантные фрагменты базы знаний ПРЕОРА');
     expect(prompt).toContain('Время автономной работы зависит');

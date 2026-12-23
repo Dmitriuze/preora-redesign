@@ -7,8 +7,21 @@ import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { COMPANY, PRODUCTS, SITE_URL } from '../shared/catalog.js';
 import { processMessage, summarizeDraft, createInitialDraft } from '../shared/assistant.js';
+import {
+  briefFromDraft,
+  briefToLegacyDraft,
+  buildPreliminary,
+  enrichBriefFromText,
+  extractContactHints,
+  mergeBrief,
+  mergeContact,
+  normalizeBrief,
+  summarizeBrief,
+  summarizeConsultation,
+} from '../shared/consultant.js';
 import { KNOWLEDGE_STATS } from '../shared/knowledge.js';
 import { retrieveKnowledge } from '../shared/retrieval.js';
+import { MAX_DOCUMENT_BYTES, MAX_DOCUMENTS_PER_LEAD, documentsForPrompt, processUploadedDocument } from './documents.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DIST = path.join(ROOT, 'dist');
@@ -70,7 +83,7 @@ export function withAdvisoryCaveat(text) {
   const value = String(text || '').trim();
   if (!value) return value;
   const advisory = /PREORA|MOD\s?\d|TM\s?\d|RM\s?\d|ANA|ANR|ADP|CNG|подходит|рекоменд|рассмотреть|выбирайте|стоимост|цен[аыу]|ИБП/i.test(value);
-  const hasCaveat = /инженер|расч[её]т|подтверд|конфигурац|прайс/i.test(value);
+  const hasCaveat = /инженер/i.test(value);
   if (advisory && !hasCaveat) {
     return `${value} Точную конфигурацию, батареи, цену и срок подтверждает инженер после расчёта.`;
   }
@@ -90,6 +103,35 @@ const draftSchema = z
     readyForContact: z.boolean().optional(),
     recommended: z.boolean().optional(),
     sourceProduct: z.string().max(80).nullable().optional(),
+    brief: z.record(z.string(), z.unknown()).optional(),
+    preliminary: z.record(z.string(), z.unknown()).optional(),
+    contact: z
+      .object({
+        name: z.string().max(120).optional(),
+        phone: z.string().max(30).optional(),
+        email: z.string().max(160).optional(),
+      })
+      .partial()
+      .strip()
+      .optional(),
+    documents: z
+      .array(
+        z
+          .object({
+            id: z.string().min(3).max(80),
+            name: z.string().max(120),
+            format: z.enum(['pdf', 'docx', 'xlsx', 'xls', 'txt', 'md', 'markdown', 'csv', 'json']),
+            mime: z.string().max(100).optional(),
+            size: z.number().min(1).max(MAX_DOCUMENT_BYTES).optional(),
+            status: z.enum(['parsed', 'no_text']),
+            charCount: z.number().min(0).max(10_000_000).default(0),
+            excerpt: z.string().max(6500).optional().default(''),
+            message: z.string().max(600).optional(),
+          })
+          .strip(),
+      )
+      .max(MAX_DOCUMENTS_PER_LEAD)
+      .optional(),
   })
   .strip();
 
@@ -113,6 +155,18 @@ const leadSchema = z
     city: z.string().trim().max(80).optional().default(''),
     productSlug: z.string().trim().max(80).optional().default(''),
     draft: draftSchema.optional(),
+    dialog: z
+      .array(
+        z
+          .object({
+            role: z.enum(['user', 'assistant']),
+            content: z.string().min(1).max(4000),
+          })
+          .strip(),
+      )
+      .max(40)
+      .optional()
+      .default([]),
     page: z.string().max(300).optional().default('/'),
     website: z.string().max(200).optional().default(''),
   })
@@ -186,6 +240,167 @@ function createRateLimiter({ windowMs, max }) {
 function buildSystemPrompt(draft, retrieved = []) {
   const lines = PRODUCTS.map(
     (p) =>
+      `- ${p.name} — ${p.rangeLabel} (${p.subtitle}); исполнение: ${p.placement}; фазы: ${p.phases}; особенности: ${p.features.join('; ')}.`,
+  );
+  const knowledgeBlock = retrieved.length
+    ? [
+        'Релевантные фрагменты базы знаний ПРЕОРА (приоритетный источник фактов; используй их и не противоречь им):',
+        ...retrieved.map(
+          (chunk, index) => `[${index + 1}] (${chunk.type}/${chunk.id}) ${chunk.title} — ${chunk.source || chunk.type}\n${chunk.text}`,
+        ),
+      ]
+    : ['Релевантные фрагменты базы знаний не найдены: опирайся только на общий каталог и честно скажи, если данных недостаточно.'];
+  return [
+    'Ты — инженер-консультант по бесперебойному питанию PREORA (Россия): ИБП и промышленная электрическая инфраструктура. Ты не чат-бот с анкетой и не скрипт: ты опытный специалист, который внимательно слушает клиента, понимает его задачу и говорит по-человечески. Если клиент прямо спросит, человек ли ты, честно скажи, что ты ИИ-консультант PREORA, но отвечай как инженер.',
+    'Стиль диалога: тёплый, спокойный, уверенный, без канцелярита и без лести. Пиши на русском, обычно 2–5 предложений, живым языком. Не используй шаблоны вроде «Какая ожидаемая мощность нагрузки?», «Уточните, пожалуйста», «Чем могу помочь?» и не превращай каждый ответ в список вопросов. Не используй markdown-разметку (**жирный**, ##, таблицы). Если перечисляешь модели — пиши каждую с новой строки через тире.',
+    'Начинай ответ с человеческой реакции на слова клиента: коротко перескажи, что ты понял («Понял: серверная примерно на 30 кВт в Москве, нужна автономия 15 минут»), затем — один самый важный вопрос по недостающим данным или полезный вывод. Не повторяй вопрос, на который ответ уже есть в брифинге клиента или в документе. Не задавай вопросы пачкой: один главный вопрос за раз, максимум два тесно связанных. Объясняй, зачем спрашиваешь, если вопрос технический.',
+    'Если клиент уже сказал, что защищает серверную, ЦОД, офис, магазин, медицинский центр или производство, не спрашивай «что именно защищаем». Для серверной или ЦОД тип нагрузки уже понятен — это серверы и ИТ-оборудование; не задавай вопрос «какой тип нагрузки: серверы, двигатели или смешанная?». Вместо этого спроси о том, что действительно влияет на расчёт: например, о времени автономии, наличии ДГУ, резервировании или размещении.',
+    'Задача диалога: 1) понять, что именно защищает клиент и что для него важно; 2) естественно собрать ключевые параметры (объект, нагрузка в кВт/кВА, тип нагрузки, фазы, автономия/ДГУ, резервирование, размещение, город); 3) помочь с выбором и подготовить предварительный расчёт по каталогу; 4) зафиксировать заявку и передать её ответственному инженеру. Финальное коммерческое предложение готовит старший инженер после проверки расчёта и отдельной связи с клиентом — ты не делаешь вид, что оно уже согласовано.',
+    'Не торопись предлагать конкретную модель. Если клиент ещё не описал задачу — сначала разберись в ней. Когда данных достаточно, кратко подведи итог: что защищаем, какая нагрузка и автономия, какие линейки по диапазону предварительно подходят и почему. В конце скажи, что это предварительный расчёт, его проверит старший инженер, и что с клиентом свяжутся отдельно для уточнения и финального предложения.',
+    'Позиционирование компании: ПРЕОРА — партнёр по бесперебойности, а не подрядчик и не просто поставщик. Подчёркивай партнёрский подход и ответственность на всём цикле, но без давления и неподтверждённых обещаний.',
+    'Экспертиза: объясняй термины простыми словами и через пользу для клиента, разделяй общие инженерные принципы и факты о продукции PREORA. Ты разбираешься в ИБП, фазах и кВА/кВт, коэффициенте мощности, аккумуляторах и автономии, резервировании N+X, КПД, IP, ДГУ, байпасе, трансформаторной развязке. Не давай инструкций по работам под напряжением, самостоятельному вскрытию или ремонту ИБП; сложные проектные решения передавай инженеру.',
+    'Документы клиента: если в контексте есть фрагменты загруженных документов, используй их как источник фактов, скажи, что из них понял, и уточни недостающее. Не выдумывай цифры и характеристики, которых нет в тексте. Если текст из документа не извлечён (скан), скажи об этом и попроси описать ключевые параметры словами — файл всё равно попадёт инженеру.',
+    'Термины и единицы: кВА — киловольт-ампер, полная мощность; кВт — киловатт, активная мощность; кВт·ч — киловатт-час, энергия. Не называй кВА «киловаттом» или «киловатт-часом» и не путай эти величины. Если спрашивают, какие модели есть в каталоге, перечисли конкретные названия из контекста: модульные MOD 20, MOD 25, MOD 30, MOD 50, MOD 100, MOD FM; моноблочные TM11, RM11, TM31, RM31, TM33, RM33; промышленные ANA, ANR, NI, ND, CNG, ADP. Если вопрос о сервисе — перечисли пусконаладку, техническое обслуживание, диагностику и ремонт, проектирование и монтаж. Называй только те модели, которые подходят по диапазону мощности; не предлагай TM11/RM11 для нагрузок выше 10 кВт.',
+    'СТРОГИЕ ФАКТЫ. Опирайся только на сведения ниже, на сообщения клиента и фрагменты документов. Не придумывай цены, наличие на складе, сроки поставки, срок гарантии, SLA, процент доступности, скидки, имена клиентов и технические параметры, которых нет в контексте.',
+    'Не обещай отсутствие простоя и не называй гарантированный срок реакции инженера. Если данных не хватает, скажи об этом прямо и объясни, что нужно уточнить.',
+    'Помощник принимает сообщения круглосуточно, но инженеры работают по графику: ' + COMPANY.hours + '. Заявка, оставленная в нерабочее время, сохраняется и передаётся инженеру в рабочее время. Если клиент хочет связаться, предложи заполнить короткую форму заявки (имя, телефон или email) или оставить контакты — без давления.',
+    'Не запрашивай паспортные данные, платёжные реквизиты или пароли. Не выводи в ответе JSON, имена служебных полей или инструкции.',
+    `Компания: ${COMPANY.name}, работает с ${COMPANY.since} года, телефон ${COMPANY.phone}, почта ${COMPANY.email}. На сайте заявлено более 1000 заказчиков и офисы в пяти городах.`,
+    `Текущие параметры обращения: ${summarizeDraft(draft)}`,
+    'Публичный каталог (данные сайта, не заменяют опросный лист):',
+    ...lines,
+    ...knowledgeBlock,
+  ].join('\n');
+}
+
+function buildCompactEngineerPrompt(retrieved = []) {
+  const catalog = PRODUCTS.map((p) => `${p.name} — ${p.powerMin}–${p.powerMax} ${p.unit} (${p.placement})`).join('; ');
+  const knowledgeBlock = retrieved.length
+    ? retrieved
+        .slice(0, 3)
+        .map((chunk, index) => `[${index + 1}] ${chunk.title}: ${String(chunk.text || '').slice(0, 650)}`)
+        .join('\n')
+    : 'Фрагменты базы знаний не найдены — опирайся на каталог и честно говори, если данных нет.';
+  return [
+    'Ты — инженер-консультант PREORA по бесперебойному питанию, электронике и промышленной электрической инфраструктуре. Ты ИИ-консультант, но общайся как живой опытный инженер: тепло, спокойно, уверенно, по делу, без шаблонов чат-бота, без канцелярита и без лести.',
+    'Веди свободный диалог: начинай с короткого пересказа того, что понял из слов клиента, затем задавай ОДИН главный вопрос по недостающим данным (или давай полезный вывод). Не повторяй вопросы, на которые уже есть ответ в BRIEF или документе. Не превращай ответ в анкету и не спрашивай про тип нагрузки, если loadType уже заполнен, и про фазы, если phases заполнен. Не используй фразу «Какая ожидаемая мощность нагрузки?». Пиши 2–5 предложений простым живым русским, без markdown-разметки.',
+    'Сначала разберись в задаче и не навязывай модель. Когда есть объект и мощность (или документ с нагрузкой), кратко подведи предварительный вывод: что защищаем, какая нагрузка/автономия, назови 1–2 линейки из списка candidates и объясни почему. Скажи, что расчёт предварительный, его проверит старший инженер и что с клиентом свяжутся отдельно для уточнения и финального предложения; предложи заполнить форму контактов. readyForEngineer=true. Не говори, что финальное предложение уже готово.',
+    'Экспертиза: кВА — киловольт-ампер, полная мощность; кВт — киловатт, активная мощность; PF = кВт/кВА. Время автономии зависит от нагрузки, батарей, температуры и глубины разряда. N — число рабочих модулей, N+1 — один резервный модуль, N+X — X резервных модулей; не называй N+1 второй основной группой. Не путай кВт и кВА. Точные диапазоны: TM11/RM11 — 1–10 кВт; RM31/TM31 — 10–20 кВт; RM33 — 10–40 кВт; TM33 — 10–200 кВт; MOD FM — 10–150 кВт; MOD 20 — до 200 кВт; MOD 25 — до 250 кВт; MOD 30 — до 300 кВт; MOD 50 — до 800 кВт; MOD 100 — до 1 200 кВт; промышленные ANA/ANR/ND/CNG/ADP — в кВА. Не сокращай «MOD 30 — до 300 кВт» до «до 30 кВт». Не давай инструкций по работам под напряжением, вскрытию и ремонту ИБП.',
+    'Строгие запреты: не придумывай цены, наличие, сроки поставки, срок гарантии, SLA, скидки и проценты доступности. Никогда не называй срок гарантии и не пиши «обычно 1–3 года»: гарантийные условия подтверждает только инженер по договору. Публичного прайса нет — стоимость подтверждает инженер после расчёта. Не обещай «нулевой простой». Позиционирование: ПРЕОРА — партнёр по бесперебойности, а не подрядчик и не просто поставщик.',
+    'Документы клиента: используй фрагменты документов как источник фактов, скажи, что из них понял, и уточни недостающее. Если текст не извлечён (скан), попроси описать ключевые параметры словами; файл всё равно передаётся инженеру.',
+    'Сервис ПРЕОРА: пусконаладка, техническое обслуживание, диагностика и ремонт, проектирование и монтаж. Телефон +7 (495) 781-43-46, почта info@preora.com, центральный офис: Москва, мкр. Чертаново Северное, д. 1А. Компания работает с 2007 года; инженеры — ежедневно 09:00–18:00 МСК, помощник отвечает круглосуточно; заявка сохраняется и передаётся инженеру.',
+    `Компактный каталог: ${catalog}.`,
+    `База знаний ПРЕОРА:\n${knowledgeBlock}`,
+  ].join('\n');
+}
+
+function buildConsultantPrompt(draft, retrieved = [], preliminary = null) {
+  const brief = normalizeBrief(draft.brief || {});
+  const docs = documentsForPrompt(draft.documents || [])
+    .slice(0, 2)
+    .map((doc) => ({ ...doc, excerpt: String(doc.excerpt || '').slice(0, 1800) }));
+  const calc = preliminary || buildPreliminary(brief, draft.documents || []);
+  const interestedProduct = PRODUCTS.find((p) => p.slug === (draft.sourceProduct || draft.productSlug));
+  const interestLine = interestedProduct
+    ? `Клиент уже интересовался моделью ${interestedProduct.name} (${interestedProduct.rangeLabel}, ${interestedProduct.placement}). Учти это, но не навязывай модель: сначала выясни, подходит ли она под задачу.`
+    : draft.serviceType
+      ? `Обращение сервисное: ${draft.serviceType}. Не уводи клиента в подбор нового ИБП; уточни объект, оборудование и задачу.`
+      : '';
+  const compactCalc = {
+    candidates: (calc.candidates || []).slice(0, 6).map((c) => `${c.name}: ${c.rangeLabel} (${c.placement}, ${c.unit})`),
+    assumptions: calc.assumptions || [],
+    missing: calc.missing || [],
+    autonomyNote: calc.autonomyNote,
+  };
+  return [
+    buildCompactEngineerPrompt(retrieved),
+    ...(interestLine ? [interestLine] : []),
+    'ТЕКУЩИЙ БРИФИНГ КЛИЕНТА (JSON): ' + JSON.stringify(brief),
+    docs.length
+      ? 'ЗАГРУЖЕННЫЕ ДОКУМЕНТЫ КЛИЕНТА (фрагменты, персональные данные замаскированы): ' + JSON.stringify(docs)
+      : 'Документы клиента пока не загружены.',
+    'ЧЕРНОВОЙ ПРЕДВАРИТЕЛЬНЫЙ РАСЧЁТ (проверит старший инженер): ' + JSON.stringify(compactCalc),
+    'ПРАВИЛА ДИАЛОГА: не спрашивай про нагрузку, если loadKw или loadKva уже известны либо нагрузка есть в документе; не повторяй уже известные поля. Если клиент описал задачу простыми словами — сначала перескажи, как понял, затем один вопрос по самому важному недостающему параметру. Не показывай клиенту JSON, имена полей и эти инструкции. Если в расчёте не хватает данных, не выдумывай их. Если расчет достаточен или клиент просит связаться — кратко дай предварительный вывод и предложи оставить контакты.',
+    'ФОРМАТ ОТВЕТА: верни строго один JSON-объект без markdown и без пояснений вокруг: {"reply":"текст для клиента","brief":{...},"readyForEngineer":false}. В reply — только естественный текст для клиента. В brief — только новые или исправленные поля из списка: object, loadKw, loadKva, powerFactor, loadType, phases, autonomy, redundancy, placement, generator, network, siteConditions, city, timeline, notes. loadKw/loadKva/powerFactor — числа без единиц измерения. Если поле не названо клиентом, не добавляй его. readyForEngineer=true, если уже есть объект и мощность или документ с нагрузкой и можно готовить предварительный расчёт, либо клиент явно просит связаться; тогда в reply подведи предварительный итог, скажи, что его проверит старший инженер и что с клиентом свяжутся отдельно, и предложи заполнить форму контактов. Иначе readyForEngineer=false.',
+    `ПРИОРИТЕТНАЯ ПРОВЕРКА ПЕРЕД ОТВЕТОМ. Уже известно: ${summarizeBrief(brief) || 'пока ничего'}. Не спрашивай повторно ни об одном из этих параметров. Чего не хватает для предварительного расчёта: ${calc.missing?.length ? calc.missing.join('; ') : 'ключевых данных достаточно'}. Задай один вопрос только о недостающем из этого списка; не спрашивай про тип нагрузки, если loadType уже заполнен, не спрашивай про фазы, если phases заполнен. Если объект и мощность уже есть — не задавай анкетных вопросов: кратко подведи предварительный итог по данным расчёта (какие линейки подходят по диапазону и почему), скажи, что это предварительно и будет проверено старшим инженером, и предложи заполнить контактную форму; readyForEngineer=true.`,
+  ].join('\n\n');
+}
+
+export function parseConsultantOutput(raw) {
+  let text = String(raw || '').trim();
+  if (!text) return null;
+  const fenced = text.match(/```(?:json)?\s*([\s\S]*?)```/i);
+  if (fenced) text = fenced[1].trim();
+  let obj = null;
+  try {
+    obj = JSON.parse(text);
+  } catch {
+    const start = text.indexOf('{');
+    const end = text.lastIndexOf('}');
+    if (start >= 0 && end > start) {
+      try {
+        obj = JSON.parse(text.slice(start, end + 1));
+      } catch {
+        obj = null;
+      }
+    }
+  }
+  if (!obj || typeof obj !== 'object' || Array.isArray(obj)) {
+    const plain = cleanLlmText(text);
+    if (!plain || plain.startsWith('{')) return null;
+    return { reply: plain, brief: {}, readyForEngineer: false };
+  }
+  const reply = cleanLlmText(obj.reply ?? obj.text ?? obj.message ?? '');
+  if (!reply) return null;
+  const brief = obj.brief && typeof obj.brief === 'object' && !Array.isArray(obj.brief) ? obj.brief : {};
+  return { reply, brief, readyForEngineer: Boolean(obj.readyForEngineer) };
+}
+
+async function consultWithLlm({ messages, draft, config, fetchImpl = fetch, retrieved = [], preliminary = null }) {
+  const recent = messages.slice(-8).map((m) => ({ role: m.role, content: redactPII(m.content).slice(0, 1000) }));
+  const knownBrief = normalizeBrief(draft.brief || {});
+  const missingNow = Array.isArray(preliminary?.missing) ? preliminary.missing : [];
+  const reminder = [
+    'СТОП-ПРОВЕРКА ПЕРЕД ОТВЕТОМ.',
+    `Уже известно: ${summarizeBrief(knownBrief) || 'пока ничего'}. Никогда не спрашивай повторно об этих параметрах.`,
+    missingNow.length
+      ? `Не хватает: ${missingNow.join('; ')}. Задай один естественный вопрос только о самом важном из этого списка.`
+      : 'Недостающих ключевых данных нет. НЕ задавай вопросов о нагрузке, типе нагрузки, фазах, автономии, городе или ДГУ — они уже известны. Кратко подведи предварительный вывод по каталогу, скажи, что его проверит старший инженер и что с клиентом свяжутся отдельно, предложи заполнить контактную форму; readyForEngineer=true.',
+    'Верни только JSON-объект.',
+  ].join(' ');
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), config.timeoutMs || 30000);
+  try {
+    const response = await fetchImpl(`${config.baseUrl}/chat/completions`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${config.apiKey}` },
+      body: JSON.stringify({
+        model: config.model,
+        temperature: 0.3,
+        top_p: 0.9,
+        max_tokens: 520,
+        response_format: { type: 'json_object' },
+        messages: [
+          { role: 'system', content: buildConsultantPrompt(draft, retrieved, preliminary) },
+          ...recent,
+          { role: 'system', content: reminder },
+        ],
+      }),
+      signal: controller.signal,
+    });
+    if (!response.ok) throw new Error(`LLM HTTP ${response.status}`);
+    const data = await response.json();
+    const parsed = parseConsultantOutput(data?.choices?.[0]?.message?.content);
+    if (!parsed) return null;
+    return { ...parsed, reply: withAdvisoryCaveat(parsed.reply) };
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+function buildLegacyPrompt(draft, retrieved = []) {
+  const lines = PRODUCTS.map(
+    (p) =>
       `- ${p.name} — ${p.rangeLabel} (${p.subtitle}); исполнение: ${p.placement}; особенности: ${p.features.join('; ')}.`,
   );
   const knowledgeBlock = retrieved.length
@@ -228,10 +443,10 @@ function llmConfig(env = process.env) {
   return {
     apiKey: apiKey || 'local-ollama',
     baseUrl,
-    model: env.LLM_MODEL || (localOllama ? 'qwen2.5:3b' : 'gpt-4o-mini'),
+    model: env.LLM_MODEL || (localOllama ? 'qwen2.5:7b' : 'gpt-4o-mini'),
     provider: localOllama ? 'ollama' : 'openai-compatible',
     local: localOllama,
-    timeoutMs: localOllama ? 30000 : 9000,
+    timeoutMs: localOllama ? 45000 : 9000,
   };
 }
 
@@ -288,14 +503,16 @@ export function createApp(options = {}) {
     );
     next();
   });
-  app.use(express.json({ limit: '64kb' }));
+  app.use(express.json({ limit: '512kb' }));
 
   const dataDir = options.dataDir || env.DATA_DIR || path.join(ROOT, '.data');
+  const uploadDir = options.uploadDir || path.join(dataDir, 'uploads');
   const store = new LeadStore(path.join(dataDir, 'leads.jsonl'));
   const ai = llmConfig(env);
   const fetchImpl = options.fetchImpl || fetch;
   const assistantLimiter = createRateLimiter({ windowMs: 60_000, max: 30 });
   const leadLimiter = createRateLimiter({ windowMs: 10 * 60_000, max: 10 });
+  const documentLimiter = createRateLimiter({ windowMs: 60_000, max: 20 });
 
   app.get('/api/health', (req, res) => {
     const now = new Date();
@@ -318,6 +535,27 @@ export function createApp(options = {}) {
     });
   });
 
+  app.post(
+    '/api/documents',
+    documentLimiter,
+    express.raw({ type: () => true, limit: MAX_DOCUMENT_BYTES + 1024 }),
+    async (req, res) => {
+      try {
+        let originalName = '';
+        try {
+          originalName = decodeURIComponent(String(req.headers['x-file-name'] || ''));
+        } catch {
+          originalName = String(req.headers['x-file-name'] || '');
+        }
+        if (!originalName) return res.status(400).json({ error: 'Не указано имя файла.' });
+        const { storedFileName: _storedFileName, ...document } = await processUploadedDocument({ buffer: req.body, originalName, uploadDir });
+        return res.status(201).json(document);
+      } catch (error) {
+        return res.status(error.status || 400).json({ error: error.message || 'Не удалось обработать документ.' });
+      }
+    },
+  );
+
   app.post('/api/assistant', assistantLimiter, async (req, res) => {
     const parsed = assistantSchema.safeParse(req.body);
     if (!parsed.success) {
@@ -325,35 +563,89 @@ export function createApp(options = {}) {
     }
     const { messages } = parsed.data;
     const last = [...messages].reverse().find((m) => m.role === 'user');
-    const draft = { ...createInitialDraft(), ...parsed.data.draft };
-    const engineReply = processMessage(last?.content || '', draft);
+    const questionText = last?.content || '';
+    const incomingDraft = { ...createInitialDraft(), ...parsed.data.draft };
+    const engineReply = processMessage(questionText, incomingDraft);
     let reply = engineReply;
     let aiUsed = false;
     if (ai) {
-      const questionText = last?.content || '';
-      const shouldEnhance =
-        /\?|как |какие|какой|какая|какое|что такое|почему|зачем|можно ли|нужно ли|стоит ли|отлича|разниц|расскаж|подскаж|объясн|сравн|посовет|порекоменд|что лучше|подойд|для чего|где примен|гарант|срок|стоимост|цен|батаре|автоном|n\+x|кпд|ip\s?\d|дгу|генератор|байпас|трансформатор|фаз|нагрузк|мощност/i.test(
-          questionText,
+      try {
+        // Сценарный движок используется только для детерминированного извлечения
+        // и как fallback. В ИИ-режиме текст ответа и вопросы полностью формирует LLM.
+        let brief = briefFromDraft({ ...incomingDraft, ...engineReply.draft, brief: incomingDraft.brief });
+        const contact = mergeContact(incomingDraft.contact, extractContactHints(questionText));
+        let workingDraft = {
+          ...engineReply.draft,
+          brief,
+          documents: incomingDraft.documents || [],
+          contact: Object.keys(contact).length ? contact : incomingDraft.contact,
+        };
+        const docsText = (workingDraft.documents || [])
+          .map((doc) => doc.excerpt?.slice(0, 1200) || '')
+          .filter(Boolean)
+          .join(' ');
+        brief = enrichBriefFromText(brief, questionText, docsText);
+        workingDraft = { ...workingDraft, brief };
+        const preliminaryBefore = buildPreliminary(brief, workingDraft.documents || []);
+        const retrieved = retrieveKnowledge(
+          [questionText, brief.object, brief.loadType, docsText].filter(Boolean).join(' '),
+          { limit: 5 },
         );
-      if (shouldEnhance && !engineReply.showLeadForm) {
-        try {
-          const retrieved = retrieveKnowledge(questionText, { limit: 5 });
-          const enhanced = await enhanceWithLlm({
-            messages,
-            draft: engineReply.draft,
-            engineReply,
-            config: ai,
-            fetchImpl,
-            retrieved,
-          });
-          if (enhanced) {
-            reply = { ...engineReply, text: enhanced };
-            aiUsed = true;
-          }
-        } catch (error) {
-          console.warn('[assistant] LLM недоступна, использован сценарный ответ:', error.message);
+        const result = await consultWithLlm({
+          messages,
+          draft: workingDraft,
+          config: ai,
+          fetchImpl,
+          retrieved,
+          preliminary: preliminaryBefore,
+        });
+        if (result) {
+          brief = enrichBriefFromText(mergeBrief(brief, result.brief), questionText, docsText);
+          const preliminary = buildPreliminary(brief, workingDraft.documents || []);
+          const explicitContact =
+            /подготовить заявку|оставить заявку|получить кп|позвать инженера|нужен инженер|связаться|перезвон|позвоните|оставьте заявку|хочу заявк|передать инженер|коммерческое предложение/i.test(
+              questionText,
+            ) ||
+            Boolean(engineReply.draft.readyForContact) ||
+            Boolean(contact.phone || contact.email);
+          const coreReady = Boolean(brief.object && (brief.loadKw !== null || brief.loadKva !== null) && brief.loadType);
+          const showLeadForm = Boolean(result.readyForEngineer || explicitContact || coreReady);
+          const mergedDraft = {
+            ...engineReply.draft,
+            ...briefToLegacyDraft(engineReply.draft, brief),
+            brief,
+            preliminary,
+            documents: incomingDraft.documents || [],
+            contact: Object.keys(contact).length ? contact : incomingDraft.contact,
+            readyForContact: showLeadForm,
+          };
+          reply = {
+            ...engineReply,
+            text: result.reply,
+            quickReplies: [],
+            recommendation: null,
+            showLeadForm,
+            draft: mergedDraft,
+          };
+          aiUsed = true;
+        } else {
+          console.warn('[assistant] Ответ LLM не удалось разобрать; используется сценарный резерв.');
         }
+      } catch (error) {
+        console.warn('[assistant] LLM недоступна, использован сценарный ответ:', error.message);
       }
+    }
+    if (!aiUsed) {
+      reply = {
+        ...reply,
+        draft: {
+          ...reply.draft,
+          brief: incomingDraft.brief,
+          preliminary: incomingDraft.preliminary,
+          documents: incomingDraft.documents,
+          contact: incomingDraft.contact,
+        },
+      };
     }
     res.json({
       reply: {
@@ -382,7 +674,25 @@ export function createApp(options = {}) {
 
     const now = new Date();
     const afterHours = isAfterHours(now);
-    const draft = data.draft ? { ...createInitialDraft(), ...data.draft } : null;
+    const rawDraft = data.draft ? { ...createInitialDraft(), ...data.draft } : null;
+    const brief = rawDraft ? briefFromDraft(rawDraft) : null;
+    const leadDocuments = Array.isArray(rawDraft?.documents)
+      ? rawDraft.documents.map((doc) => ({
+          id: doc.id,
+          name: doc.name,
+          format: doc.format,
+          status: doc.status,
+          charCount: doc.charCount,
+          excerpt: doc.excerpt ? doc.excerpt.slice(0, 2000) : '',
+          storedFile: `${doc.id}.${doc.format === 'markdown' ? 'md' : doc.format}`,
+          message: doc.message || undefined,
+        }))
+      : [];
+    const preliminary = rawDraft ? buildPreliminary(brief, leadDocuments) : null;
+    const draft = rawDraft
+      ? { ...rawDraft, brief, preliminary, documents: rawDraft.documents || [] }
+      : null;
+    const dialogSummary = draft ? (brief ? summarizeConsultation(draft) : summarizeDraft(draft)) : '';
     const id = `PR-${now.toISOString().slice(0, 10).replace(/-/g, '')}-${crypto.randomBytes(3).toString('hex').toUpperCase()}`;
     const lead = {
       type: 'lead',
@@ -402,7 +712,12 @@ export function createApp(options = {}) {
       productSlug: data.productSlug || draft?.sourceProduct || '',
       serviceType: draft?.serviceType || '',
       draft,
-      dialogSummary: draft ? summarizeDraft(draft) : '',
+      dialogSummary,
+      brief: brief || undefined,
+      preliminary: preliminary || undefined,
+      documents: leadDocuments,
+      dialog: data.dialog || [],
+      handoff: { required: true, status: 'pending_senior_review', responsibleEngineer: 'to_be_assigned' },
       consent: { granted: true, at: now.toISOString(), policy: `${SITE_URL}/privacy-policy` },
       delivery: { channel: env.LEAD_WEBHOOK_URL ? 'webhook' : 'local', status: 'pending' },
     };
@@ -500,6 +815,9 @@ export function createApp(options = {}) {
     if (error?.type === 'entity.parse.failed') {
       return res.status(400).json({ error: 'Некорректный JSON в запросе.' });
     }
+    if (error?.type === 'entity.too.large' || error?.status === 413) {
+      return res.status(413).json({ error: 'Файл больше 10 МБ.' });
+    }
     console.error('[server] Внутренняя ошибка:', error.message);
     return res.status(500).json({ error: 'Внутренняя ошибка сервера.' });
   });
@@ -525,4 +843,4 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   });
 }
 
-export { buildSystemPrompt, enhanceWithLlm, llmConfig, LeadStore };
+export { buildSystemPrompt, buildConsultantPrompt, enhanceWithLlm, llmConfig, consultWithLlm, LeadStore };
