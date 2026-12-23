@@ -1,0 +1,17 @@
+{
+  "name": "Preora AI — Node 22 + Ollama Qwen2.5 3B",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:22",
+  "forwardPorts": [8787],
+  "portsAttributes": {
+    "8787": {
+      "label": "Preora AI",
+      "onAutoForward": "notify"
+    }
+  },
+  "hostRequirements": {
+    "cpus": 2,
+    "memory": "8gb",
+    "storage": "32gb"
+  },
+  "postStartCommand": "bash .devcontainer/start-ai.sh"
+}
